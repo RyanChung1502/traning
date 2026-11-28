@@ -91,12 +91,14 @@ The sound **before** -ed decides (same idea as 's).
 - **See you then** = see you at the time we just agreed (casual) → "Lunch at 12? See you then!"
 - **See you there** = at the place we agreed
 - Time matters (meeting, client call)? Repeat it as a double-check → "See you at 1pm."
+- **See you soon** = we'll meet again before long, no exact plan
 
 ## noon / lunch / lunchtime
 
 - **noon** = exactly 12:00 (a clock time) → "The meeting starts at noon."
 - **lunch** = the meal → "Let's have lunch together." / "What's for lunch?"
 - **lunchtime** = the time of day people eat (~12–1) → "I'm free at lunchtime." (not "during lunch" when you mean the break, not the eating)
+- **lunch** has no "a": have lunch (not "have a lunch"); **a lunch break** does → get a lunch break (company gives it), take a lunch break (you step away)
 - No "the" after "at" with these time words → at lunchtime, at bedtime, at noon, at night ("at the lunchtime meeting" is fine: there "lunchtime" describes "meeting")
 
 ## Talking kindly about people's situation
@@ -110,6 +112,7 @@ The sound **before** -ed decides (same idea as 's).
 
 - **take** + road / route / way = use that way to get somewhere → take a different road, take the highway, take a shortcut, take the bus
 - **drive** needs a preposition → drive **on / along** a road
+- No preposition before the vehicle → drive a car; **to** for the place → drive to work; **by** for the way → go by car
 - **choose** is correct but stresses the decision → less natural for a habit
 
 ## think of vs think about
@@ -117,3 +120,26 @@ The sound **before** -ed decides (same idea as 's).
 - **think about** = spend time considering → "I'm thinking about the project." / "Would you ever think about moving to Da Nang?"
 - **think of** = (1) opinion → "What do you think of the traffic in Vietnam?" (2) an idea/memory comes to mind → "I can't think of his name." / "I thought of a good idea."
 - Plans: both work → "I'm thinking of / about changing jobs."
+
+## have to vs try to
+
+- **have to / must** + verb = you need the result → "I have to find a repair shop." (have to sounds more natural than must in speech)
+- **try to** + verb = you make the effort, it may not work → "I'll try to find a repair shop."
+
+## get + something + V3 (someone else does it)
+
+- "I need to **get my bike fixed**." (the shop fixes it) · get my hair cut · get the car washed
+- ASAP goes at the end → "I have to get my bike fixed ASAP."
+
+## Days of the week
+
+- Short forms (Mon, Tue/Tues, Wed, Thu/Thurs, Fri) are for chat only; say the full word out loud
+- **on** + day → "See you on Tuesday." (casual: "See you Tuesday.")
+- Add **s** for routines → "on Tuesdays and Thursdays" = every week
+- "Mon–Fri" in writing → say "Monday to Friday"
+
+## was helpful vs is helpful
+
+- **was** = it's finished → "Thanks, that was really helpful!" (after a call)
+- **is** = still true now → "This doc is really helpful."
+- After something just happened, use **that**: "that was helpful"
