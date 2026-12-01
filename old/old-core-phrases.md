@@ -118,3 +118,4 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "But now I live and work in the newer part of the city, so I don't come to the old centre much anymore." | why I don't come to the old centre much |
 | "My wife told me to cut down on food, so I cut my hair instead!" | haircut joke |
 | Them: "You don't feel cold, so you don't need a jacket?" → Me: "Actually, I'm cold, but I have to look cool!" | joke when teased about not wearing a jacket |
+| "If we don't book the restaurant today, we'll run the risk of not getting a table for Thursday." | run the risk of not + V-ing |

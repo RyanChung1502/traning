@@ -37,7 +37,6 @@
 - "Great! Let's finalise on Monday. You have a local guide this time, so get ready for things no big tour can offer!"
 - "Are you going back to the hotel first, or straight to the restaurant tonight?" → Me: "I'll go straight to the restaurant after work."
 - "How many people are coming to the party tonight?"
-- "If we don't book the restaurant today, we'll run the risk of not getting a table for Thursday."
 - "You look younger in person than on camera!"
 - "You look just like your photos!"
 - "I heard your flight was delayed. I hope you're not too tired! Are you still planning to come to the office today, or would you like to rest first?"
