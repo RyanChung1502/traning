@@ -143,6 +143,7 @@ The sound **before** -ed decides (same idea as 's).
 - **on** + day → "See you on Tuesday." (casual: "See you Tuesday.")
 - Add **s** for routines → "on Tuesdays and Thursdays" = every week
 - "Mon–Fri" in writing → say "Monday to Friday"
+- Habit → "I play badminton on Tuesdays." · Plan → "I'm playing badminton this Tuesday." · Past → "I played badminton on Tuesday." (the most recent one) / "I played Tuesday last week."
 
 ## was helpful vs is helpful
 

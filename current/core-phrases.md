@@ -10,7 +10,6 @@
 - Them: "How was your weekend?" → Me: "It was nice and relaxing. I spent most of it with my kids, and we went out for some local food. How was yours?" → Or: "It was great. On Saturday, I played badminton with my friends. On Sunday, we visited my relatives and had a big meal together. How was yours?"
 - After they tell you about their weekend → Me: "That sounds fun! Where did you go?"
 - "How was your day?" → Me: "It was pretty busy, but good. I got a lot done today!"
-- "I play badminton on Tuesdays." → Plan: "I'm playing badminton this Tuesday." → Past: "I played badminton on Tuesday." → Or: "I played Tuesday last week."
 - "Honestly, I don't know much about that. What makes you think so?"
 - "No, I haven't heard about that. What happened?"
 - "Try not to stay up too late."
