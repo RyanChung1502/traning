@@ -5,3 +5,5 @@ chuyển từ đó sang [old-kids-big.md](../old/old-kids-big.md) rồi lấy m�
 Cách ghi giống file đang học: `- Tên | hình`.
 
 ### Trái, phải, giữa
+
+### Trên, dưới
