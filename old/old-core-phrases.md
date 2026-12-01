@@ -107,3 +107,10 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "Were you surprised to see so many big container trucks going through the city centre? That's because Tien Sa Port is on the other side of the city." | explaining the container trucks |
 | "This sauce is made from fermented shrimp, and it has a very strong smell. Would you like to try a little, or would you prefer fish sauce?" | warning a guest about shrimp paste |
 | "No problem! So it'll be just our team tonight, and we'll plan another evening with you." | confirming a team-only evening |
+| "Charging is about three to four times cheaper than petrol in Vietnam. It's fast too. Thirty minutes of charging gives me about a hundred kilometres. A full charge takes about an hour and lasts almost two hundred." | electric car charging cost and speed |
+| "Let's eat a big lunch today, so we can skip dinner and save room for more beer at the party tonight!" | lunch joke before a party |
+| Guest: "I'll be in the office in another 45 mins - 1 hour, just catching up on some work." → Me: "No problem, take your time. See you soon!" | when a guest is running late |
+| "At lunchtime, you can take a nap in your chair, have a coffee at the café on the ground floor, or go up to the rooftop on the 6th floor to relax, whatever you prefer." | lunch break options for a guest |
+| "In Vietnam, there are small local restaurants on both sides of the street, so it's really easy to find something to eat." | describing street food in Vietnam |
+| "When we go out, we usually try two or three places, and we often finish with something sweet, like chè, a local Vietnamese dish." | eating out at several places |
+| "In the past, only fishermen lived here, and there was no bridge, so people crossed the river in round basket boats." | how the area used to be |
