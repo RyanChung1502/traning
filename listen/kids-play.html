@@ -144,8 +144,10 @@ const TOPICS=[
 // Turn [picture, name] pairs into items
 TOPICS.forEach(t=>{t.items=t.items.map(x=>Array.isArray(x)?{pic:x[0],label:x[1],say:x[1],ask:x[1]+' đâu?'}:x)});
 const BY_ID=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
-const PRAISE=['Đúng rồi, giỏi quá!','Giỏi lắm!','Đúng rồi!','Hay quá!','Con giỏi quá!'];
-const TRY_AGAIN='Chưa đúng, thử lại nhé.';
+// Quiz feedback: short and always the same, so kids learn it quickly
+const RIGHT='Đúng rồi.';
+const WRONG='Chưa đúng.';
+const NEW_QUESTION_DELAY=1000;  // new pictures show first, then the question, so kids notice it's a new one
 const COUNT_OBJS=['🍎','⭐','🐥','🎈','🌸','🐟','🍓','🦋','⚽','🧸'];
 
 // ---------- Small storage helpers (this phone only; the page works without them) ----------
@@ -260,39 +262,42 @@ function showTopic(t){
 
 // Quiz: ask "X đâu?", show 4 pictures (no names), tap the right one to win a star
 function showQuiz(t){
-  const run=++quizRun;let last=-1,target=null,locked=false;
+  const run=++quizRun;let last=-1,target=null,locked=false,askTimer=0;
   let stars=parseInt(load('kp-stars','0'),10)||0;
   view.innerHTML=topBar('Đố con',`hoc/${t.id}`,`<span class="stars" id="stars">⭐ ${stars}</span>`)+
     `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div><div class="grid quiz" id="opts"></div>`;
   bindBack();
   document.getElementById('again').onclick=()=>target&&speak(target.ask);
   const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-  function next(){
+  function next(first){
     if(run!==quizRun)return;
     locked=false;
     let ti;do{ti=Math.floor(Math.random()*t.items.length)}while(ti===last&&t.items.length>1);last=ti;target=t.items[ti];
     const others=shuffle(t.items.filter(x=>x!==target)).slice(0,3);
     const opts=shuffle([target,...others]);
-    document.getElementById('q').textContent=target.ask;
-    const box=document.getElementById('opts');
+    const q=document.getElementById('q');q.textContent=target.ask;popEl(q);
+    const box=document.getElementById('opts');popEl(box);
     box.innerHTML=opts.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.label)}">${picHtml(it)}</button>`).join('');
     box.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
       if(locked||b.disabled)return;
+      clearTimeout(askTimer);  // a tap during the wait: don't ask on top of the answer
       const it=opts[b.dataset.i];
       if(it===target){
         locked=true;b.classList.add('right');popEl(b);burst(b);
         stars++;save('kp-stars',String(stars));const s=document.getElementById('stars');s.textContent='⭐ '+stars;popEl(s);
-        await Promise.all([speak(PRAISE[Math.floor(Math.random()*PRAISE.length)]),wait(1200)]);
-        await wait(400);next();
+        await Promise.all([speak(RIGHT),wait(1200)]);
+        await wait(400);next(false);
       }else{
         b.classList.add('wrong');b.disabled=true;
         const asked=target;
-        if(await speak(TRY_AGAIN)&&run===quizRun&&target===asked&&!locked)speak(asked.ask);
+        if(await speak(WRONG)&&run===quizRun&&target===asked&&!locked)speak(asked.ask);  // then ask again
       }
     });
-    speak(target.ask);
+    // First question speaks inside the tap that opened the quiz (iPhone needs that); later ones wait a moment
+    if(first)speak(target.ask);
+    else{const asked=target;askTimer=setTimeout(()=>{if(run===quizRun&&target===asked&&!locked)speak(asked.ask)},NEW_QUESTION_DELAY)}
   }
-  next();
+  next(true);
 }
 
 // Screens live in the address hash, so the phone's back button works: #hoc/con-vat, #do/con-vat
