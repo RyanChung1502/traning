@@ -1,10 +1,5 @@
 # Exam cheatsheet
 
-### Talk About Priorities and Trade-offs (S18)
-- If we release on Friday, we run the risk of breaking the app over the weekend.
-- One advantage of street food is, it's cheap and local. One disadvantage is, it can be too spicy for the client.
-- The main trade-off is cost versus convenience. An electric car is cheaper to run, but it takes longer to charge than filling up a petrol car.
-
 ### Explain an Urgent Problem (S03)
 Our car is having a problem. We should have checked it before the long trip. We must find a repair shop as soon as possible. Let's try searching on Google Maps.
 
