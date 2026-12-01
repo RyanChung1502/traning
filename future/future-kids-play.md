@@ -11,3 +11,15 @@ Cách ghi giống file đang học: `- Tên | hình`.
 - Màu nâu | #8d5524
 - Màu đen | #222222
 - Màu trắng | #ffffff
+
+### Số đếm
+- Một | 1
+- Hai | 2
+- Ba | 3
+- Bốn | 4
+- Năm | 5
+- Sáu | 6
+- Bảy | 7
+- Tám | 8
+- Chín | 9
+- Mười | 10

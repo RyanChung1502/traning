@@ -34,18 +34,6 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Màu xanh lá | #43a047
 - Màu xanh dương | #1e88e5
 
-### Số đếm
-- Một | 1
-- Hai | 2
-- Ba | 3
-- Bốn | 4
-- Năm | 5
-- Sáu | 6
-- Bảy | 7
-- Tám | 8
-- Chín | 9
-- Mười | 10
-
 ### Cơ thể
 - Đôi mắt | 👀
 - Cái tai | 👂
