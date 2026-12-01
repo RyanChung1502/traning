@@ -4,7 +4,7 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 
 - Mỗi dòng: `- Tên | hình`. Tên là câu bé nghe (tối đa 4–5 chữ).
 - Hình là emoji (🐓), mã màu (#e53935), con số (3), hoặc tên hình vẽ sẵn trong trang
-  (meo, cho, mui, toc, ong, ba, bo, me, chi-thu, em-khoi).
+  (meo, cho, mui, toc, ca-chien, canh, ong, ba, bo, me, chi-thu, em-khoi).
 - Bé thuộc rồi → chuyển dòng sang [old-kids-play.md](../old/old-kids-play.md).
 - Muốn học thêm → lấy dòng từ [future-kids-play.md](../future/future-kids-play.md).
 
@@ -33,6 +33,14 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Màu vàng | #fdd835
 - Màu xanh lá | #43a047
 - Màu xanh dương | #1e88e5
+
+### Đồ ăn
+- Cơm | 🍚
+- Cá | ca-chien
+- Thịt | 🍖
+- Trứng ốp | 🍳
+- Rau | 🥬
+- Canh | canh
 
 ### Cơ thể
 - Đôi mắt | 👀
