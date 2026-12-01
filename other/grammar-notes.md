@@ -52,6 +52,10 @@ No plural form → always singular verb (is / looks / has).
 - Day + part of day takes **on** → "**on** Monday morning"
 - "on the next day" isn't wrong, just formal (stories, reports)
 
+**No in/on/at (and no "to") before these place words** → home, here, there, abroad, overseas, upstairs, downstairs, inside, outside, somewhere, anywhere, everywhere
+- "I'm going **home**" (not "to home") · "Come **here**." · "She works **abroad**." · "The café is **downstairs**."
+- Exception: staying → "I'm **at home** today"; moving → "I'm going **home**"
+
 ## go for + activity
 
 - **go for** + noun = go out to do something → go for lunch / a coffee / a drink / a walk / a run
