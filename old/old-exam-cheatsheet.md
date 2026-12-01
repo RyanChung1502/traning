@@ -96,3 +96,6 @@ We've confirmed Thursday evening for local food and drinks. We're currently choo
 
 ### Compare (S17)
 - Street food is the least expensive way to try local food.
+
+### Explain an Urgent Problem (S03)
+Our car is having a problem. We should have checked it before the long trip. We must find a repair shop as soon as possible. Let's try searching on Google Maps.

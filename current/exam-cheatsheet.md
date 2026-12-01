@@ -1,8 +1,5 @@
 # Exam cheatsheet
 
-### Explain an Urgent Problem (S03)
-Our car is having a problem. We should have checked it before the long trip. We must find a repair shop as soon as possible. Let's try searching on Google Maps.
-
 ### Basic Presentations (S28)
 Let me tell you about Hai Van Pass, one of the most beautiful roads in Vietnam.
 First of all, the views are amazing: you can see the sea and the mountains from the top.
