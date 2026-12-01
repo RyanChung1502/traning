@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cài đặt Bé học vui</title>
+<style>
+/* Parent-only page: voice check, install help, speed and voice for kids-play.html (saved on this phone) */
+:root{--bg:#fff8ec;--fg:#2a2233;--muted:#6b6275;--card:#ffffff;--line:#eadfcd;--accent:#ff7a45;--accent-ink:#ffffff;
+  --ok:#2e9d4f;--ok-bg:#d9f5e1;--warn-bg:#fff1c7;--warn-line:#e7b733;
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#17151f;--fg:#f3eef8;--muted:#b3aabf;--card:#231f2e;--line:#3a3448;--accent:#ff9a6b;--accent-ink:#1b1310;
+  --ok:#6fd68f;--ok-bg:#1d3a27;--warn-bg:#3b3116;--warn-line:#c99a2a;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.45}
+.wrap{max-width:620px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+h1{font-size:1.7rem;margin:4px 0 4px}
+.sub{color:var(--muted);margin:0 0 16px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;margin:0 0 16px}
+.box p{margin:0 0 6px}.box p:last-child{margin:0}
+.ok{background:var(--ok-bg);border-color:var(--ok)}
+.warn{background:var(--warn-bg);border-color:var(--warn-line)}
+[hidden]{display:none!important}
+label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:6px 0 12px}
+select{font:inherit;color:inherit;min-height:44px;max-width:100%;min-width:150px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:4px 8px}
+button,a.btn{font:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none}
+button{border:2px solid var(--line);background:var(--bg);color:var(--fg)}
+button:disabled{opacity:.45;cursor:default}
+a.btn{background:var(--accent);color:var(--accent-ink);border:0;width:100%}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.muted{color:var(--muted);font-size:.95rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Cài đặt Bé học vui</h1>
+<p class="sub">Trang này cho bố mẹ. Cài đặt được lưu trên máy này, trang chơi sẽ tự dùng.</p>
+
+<div class="box" id="status"><p>Đang kiểm tra giọng đọc…</p></div>
+
+<div class="box warn" id="help" hidden>
+  <p><strong>Máy chưa có giọng đọc tiếng Việt.</strong> Trang chơi sẽ không đọc, để tránh giọng nước ngoài.</p>
+  <p><strong>iPhone:</strong> Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Việt › tải giọng <em>Linh</em>. Sau đó mở lại trang bằng Safari.</p>
+  <p><strong>Android:</strong> Cài đặt › Quản lý chung › Ngôn ngữ › Chuyển văn bản thành giọng nói › Google › Cài đặt dữ liệu giọng nói › Tiếng Việt. Sau đó mở lại trang bằng Chrome.</p>
+</div>
+
+<div class="box">
+  <label for="rate">Tốc độ <select id="rate"><option value="0.6">Rất chậm</option><option value="0.75">Chậm</option><option value="0.9">Hơi chậm</option><option value="1">Bình thường</option></select></label>
+  <label for="voice">Giọng <select id="voice"></select></label>
+  <button id="test">▶ Nghe thử</button>
+  <p class="muted" style="margin-top:10px">Chỉ dùng giọng tiếng Việt có sẵn trên máy.</p>
+</div>
+
+<a class="btn" href="kids-play.html">Mở trang chơi →</a>
+</div>
+<script>
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+const synth=window.speechSynthesis,vSel=document.getElementById('voice'),rSel=document.getElementById('rate');
+const status=document.getElementById('status'),help=document.getElementById('help'),testBtn=document.getElementById('test');
+let voices=[],checked=false;
+rSel.value=load('kp-rate','0.75');if(!rSel.value)rSel.value='0.75';
+rSel.onchange=()=>save('kp-rate',rSel.value);
+vSel.onchange=()=>{const v=voices[vSel.value];if(v)save('kp-voice',v.name)};
+function show(){
+  if(!synth){status.className='box warn';status.innerHTML='<p>Trình duyệt này không hỗ trợ đọc. Hãy mở bằng Safari (iPhone) hoặc Chrome (Android).</p>';help.hidden=true;return}
+  if(voices.length){
+    status.className='box ok';status.innerHTML='<p>✅ <strong>Đã có giọng tiếng Việt.</strong> Trang chơi sẵn sàng.</p>';help.hidden=true;
+  }else if(checked){
+    status.className='box warn';status.innerHTML='<p>❌ <strong>Chưa có giọng tiếng Việt.</strong></p>';help.hidden=false;
+  }
+  testBtn.disabled=!voices.length;
+}
+function loadVoices(){
+  if(!synth)return show();
+  voices=synth.getVoices().filter(v=>/^vi([-_]|$)/i.test(v.lang)||/vietnam|tiếng việt|linh/i.test(v.name));
+  vSel.innerHTML='';
+  voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name;vSel.appendChild(o)});
+  if(!voices.length)vSel.innerHTML='<option>Chưa có giọng tiếng Việt</option>';
+  // Same choice as the play page: the saved voice, else an on-device voice, else the first one
+  let pick=voices.findIndex(v=>v.name===load('kp-voice',''));
+  if(pick<0)pick=voices.findIndex(v=>v.localService);
+  if(pick<0&&voices.length)pick=0;
+  if(pick>=0)vSel.value=pick;
+  show();
+}
+if(synth){loadVoices();synth.addEventListener?synth.addEventListener('voiceschanged',loadVoices):(synth.onvoiceschanged=loadVoices)}
+// Some phones list voices a moment late, so wait before saying none was found
+setTimeout(()=>{checked=true;show()},1500);
+show();
+testBtn.onclick=()=>{
+  const v=voices[vSel.value];if(!synth||!v)return;
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance('Con mèo.');u.lang='vi-VN';u.voice=v;u.rate=parseFloat(rSel.value)||0.75;
+  synth.speak(u);
+};
+</script>
+</body>
+</html>

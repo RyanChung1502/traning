@@ -11,7 +11,7 @@
    Everything is in this one file (no fonts, images or data from the network), so it keeps working offline once loaded. */
 :root{
   --bg:#fff8ec;--fg:#2a2233;--muted:#6b6275;--card:#ffffff;--line:#eadfcd;--accent:#ff7a45;--accent-ink:#ffffff;
-  --ok:#2e9d4f;--ok-bg:#d9f5e1;--warn-bg:#fff1c7;--warn-line:#e7b733;
+  --ok:#2e9d4f;--ok-bg:#d9f5e1;
   --t1:#ffe3a3;--t1b:#f0bf4c;--t2:#ffd0c7;--t2b:#f0907c;--t3:#e4d4ff;--t3b:#a987f0;
   --t4:#c9ebff;--t4b:#5fb4e8;--t5:#cdefd6;--t5b:#62c07c;--t6:#ffd3e8;--t6b:#ee7fb3;
   --font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
@@ -19,7 +19,7 @@
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#17151f;--fg:#f3eef8;--muted:#b3aabf;--card:#231f2e;--line:#3a3448;--accent:#ff9a6b;--accent-ink:#1b1310;
-  --ok:#6fd68f;--ok-bg:#1d3a27;--warn-bg:#3b3116;--warn-line:#c99a2a;
+  --ok:#6fd68f;--ok-bg:#1d3a27;
   --t1:#4a3b12;--t1b:#a88426;--t2:#4d2620;--t2b:#b8604f;--t3:#33295a;--t3b:#8167c9;
   --t4:#173f57;--t4b:#3c8fc0;--t5:#1d4428;--t5b:#4a9b60;--t6:#4f2340;--t6b:#c05a8c;
   color-scheme:dark;
@@ -87,31 +87,12 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 @keyframes fly{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* No Vietnamese voice: explain how to install one */
-.warn{background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:18px;padding:12px 14px;margin:0 0 16px;font-size:1rem}
-.warn p{margin:0 0 6px}.warn p:last-child{margin:0}
-.warn[hidden]{display:none}
-details.set{margin-top:28px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:4px 14px}
-details.set summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
-details.set label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}
-details.set select{min-height:44px;max-width:100%;min-width:150px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:4px 8px}
-.foot{color:var(--muted);font-size:.9rem;margin-top:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-<div class="warn" id="warn" hidden>
-  <p><strong>Máy chưa có giọng đọc tiếng Việt.</strong> Trang sẽ không đọc, để tránh giọng nước ngoài.</p>
-  <p><strong>iPhone:</strong> Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Việt › tải giọng <em>Linh</em>. Sau đó mở lại trang bằng Safari.</p>
-  <p><strong>Android:</strong> Cài đặt › Quản lý chung › Ngôn ngữ › Chuyển văn bản thành giọng nói › Google › Cài đặt dữ liệu giọng nói › Tiếng Việt. Sau đó mở lại trang bằng Chrome.</p>
-</div>
+<!-- Nothing but the game here (kids tap everything). Voice help + settings: kids-play-setup.html -->
 <main id="view"></main>
-<details class="set" id="set">
-  <summary>⚙️ Cài đặt giọng đọc</summary>
-  <label for="rate">Tốc độ <select id="rate"><option value="0.6">Rất chậm</option><option value="0.75" selected>Chậm</option><option value="0.9">Hơi chậm</option><option value="1">Bình thường</option></select></label>
-  <label for="voice">Giọng <select id="voice"></select></label>
-  <p class="foot" id="vnote"></p>
-</details>
 </div>
 <div id="fx" aria-hidden="true"></div>
 <script>
@@ -170,33 +151,23 @@ function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch
 function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 
 // ---------- Voice: Vietnamese only, never a foreign fallback ----------
-const synth=window.speechSynthesis;const vSel=document.getElementById('voice'),rSel=document.getElementById('rate');
-let voices=[],token=0;
-rSel.value=load('kp-rate','0.75');if(!rSel.value)rSel.value='0.75';
-rSel.onchange=()=>save('kp-rate',rSel.value);
-vSel.onchange=()=>{const v=voices[vSel.value];if(v)save('kp-voice',v.name)};
+// Voice and speed come from kids-play-setup.html (same phone). No voice → stay silent, never a foreign voice.
+const synth=window.speechSynthesis;
+let voices=[],voice=null,token=0;
+const rate=()=>parseFloat(load('kp-rate','0.75'))||0.75;
 function loadVoices(){
   if(!synth)return;
   voices=synth.getVoices().filter(v=>/^vi([-_]|$)/i.test(v.lang)||/vietnam|tiếng việt|linh/i.test(v.name));
-  vSel.innerHTML='';
-  voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name;vSel.appendChild(o)});
-  if(!voices.length)vSel.innerHTML='<option>Chưa có giọng tiếng Việt</option>';
-  // Prefer the voice chosen before, else an on-device voice (more natural, works offline on iPhone)
-  let pick=voices.findIndex(v=>v.name===load('kp-voice',''));
-  if(pick<0)pick=voices.findIndex(v=>v.localService);
-  if(pick>=0)vSel.value=pick;
-  if(voices.length)document.getElementById('warn').hidden=true;
-  document.getElementById('vnote').textContent=voices.length?'Chỉ dùng giọng tiếng Việt có sẵn trên máy.':'Chưa có giọng tiếng Việt. Xem hướng dẫn ở đầu trang.';
+  // The voice chosen on the setup page, else an on-device voice (more natural, works offline on iPhone), else any Vietnamese one
+  voice=voices.find(v=>v.name===load('kp-voice',''))||voices.find(v=>v.localService)||voices[0]||null;
 }
 if(synth){loadVoices();synth.addEventListener?synth.addEventListener('voiceschanged',loadVoices):(synth.onvoiceschanged=loadVoices)}
-// Some phones list voices a moment late, so wait before showing the install help
-setTimeout(()=>{if(!voices.length)document.getElementById('warn').hidden=false},1500);
-const stripPics=t=>t.replace(/[\p{Extended_Pictographic}️‍]/gu,'').replace(/\s+/g,' ').trim();
+const stripPics=t=>t.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim();
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 // Speak one line; split at commas for a short pause. Resolves when done (or right away if no voice).
 function speak(text){
   return new Promise(res=>{
-    const v=voices[vSel.value];
+    const v=voice;
     if(!synth||!v)return res(false);
     synth.cancel();const my=++token;
     const segs=stripPics(text).split(',').map(s=>s.trim()).filter(Boolean);
@@ -206,7 +177,7 @@ function speak(text){
       if(i>=segs.length)return res(true);
       const seg=segs[i++];
       let u;
-      try{u=new SpeechSynthesisUtterance(seg);u.lang='vi-VN';u.voice=v;u.rate=parseFloat(rSel.value)||0.75}
+      try{u=new SpeechSynthesisUtterance(seg);u.lang='vi-VN';u.voice=v;u.rate=rate()}
       catch(e){return res(false)}  // never let a speech error freeze the page
       let done=false;
       const fin=()=>{if(done)return;done=true;clearTimeout(guard);setTimeout(next,i<segs.length?450:0)};
