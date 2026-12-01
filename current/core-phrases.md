@@ -47,5 +47,3 @@
 - "What do you like to do when you're not working?"
 - "What do you usually do at lunchtime?" → Me: "In Vietnam, we usually get a one-hour lunch break, and some companies even give an hour and a half." → Follow-up: "So what time do people usually finish work in New Zealand?"
 - "Would you ever think about moving to Da Nang?" → Or: "Have you ever thought about moving to Da Nang?"
-- Guest: "Do you come here often?" → Me: "I studied at university here and then stayed to work, so I know the old streets quite well."
-- "But now I live and work in the newer part of the city, so I don't come to the old centre much anymore."

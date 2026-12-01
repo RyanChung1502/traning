@@ -114,3 +114,5 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "In Vietnam, there are small local restaurants on both sides of the street, so it's really easy to find something to eat." | describing street food in Vietnam |
 | "When we go out, we usually try two or three places, and we often finish with something sweet, like chè, a local Vietnamese dish." | eating out at several places |
 | "In the past, only fishermen lived here, and there was no bridge, so people crossed the river in round basket boats." | how the area used to be |
+| Guest: "Do you come here often?" → Me: "I studied at university here and then stayed to work, so I know the old streets quite well." | answering "Do you come here often?" |
+| "But now I live and work in the newer part of the city, so I don't come to the old centre much anymore." | why I don't come to the old centre much |
