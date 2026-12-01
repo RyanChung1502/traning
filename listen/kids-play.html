@@ -132,7 +132,8 @@ const NOSE=`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient 
 const NUM_WORDS=['một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const TOPICS=[
-  {id:'con-vat',name:'Con vật',icon:'🐱',t:1,items:[['🐱','Con mèo'],['🐶','Con chó'],['🐔','Con gà'],['🦆','Con vịt'],['🐟','Con cá'],['🐄','Con bò'],['🐷','Con heo'],['🐘','Con voi']]},
+  // Full-body animal emoji (not the face-only ones like 🐱 🐶 🐷)
+  {id:'con-vat',name:'Con vật',icon:'🐈',t:1,items:[['🐈','Con mèo'],['🐕','Con chó'],['🐓','Con gà'],['🦆','Con vịt'],['🐟','Con cá'],['🐄','Con bò'],['🐖','Con heo'],['🐘','Con voi']]},
   {id:'trai-cay',name:'Trái cây',icon:'🍎',t:2,items:[['🍎','Quả táo'],['🍌','Quả chuối'],['🍊','Quả cam'],['🍇','Quả nho'],['🍉','Dưa hấu'],['🍓','Quả dâu'],['🥭','Quả xoài'],['🍐','Quả lê']]},
   {id:'mau-sac',name:'Màu sắc',icon:'🎨',t:3,items:[['#e53935','Màu đỏ'],['#fb8c00','Màu cam'],['#fdd835','Màu vàng'],['#43a047','Màu xanh lá'],['#1e88e5','Màu xanh dương'],
     ['#8e24aa','Màu tím'],['#f06292','Màu hồng'],['#8d5524','Màu nâu'],['#222222','Màu đen'],['#ffffff','Màu trắng']].map(([c,n])=>[blob(c),n])},
