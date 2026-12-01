@@ -56,6 +56,12 @@ lives in the linked files, but these apply every message.
 - [old-pronunciation-watchlist.md](old/old-pronunciation-watchlist.md) — sounds I've fixed
 - [old-corrections.md](old/old-corrections.md) — corrections that now come out naturally
 
+## Grammar notes
+
+When adding to [grammar-notes.md](other/grammar-notes.md), show only the correct
+forms. Don't write wrong examples (❌ lines, "the both sides") — Ryan wants his
+eyes to get used to the right version only.
+
 ## Logging corrections
 
 When Ryan says to log a correction (or "add that to my corrections"), append the
