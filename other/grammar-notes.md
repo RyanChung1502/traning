@@ -149,3 +149,10 @@ The sound **before** -ed decides (same idea as 's).
 - **was** = it's finished → "Thanks, that was really helpful!" (after a call)
 - **is** = still true now → "This doc is really helpful."
 - After something just happened, use **that**: "that was helpful"
+
+## need more time for / to
+
+- **for** + noun → a thing ("for the report") or an -ing activity ("for testing")
+- **to** + base verb → "I need more time to finish testing."
+- An -ing activity needs no article → for testing, for reporting, for coding
+- A single countable thing needs "the" / "a" → for the report
