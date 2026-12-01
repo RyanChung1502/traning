@@ -108,19 +108,23 @@ function person(o){
   if(o.brows)extra+=`<path d="M43 48 H54 M66 48 H77" stroke="${hc}" stroke-width="4" stroke-linecap="round"/>`;
   if(o.tuft)extra+=`<path d="M58 22 Q58 6 73 9" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
   if(o.bow)extra+=`<path d="M78 24 L92 18 L92 32 Z M78 24 L66 18 L66 32 Z" fill="#ff5fa2"/><circle cx="79" cy="25" r="4" fill="#ff8fc0"/>`;
-  if(o.shine)extra+=`<path d="M100 20 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z M14 34 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="#ffc93c"/>`;
-  return `<svg viewBox="0 0 120 120" aria-hidden="true">${o.shine?extra:''}<g transform="translate(${tx} ${ty}) scale(${s})">${longHair}`+
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(${tx} ${ty}) scale(${s})">${longHair}`+
     `<path d="M18 120 Q18 90 60 88 Q102 90 102 120 Z" fill="${o.shirt}"/><rect x="51" y="76" width="18" height="16" fill="${skin}"/>${ears}`+
     `<circle cx="60" cy="56" r="30" fill="${skin}"/><path d="M29 56 Q26 20 60 20 Q94 20 91 56 Q86 34 60 34 Q34 34 29 56 Z" fill="${hc}"/>`+
     `<circle cx="49" cy="59" r="3.8" fill="#2b2b2b"/><circle cx="71" cy="59" r="3.8" fill="#2b2b2b"/>`+
     `<circle cx="42" cy="69" r="5" fill="#ff8fa3" opacity=".5"/><circle cx="78" cy="69" r="5" fill="#ff8fa3" opacity=".5"/>`+
-    `<path d="M50 71 Q60 81 70 71" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>${o.shine?'':extra}</g></svg>`;
+    `<path d="M50 71 Q60 81 70 71" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>${extra}</g></svg>`;
 }
 // A paint blob for the colors topic; the outline follows the text color so white and black still show
 function blob(c){
   return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 C88 8 110 28 108 56 C106 84 92 110 62 108 C32 106 10 90 12 60 C14 32 32 12 60 10 Z" fill="${c}" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/>`+
     `<ellipse cx="42" cy="38" rx="14" ry="8" fill="#fff" opacity=".4" transform="rotate(-25 42 38)"/></svg>`;
 }
+
+// Hair only: a hairstyle with the face area left open
+const HAIR=`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="hairG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4424"/><stop offset="1" stop-color="#4e2814"/></linearGradient></defs><path d="M12 104 C6 60 16 8 60 8 C104 8 114 60 108 104 L102 110 L97 104 L92 110 L86 104 L84 60 C82 50 78 48 74 50 C72 58 64 56 62 48 C58 56 50 56 48 48 C44 56 38 52 36 60 L34 104 L28 110 L23 104 L18 110 Z" fill="url(#hairG)"/><g fill="none" stroke="#3a1d0e" stroke-width="2.2" stroke-linecap="round" opacity=".5"><path d="M60 12 C44 18 28 40 24 72"/><path d="M60 12 C76 18 92 40 96 72"/><path d="M46 16 C34 30 22 60 20 98"/><path d="M74 16 C86 30 98 60 100 98"/><path d="M60 14 C56 28 52 36 48 46"/><path d="M60 14 C64 28 68 36 72 46"/></g><path d="M32 26 C42 15 56 12 70 14" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".28"/></svg>`;
+// Nose, front view: bridge fading in from the top, rounded tip, wings and two nostrils
+const NOSE=`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="noseFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c39c" stop-opacity="0"/><stop offset=".3" stop-color="#f3c39c"/><stop offset="1" stop-color="#e9b089"/></linearGradient><linearGradient id="noseLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98b62" stop-opacity="0"/><stop offset=".35" stop-color="#c98b62"/></linearGradient></defs><path d="M50 6 C50 34 44 58 32 74 C24 86 28 103 44 103 C50 103 53 100 57 102 C59 103 61 103 63 102 C67 100 70 103 76 103 C92 103 96 86 88 74 C76 58 70 34 70 6 Z" fill="url(#noseFill)"/><path d="M50 6 C50 34 44 58 32 74 C24 86 28 103 44 103 C50 103 53 100 57 102 C59 103 61 103 63 102 C67 100 70 103 76 103 C92 103 96 86 88 74 C76 58 70 34 70 6" fill="none" stroke="url(#noseLine)" stroke-width="2.5" stroke-linejoin="round"/><path d="M39 78 C32 86 34 97 44 99" stroke="#c98b62" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M81 78 C88 86 86 97 76 99" stroke="#c98b62" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="49" cy="94" rx="7.5" ry="4" fill="#7a4030" transform="rotate(18 49 94)"/><ellipse cx="71" cy="94" rx="7.5" ry="4" fill="#7a4030" transform="rotate(-18 71 94)"/><ellipse cx="60" cy="83" rx="10" ry="7" fill="#fff" opacity=".45"/><ellipse cx="60" cy="46" rx="3" ry="13" fill="#fff" opacity=".3"/></svg>`;
 
 // ---------- What the page shows and says ----------
 // say = what the voice reads when tapped (max 4-5 words; a comma makes a short pause).
@@ -133,8 +137,8 @@ const TOPICS=[
   {id:'mau-sac',name:'Màu sắc',icon:'🎨',t:3,items:[['#e53935','Màu đỏ'],['#fb8c00','Màu cam'],['#fdd835','Màu vàng'],['#43a047','Màu xanh lá'],['#1e88e5','Màu xanh dương'],
     ['#8e24aa','Màu tím'],['#f06292','Màu hồng'],['#8d5524','Màu nâu'],['#222222','Màu đen'],['#ffffff','Màu trắng']].map(([c,n])=>[blob(c),n])},
   {id:'so-dem',name:'Số đếm',icon:'🔢',t:4,numbers:true,items:NUM_WORDS.map((w,i)=>({digit:String(i+1),label:w,say:cap(w),ask:'Số '+w+' đâu?'}))},
-  {id:'co-the',name:'Cơ thể',icon:'✋',t:5,items:[['👀','Đôi mắt'],['👂','Cái tai'],['👃','Cái mũi'],['👄','Cái miệng'],['🦷','Cái răng'],['✋','Bàn tay'],['🦶','Bàn chân'],
-    [person({long:true,hc:'#7a3e1d',shirt:'#9ad0f5',shine:true}),'Mái tóc']]},
+  {id:'co-the',name:'Cơ thể',icon:'✋',t:5,items:[['👀','Đôi mắt'],['👂','Cái tai'],[NOSE,'Cái mũi'],['👄','Cái miệng'],['🦷','Cái răng'],['✋','Bàn tay'],['🦶','Bàn chân'],
+    [HAIR,'Mái tóc']]},
   {id:'gia-dinh',name:'Gia đình',icon:'👨‍👩‍👦‍👦',t:6,items:[
     [person({brows:true,shirt:'#4f7fd9'}),'Bố'],
     [person({long:true,bow:true,shirt:'#f27aa6'}),'Mẹ'],
