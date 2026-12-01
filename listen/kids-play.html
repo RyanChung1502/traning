@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151f" media="(prefers-color-scheme: dark)">
+<title>Bé học vui</title>
+<style>
+/* Phone-first play page: home = 6 topic tiles; topic = picture cards; quiz = 4 choices.
+   Everything is in this one file (no fonts, images or data from the network), so it keeps working offline once loaded. */
+:root{
+  --bg:#fff8ec;--fg:#2a2233;--muted:#6b6275;--card:#ffffff;--line:#eadfcd;--accent:#ff7a45;--accent-ink:#ffffff;
+  --ok:#2e9d4f;--ok-bg:#d9f5e1;--warn-bg:#fff1c7;--warn-line:#e7b733;
+  --t1:#ffe3a3;--t1b:#f0bf4c;--t2:#ffd0c7;--t2b:#f0907c;--t3:#e4d4ff;--t3b:#a987f0;
+  --t4:#c9ebff;--t4b:#5fb4e8;--t5:#cdefd6;--t5b:#62c07c;--t6:#ffd3e8;--t6b:#ee7fb3;
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17151f;--fg:#f3eef8;--muted:#b3aabf;--card:#231f2e;--line:#3a3448;--accent:#ff9a6b;--accent-ink:#1b1310;
+  --ok:#6fd68f;--ok-bg:#1d3a27;--warn-bg:#3b3116;--warn-line:#c99a2a;
+  --t1:#4a3b12;--t1b:#a88426;--t2:#4d2620;--t2b:#b8604f;--t3:#33295a;--t3b:#8167c9;
+  --t4:#173f57;--t4b:#3c8fc0;--t5:#1d4428;--t5b:#4a9b60;--t6:#4f2340;--t6b:#c05a8c;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.4;overflow-x:hidden}
+.wrap{max-width:620px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 16px}
+
+/* Top bar on topic + quiz screens */
+.top{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.top h2{font-size:1.5rem;margin:0;flex:1;min-width:0}
+.back{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:52px;font-weight:700;font-size:1.05rem}
+.stars{font-weight:800;font-size:1.2rem;white-space:nowrap}
+.stars.bump{animation:pop .5s}
+
+/* Big tiles and picture cards share one look */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:12px 8px;
+  border-radius:26px;border:3px solid var(--tb);background:var(--tc);box-shadow:0 5px 0 var(--tb);user-select:none;-webkit-user-select:none;
+  transition:transform .08s,box-shadow .08s}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tb)}
+.pic{font-size:clamp(56px,17vw,78px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pic svg{display:block;width:clamp(84px,25vw,110px);height:auto}
+.name{font-weight:800;font-size:1.3rem;text-align:center}
+.t1{--tc:var(--t1);--tb:var(--t1b)}.t2{--tc:var(--t2);--tb:var(--t2b)}.t3{--tc:var(--t3);--tb:var(--t3b)}
+.t4{--tc:var(--t4);--tb:var(--t4b)}.t5{--tc:var(--t5);--tb:var(--t5b)}.t6{--tc:var(--t6);--tb:var(--t6b)}
+
+.quizbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:64px;margin:0 0 16px;border:0;border-radius:20px;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.35rem;box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 70%,#000)}
+.quizbtn:active{transform:translateY(4px);box-shadow:none}
+
+/* Numbers: a stage that shows N objects, then a compact 5-column keypad */
+.stage{background:var(--card);border:3px dashed var(--t4b);border-radius:24px;padding:14px;margin:0 0 14px;text-align:center}
+.stage .big{font-size:3.4rem;font-weight:900;line-height:1;min-height:3.4rem}
+.stage .objs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;min-height:104px;align-content:center;margin-top:8px}
+.stage .objs span{font-size:clamp(30px,9vw,42px);line-height:1.2;animation:pop .35s both;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.stage .hint{color:var(--muted);grid-column:1/-1}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.nums .tile{min-height:84px;border-radius:20px;padding:6px 2px;gap:0}
+.nums .digit{font-size:2.1rem;font-weight:900;line-height:1}
+.nums .name{font-size:.9rem;font-weight:700}
+
+/* Quiz */
+.ask{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 14px;margin:0 0 16px}
+.ask .q{flex:1;min-width:0;font-size:1.7rem;font-weight:900}
+.again{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:999px;min-height:52px;padding:0 16px;font-weight:700}
+.quiz .tile{min-height:160px}
+.quiz .digit{font-size:4rem;font-weight:900;line-height:1}
+.tile.right{--tc:var(--ok-bg);--tb:var(--ok)}
+.tile.wrong{opacity:.35;animation:shake .4s}
+.tile[disabled]{cursor:default}
+
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+#fx span{position:absolute;font-size:34px;animation:fly .9s ease-out forwards;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+@keyframes fly{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* No Vietnamese voice: explain how to install one */
+.warn{background:var(--warn-bg);border:2px solid var(--warn-line);border-radius:18px;padding:12px 14px;margin:0 0 16px;font-size:1rem}
+.warn p{margin:0 0 6px}.warn p:last-child{margin:0}
+.warn[hidden]{display:none}
+details.set{margin-top:28px;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:4px 14px}
+details.set summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:700}
+details.set label{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 12px}
+details.set select{min-height:44px;max-width:100%;min-width:150px;border-radius:10px;border:2px solid var(--line);background:var(--bg);padding:4px 8px}
+.foot{color:var(--muted);font-size:.9rem;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="warn" id="warn" hidden>
+  <p><strong>Máy chưa có giọng đọc tiếng Việt.</strong> Trang sẽ không đọc, để tránh giọng nước ngoài.</p>
+  <p><strong>iPhone:</strong> Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Việt › tải giọng <em>Linh</em>. Sau đó mở lại trang bằng Safari.</p>
+  <p><strong>Android:</strong> Cài đặt › Quản lý chung › Ngôn ngữ › Chuyển văn bản thành giọng nói › Google › Cài đặt dữ liệu giọng nói › Tiếng Việt. Sau đó mở lại trang bằng Chrome.</p>
+</div>
+<main id="view"></main>
+<details class="set" id="set">
+  <summary>⚙️ Cài đặt giọng đọc</summary>
+  <label for="rate">Tốc độ <select id="rate"><option value="0.6">Rất chậm</option><option value="0.75" selected>Chậm</option><option value="0.9">Hơi chậm</option><option value="1">Bình thường</option></select></label>
+  <label for="voice">Giọng <select id="voice"></select></label>
+  <p class="foot" id="vnote"></p>
+</details>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<script>
+// ---------- Pictures drawn here (inline SVG), no images from other sites ----------
+// A simple cartoon person. s = size (kids are smaller), anchored at the bottom middle.
+function person(o){
+  const s=o.s||1,tx=60*(1-s),ty=120*(1-s),hc=o.hc||'#3b2a20',skin='#f6c9a0';
+  const longHair=o.long?`<path d="M26 60 Q24 16 60 16 Q96 16 94 60 L97 102 Q60 110 23 102 Z" fill="${hc}"/>`:'';
+  const ears=o.long?'':`<circle cx="31" cy="58" r="7" fill="${skin}"/><circle cx="89" cy="58" r="7" fill="${skin}"/>`;
+  let extra='';
+  if(o.brows)extra+=`<path d="M43 48 H54 M66 48 H77" stroke="${hc}" stroke-width="4" stroke-linecap="round"/>`;
+  if(o.tuft)extra+=`<path d="M58 22 Q58 6 73 9" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  if(o.bow)extra+=`<path d="M78 24 L92 18 L92 32 Z M78 24 L66 18 L66 32 Z" fill="#ff5fa2"/><circle cx="79" cy="25" r="4" fill="#ff8fc0"/>`;
+  if(o.shine)extra+=`<path d="M100 20 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z M14 34 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2Z" fill="#ffc93c"/>`;
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">${o.shine?extra:''}<g transform="translate(${tx} ${ty}) scale(${s})">${longHair}`+
+    `<path d="M18 120 Q18 90 60 88 Q102 90 102 120 Z" fill="${o.shirt}"/><rect x="51" y="76" width="18" height="16" fill="${skin}"/>${ears}`+
+    `<circle cx="60" cy="56" r="30" fill="${skin}"/><path d="M29 56 Q26 20 60 20 Q94 20 91 56 Q86 34 60 34 Q34 34 29 56 Z" fill="${hc}"/>`+
+    `<circle cx="49" cy="59" r="3.8" fill="#2b2b2b"/><circle cx="71" cy="59" r="3.8" fill="#2b2b2b"/>`+
+    `<circle cx="42" cy="69" r="5" fill="#ff8fa3" opacity=".5"/><circle cx="78" cy="69" r="5" fill="#ff8fa3" opacity=".5"/>`+
+    `<path d="M50 71 Q60 81 70 71" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>${o.shine?'':extra}</g></svg>`;
+}
+// A paint blob for the colors topic; the outline follows the text color so white and black still show
+function blob(c){
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 C88 8 110 28 108 56 C106 84 92 110 62 108 C32 106 10 90 12 60 C14 32 32 12 60 10 Z" fill="${c}" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/>`+
+    `<ellipse cx="42" cy="38" rx="14" ry="8" fill="#fff" opacity=".4" transform="rotate(-25 42 38)"/></svg>`;
+}
+
+// ---------- What the page shows and says ----------
+// say = what the voice reads when tapped (max 4-5 words; a comma makes a short pause).
+// ask = the quiz question. Pictures (emoji/SVG) are never read aloud.
+const NUM_WORDS=['một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const TOPICS=[
+  {id:'con-vat',name:'Con vật',icon:'🐱',t:1,items:[['🐱','Con mèo'],['🐶','Con chó'],['🐔','Con gà'],['🦆','Con vịt'],['🐟','Con cá'],['🐄','Con bò'],['🐷','Con heo'],['🐘','Con voi']]},
+  {id:'trai-cay',name:'Trái cây',icon:'🍎',t:2,items:[['🍎','Quả táo'],['🍌','Quả chuối'],['🍊','Quả cam'],['🍇','Quả nho'],['🍉','Dưa hấu'],['🍓','Quả dâu'],['🥭','Quả xoài'],['🍐','Quả lê']]},
+  {id:'mau-sac',name:'Màu sắc',icon:'🎨',t:3,items:[['#e53935','Màu đỏ'],['#fb8c00','Màu cam'],['#fdd835','Màu vàng'],['#43a047','Màu xanh lá'],['#1e88e5','Màu xanh dương'],
+    ['#8e24aa','Màu tím'],['#f06292','Màu hồng'],['#8d5524','Màu nâu'],['#222222','Màu đen'],['#ffffff','Màu trắng']].map(([c,n])=>[blob(c),n])},
+  {id:'so-dem',name:'Số đếm',icon:'🔢',t:4,numbers:true,items:NUM_WORDS.map((w,i)=>({digit:String(i+1),label:w,say:cap(w),ask:'Số '+w+' đâu?'}))},
+  {id:'co-the',name:'Cơ thể',icon:'✋',t:5,items:[['👀','Đôi mắt'],['👂','Cái tai'],['👃','Cái mũi'],['👄','Cái miệng'],['🦷','Cái răng'],['✋','Bàn tay'],['🦶','Bàn chân'],
+    [person({long:true,hc:'#7a3e1d',shirt:'#9ad0f5',shine:true}),'Mái tóc']]},
+  {id:'gia-dinh',name:'Gia đình',icon:'👨‍👩‍👦‍👦',t:6,items:[
+    [person({brows:true,shirt:'#4f7fd9'}),'Bố'],
+    [person({long:true,bow:true,shirt:'#f27aa6'}),'Mẹ'],
+    [person({s:.86,shirt:'#f5a623'}),'Anh Thư'],
+    [person({s:.72,tuft:true,shirt:'#4cbf6a'}),'Em Khôi']]}
+];
+// Turn [picture, name] pairs into items
+TOPICS.forEach(t=>{t.items=t.items.map(x=>Array.isArray(x)?{pic:x[0],label:x[1],say:x[1],ask:x[1]+' đâu?'}:x)});
+const BY_ID=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const PRAISE=['Đúng rồi, giỏi quá!','Giỏi lắm!','Đúng rồi!','Hay quá!','Con giỏi quá!'];
+const TRY_AGAIN='Chưa đúng, thử lại nhé.';
+const COUNT_OBJS=['🍎','⭐','🐥','🎈','🌸','🐟','🍓','🦋','⚽','🧸'];
+
+// ---------- Small storage helpers (this phone only; the page works without them) ----------
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+// ---------- Voice: Vietnamese only, never a foreign fallback ----------
+const synth=window.speechSynthesis;const vSel=document.getElementById('voice'),rSel=document.getElementById('rate');
+let voices=[],token=0;
+rSel.value=load('kp-rate','0.75');if(!rSel.value)rSel.value='0.75';
+rSel.onchange=()=>save('kp-rate',rSel.value);
+vSel.onchange=()=>{const v=voices[vSel.value];if(v)save('kp-voice',v.name)};
+function loadVoices(){
+  if(!synth)return;
+  voices=synth.getVoices().filter(v=>/^vi([-_]|$)/i.test(v.lang)||/vietnam|tiếng việt|linh/i.test(v.name));
+  vSel.innerHTML='';
+  voices.forEach((v,i)=>{const o=document.createElement('option');o.value=i;o.textContent=v.name;vSel.appendChild(o)});
+  if(!voices.length)vSel.innerHTML='<option>Chưa có giọng tiếng Việt</option>';
+  // Prefer the voice chosen before, else an on-device voice (more natural, works offline on iPhone)
+  let pick=voices.findIndex(v=>v.name===load('kp-voice',''));
+  if(pick<0)pick=voices.findIndex(v=>v.localService);
+  if(pick>=0)vSel.value=pick;
+  if(voices.length)document.getElementById('warn').hidden=true;
+  document.getElementById('vnote').textContent=voices.length?'Chỉ dùng giọng tiếng Việt có sẵn trên máy.':'Chưa có giọng tiếng Việt. Xem hướng dẫn ở đầu trang.';
+}
+if(synth){loadVoices();synth.addEventListener?synth.addEventListener('voiceschanged',loadVoices):(synth.onvoiceschanged=loadVoices)}
+// Some phones list voices a moment late, so wait before showing the install help
+setTimeout(()=>{if(!voices.length)document.getElementById('warn').hidden=false},1500);
+const stripPics=t=>t.replace(/[\p{Extended_Pictographic}️‍]/gu,'').replace(/\s+/g,' ').trim();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// Speak one line; split at commas for a short pause. Resolves when done (or right away if no voice).
+function speak(text){
+  return new Promise(res=>{
+    const v=voices[vSel.value];
+    if(!synth||!v)return res(false);
+    synth.cancel();const my=++token;
+    const segs=stripPics(text).split(',').map(s=>s.trim()).filter(Boolean);
+    let i=0;
+    const next=()=>{
+      if(my!==token)return res(false);
+      if(i>=segs.length)return res(true);
+      const seg=segs[i++];
+      let u;
+      try{u=new SpeechSynthesisUtterance(seg);u.lang='vi-VN';u.voice=v;u.rate=parseFloat(rSel.value)||0.75}
+      catch(e){return res(false)}  // never let a speech error freeze the page
+      let done=false;
+      const fin=()=>{if(done)return;done=true;clearTimeout(guard);setTimeout(next,i<segs.length?450:0)};
+      const guard=setTimeout(fin,2500+seg.length*300);  // in case the phone never reports the end
+      u.onend=fin;u.onerror=fin;
+      try{synth.speak(u)}catch(e){clearTimeout(guard);token++;res(false)}
+    };
+    next();
+  });
+}
+
+// ---------- Effects ----------
+function popEl(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function burst(el){
+  const r=el.getBoundingClientRect(),fx=document.getElementById('fx');
+  ['⭐','✨','🎉','⭐','✨','🌟'].forEach((e,i)=>{
+    const s=document.createElement('span');s.textContent=e;
+    const a=i/6*Math.PI*2;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';
+    s.style.setProperty('--dx',Math.round(Math.cos(a)*90)+'px');s.style.setProperty('--dy',Math.round(Math.sin(a)*90)+'px');
+    fx.appendChild(s);setTimeout(()=>s.remove(),950);
+  });
+}
+
+// ---------- Screens ----------
+const view=document.getElementById('view');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const picHtml=it=>it.digit?`<span class="digit">${it.digit}</span>`:`<span class="pic">${it.pic}</span>`;
+let quizRun=0;
+function topBar(title,backHash,extra){
+  return `<div class="top"><button class="back" data-go="${backHash}">← Về</button><h2>${esc(title)}</h2>${extra||''}</div>`;
+}
+function bindBack(){view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.go})}
+
+function showHome(){
+  view.innerHTML=`<h1>Bé học vui</h1><p class="sub">Chạm vào hình để nghe.</p><div class="grid">`+
+    TOPICS.map(t=>`<button class="tile t${t.t}" data-id="${t.id}" aria-label="${esc(t.name)}"><span class="pic">${t.icon}</span><span class="name">${esc(t.name)}</span></button>`).join('')+`</div>`;
+  view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=BY_ID[b.dataset.id];popEl(b);speak(t.name);setTimeout(()=>{location.hash='hoc/'+t.id},250)});
+}
+
+function showTopic(t){
+  const quiz=`<button class="quizbtn" data-go="do/${t.id}">🎯 Đố con</button>`;
+  if(t.numbers){
+    view.innerHTML=topBar(t.name,'')+quiz+
+      `<div class="stage" aria-live="polite"><div class="big" id="big"></div><div class="objs" id="objs"><span class="hint">Chạm vào một số nhé</span></div></div>`+
+      `<div class="nums">`+t.items.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.say)}"><span class="digit">${it.digit}</span><span class="name">${esc(it.label)}</span></button>`).join('')+`</div>`;
+    view.querySelectorAll('.nums .tile').forEach(b=>b.onclick=()=>{
+      const it=t.items[b.dataset.i],n=+it.digit,o=COUNT_OBJS[Math.floor(Math.random()*COUNT_OBJS.length)];
+      popEl(b);speak(it.say);
+      const big=document.getElementById('big');big.textContent=it.digit;popEl(big);
+      document.getElementById('objs').innerHTML=Array.from({length:n},(_,k)=>`<span style="animation-delay:${k*110}ms">${o}</span>`).join('');
+    });
+  }else{
+    view.innerHTML=topBar(t.name,'')+quiz+`<div class="grid">`+
+      t.items.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.say)}">${picHtml(it)}<span class="name">${esc(it.label)}</span></button>`).join('')+`</div>`;
+    view.querySelectorAll('.grid .tile').forEach(b=>b.onclick=()=>{popEl(b);speak(t.items[b.dataset.i].say)});
+  }
+  bindBack();
+}
+
+// Quiz: ask "X đâu?", show 4 pictures (no names), tap the right one to win a star
+function showQuiz(t){
+  const run=++quizRun;let last=-1,target=null,locked=false;
+  let stars=parseInt(load('kp-stars','0'),10)||0;
+  view.innerHTML=topBar('Đố con',`hoc/${t.id}`,`<span class="stars" id="stars">⭐ ${stars}</span>`)+
+    `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div><div class="grid quiz" id="opts"></div>`;
+  bindBack();
+  document.getElementById('again').onclick=()=>target&&speak(target.ask);
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  function next(){
+    if(run!==quizRun)return;
+    locked=false;
+    let ti;do{ti=Math.floor(Math.random()*t.items.length)}while(ti===last&&t.items.length>1);last=ti;target=t.items[ti];
+    const others=shuffle(t.items.filter(x=>x!==target)).slice(0,3);
+    const opts=shuffle([target,...others]);
+    document.getElementById('q').textContent=target.ask;
+    const box=document.getElementById('opts');
+    box.innerHTML=opts.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.label)}">${picHtml(it)}</button>`).join('');
+    box.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
+      if(locked||b.disabled)return;
+      const it=opts[b.dataset.i];
+      if(it===target){
+        locked=true;b.classList.add('right');popEl(b);burst(b);
+        stars++;save('kp-stars',String(stars));const s=document.getElementById('stars');s.textContent='⭐ '+stars;popEl(s);
+        await Promise.all([speak(PRAISE[Math.floor(Math.random()*PRAISE.length)]),wait(1200)]);
+        await wait(400);next();
+      }else{
+        b.classList.add('wrong');b.disabled=true;
+        const asked=target;
+        if(await speak(TRY_AGAIN)&&run===quizRun&&target===asked&&!locked)speak(asked.ask);
+      }
+    });
+    speak(target.ask);
+  }
+  next();
+}
+
+// Screens live in the address hash, so the phone's back button works: #hoc/con-vat, #do/con-vat
+function route(){
+  // Don't cut speech here: a home tile says the topic name while the topic opens
+  quizRun++;
+  const [mode,id]=decodeURIComponent(location.hash.slice(1)).split('/');
+  const t=BY_ID[id];
+  if(mode==='hoc'&&t)showTopic(t);else if(mode==='do'&&t)showQuiz(t);else showHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body>
+</html>
