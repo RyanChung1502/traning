@@ -64,7 +64,6 @@ No plural form → always singular verb (is / looks / has).
 ## both / all go before "the"
 
 - ✅ **both sides** of the street (most common)
-- Same with **all** → "all the people", not "the all people"
 
 ## Who as subject vs object
 
