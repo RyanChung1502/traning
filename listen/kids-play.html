@@ -52,6 +52,7 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tb)}
 .pic{font-size:clamp(56px,17vw,78px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .pic svg{display:block;width:clamp(84px,25vw,110px);height:auto}
+.pic svg.fig{width:clamp(80px,24vw,100px)}
 .name{font-weight:800;font-size:1.3rem;text-align:center}
 .t1{--tc:var(--t1);--tb:var(--t1b)}.t2{--tc:var(--t2);--tb:var(--t2b)}.t3{--tc:var(--t3);--tb:var(--t3b)}
 .t4{--tc:var(--t4);--tb:var(--t4b)}.t5{--tc:var(--t5);--tb:var(--t5b)}.t6{--tc:var(--t6);--tb:var(--t6b)}
@@ -99,21 +100,61 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 <div id="fx" aria-hidden="true"></div>
 <script>
 // ---------- Pictures drawn here (inline SVG), no images from other sites ----------
-// A simple cartoon person. s = size (kids are smaller), anchored at the bottom middle.
-function person(o){
-  const s=o.s||1,tx=60*(1-s),ty=120*(1-s),hc=o.hc||'#3b2a20',skin='#f6c9a0';
-  const longHair=o.long?`<path d="M26 60 Q24 16 60 16 Q96 16 94 60 L97 102 Q60 110 23 102 Z" fill="${hc}"/>`:'';
-  const ears=o.long?'':`<circle cx="31" cy="58" r="7" fill="${skin}"/><circle cx="89" cy="58" r="7" fill="${skin}"/>`;
-  let extra='';
-  if(o.brows)extra+=`<path d="M43 48 H54 M66 48 H77" stroke="${hc}" stroke-width="4" stroke-linecap="round"/>`;
-  if(o.tuft)extra+=`<path d="M58 22 Q58 6 73 9" stroke="${hc}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
-  if(o.bow)extra+=`<path d="M78 24 L92 18 L92 32 Z M78 24 L66 18 L66 32 Z" fill="#ff5fa2"/><circle cx="79" cy="25" r="4" fill="#ff8fc0"/>`;
-  return `<svg viewBox="0 0 120 120" aria-hidden="true"><g transform="translate(${tx} ${ty}) scale(${s})">${longHair}`+
-    `<path d="M18 120 Q18 90 60 88 Q102 90 102 120 Z" fill="${o.shirt}"/><rect x="51" y="76" width="18" height="16" fill="${skin}"/>${ears}`+
-    `<circle cx="60" cy="56" r="30" fill="${skin}"/><path d="M29 56 Q26 20 60 20 Q94 20 91 56 Q86 34 60 34 Q34 34 29 56 Z" fill="${hc}"/>`+
-    `<circle cx="49" cy="59" r="3.8" fill="#2b2b2b"/><circle cx="71" cy="59" r="3.8" fill="#2b2b2b"/>`+
-    `<circle cx="42" cy="69" r="5" fill="#ff8fa3" opacity=".5"/><circle cx="78" cy="69" r="5" fill="#ff8fa3" opacity=".5"/>`+
-    `<path d="M50 71 Q60 81 70 71" stroke="#2b2b2b" stroke-width="3" fill="none" stroke-linecap="round"/>${extra}</g></svg>`;
+// Full-body family members, drawn on one shared scale so size shows age.
+// o.h = height in the 120x120 box; o.kid = child proportions (bigger head).
+function fam(o){
+  const r=n=>Math.round(n*10)/10;
+  const skin=o.skin||'#f3c6a0',line='#2b2b2b',foot=116,H=o.h,top=foot-H,cx=60;
+  const hr=H*(o.kid?0.16:0.12);          // head radius
+  const hy=top+hr+(o.bun?hr*0.5:0);        // head centre (room for a bun on top)
+  const sh=hy+hr+H*0.02;                  // shoulders
+  const hip=top+H*(o.kid?0.66:0.62);
+  const tw=H*(o.kid?0.19:0.165);            // half torso width
+  const legW=tw*0.66,gap=tw*0.14,armW=tw*0.4;
+  const hc=o.hc,p=[];
+  // long hair / bun behind the head
+  if(o.hair==='long')p.push(`<path d="M${r(cx-hr*1.15)} ${r(hy)} C${r(cx-hr*1.3)} ${r(hy-hr*1.5)} ${r(cx+hr*1.3)} ${r(hy-hr*1.5)} ${r(cx+hr*1.15)} ${r(hy)} L${r(cx+hr*1.25)} ${r(sh+H*0.13)} Q${cx} ${r(sh+H*0.17)} ${r(cx-hr*1.25)} ${r(sh+H*0.13)} Z" fill="${hc}"/>`);
+  if(o.hair==='pigtails'){[-1,1].forEach(d=>p.push(`<ellipse cx="${r(cx+d*hr*1.15)}" cy="${r(hy+hr*0.55)}" rx="${r(hr*0.42)}" ry="${r(hr*0.8)}" fill="${hc}"/>`))}
+  if(o.bun)p.push(`<circle cx="${cx}" cy="${r(hy-hr*1.05)}" r="${r(hr*0.55)}" fill="${hc}"/>`);
+  // legs (trousers, or skin under a dress) and shoes
+  const legTop=o.dress?hip:hip-2, legFill=o.dress?skin:(o.pants||skin);
+  [-1,1].forEach(d=>{
+    const x=d<0?cx-gap/2-legW:cx+gap/2;
+    p.push(`<rect x="${r(x)}" y="${r(legTop)}" width="${r(legW)}" height="${r(foot-3-legTop)}" rx="${r(legW*0.35)}" fill="${legFill}"/>`);
+    if(o.shorts)p.push(`<rect x="${r(x-0.5)}" y="${r(legTop)}" width="${r(legW+1)}" height="${r((foot-legTop)*0.42)}" rx="2" fill="${o.shorts}"/>`);
+    p.push(`<ellipse cx="${r(x+legW/2+d*1.5)}" cy="${r(foot-2)}" rx="${r(legW*0.75)}" ry="${r(H*0.025+1)}" fill="${o.shoes||'#3a3a3a'}"/>`);
+  });
+  // arms with sleeves, hands
+  const armEnd=hip+H*0.07;
+  [-1,1].forEach(d=>{
+    const x=d<0?cx-tw-armW+1:cx+tw-1;
+    p.push(`<rect x="${r(x)}" y="${r(sh+1)}" width="${r(armW)}" height="${r(armEnd-sh)}" rx="${r(armW/2)}" fill="${skin}"/>`);
+    p.push(`<rect x="${r(x)}" y="${r(sh+1)}" width="${r(armW)}" height="${r((armEnd-sh)*(o.longSleeve?0.85:0.45))}" rx="${r(armW/2)}" fill="${o.top}"/>`);
+  });
+  // body: shirt, or a dress that flares out
+  if(o.dress)p.push(`<path d="M${r(cx-tw)} ${r(sh+3)} Q${r(cx-tw)} ${r(sh)} ${r(cx-tw+4)} ${r(sh)} L${r(cx+tw-4)} ${r(sh)} Q${r(cx+tw)} ${r(sh)} ${r(cx+tw)} ${r(sh+3)} L${r(cx+tw*1.45)} ${r(hip+H*0.17)} Q${cx} ${r(hip+H*0.21)} ${r(cx-tw*1.45)} ${r(hip+H*0.17)} Z" fill="${o.top}"/>`);
+  else p.push(`<path d="M${r(cx-tw)} ${r(sh+4)} Q${r(cx-tw)} ${r(sh)} ${r(cx-tw+5)} ${r(sh)} L${r(cx+tw-5)} ${r(sh)} Q${r(cx+tw)} ${r(sh)} ${r(cx+tw)} ${r(sh+4)} L${r(cx+tw)} ${r(hip+1)} L${r(cx-tw)} ${r(hip+1)} Z" fill="${o.top}"/>`);
+  // neck, ears, head
+  p.push(`<rect x="${r(cx-hr*0.32)}" y="${r(hy+hr*0.7)}" width="${r(hr*0.64)}" height="${r(sh-hy-hr*0.6)}" fill="${skin}"/>`);
+  if(o.hair!=='long')[-1,1].forEach(d=>p.push(`<circle cx="${r(cx+d*hr*0.98)}" cy="${r(hy+hr*0.1)}" r="${r(hr*0.22)}" fill="${skin}"/>`));
+  p.push(`<circle cx="${cx}" cy="${r(hy)}" r="${r(hr)}" fill="${skin}"/>`);
+  // front hair
+  if(o.hair==='short'||o.hair==='boy')p.push(`<path d="M${r(cx-hr*1.02)} ${r(hy-hr*0.05)} C${r(cx-hr*1.1)} ${r(hy-hr*1.35)} ${r(cx+hr*1.1)} ${r(hy-hr*1.35)} ${r(cx+hr*1.02)} ${r(hy-hr*0.05)} C${r(cx+hr*0.6)} ${r(hy-hr*0.6)} ${r(cx-hr*0.6)} ${r(hy-hr*0.6)} ${r(cx-hr*1.02)} ${r(hy-hr*0.05)} Z" fill="${hc}"/>`);
+  if(o.hair==='boy')p.push(`<path d="M${r(cx-hr*0.1)} ${r(hy-hr*0.95)} q${r(hr*0.2)} ${r(-hr*0.6)} ${r(hr*0.7)} ${r(-hr*0.45)}" stroke="${hc}" stroke-width="${r(hr*0.22)}" fill="none" stroke-linecap="round"/>`);
+  if(o.hair==='long'||o.hair==='pigtails'||o.bun)p.push(`<path d="M${r(cx-hr*1.04)} ${r(hy+hr*0.1)} C${r(cx-hr*1.1)} ${r(hy-hr*1.35)} ${r(cx+hr*1.1)} ${r(hy-hr*1.35)} ${r(cx+hr*1.04)} ${r(hy+hr*0.1)} C${r(cx+hr*0.8)} ${r(hy-hr*0.45)} ${r(cx+hr*0.2)} ${r(hy-hr*0.6)} ${cx} ${r(hy-hr*0.4)} C${r(cx-hr*0.2)} ${r(hy-hr*0.6)} ${r(cx-hr*0.8)} ${r(hy-hr*0.45)} ${r(cx-hr*1.04)} ${r(hy+hr*0.1)} Z" fill="${hc}"/>`);
+  if(o.hair==='bald')[-1,1].forEach(d=>p.push(`<path d="M${r(cx+d*hr*0.95)} ${r(hy+hr*0.25)} Q${r(cx+d*hr*1.12)} ${r(hy-hr*0.45)} ${r(cx+d*hr*0.6)} ${r(hy-hr*0.78)}" stroke="${hc}" stroke-width="${r(hr*0.3)}" fill="none" stroke-linecap="round"/>`));
+  if(o.bow)p.push(`<path d="M${r(cx+hr*0.55)} ${r(hy-hr*0.85)} l${r(hr*0.5)} ${r(-hr*0.3)} v${r(hr*0.6)} z M${r(cx+hr*0.55)} ${r(hy-hr*0.85)} l${r(-hr*0.5)} ${r(-hr*0.3)} v${r(hr*0.6)} z" fill="#ff4f93"/>`);
+  // face
+  const ey=hy+hr*0.12,ex=hr*0.38,er=Math.max(1.1,hr*0.12);
+  [-1,1].forEach(d=>p.push(`<circle cx="${r(cx+d*ex)}" cy="${r(ey)}" r="${r(er)}" fill="${line}"/>`));
+  [-1,1].forEach(d=>p.push(`<circle cx="${r(cx+d*hr*0.6)}" cy="${r(hy+hr*0.45)}" r="${r(hr*0.17)}" fill="#ff8fa3" opacity=".45"/>`));
+  if(o.mustache)p.push(`<path d="M${r(cx-hr*0.42)} ${r(hy+hr*0.5)} Q${cx} ${r(hy+hr*0.28)} ${r(cx+hr*0.42)} ${r(hy+hr*0.5)} Q${cx} ${r(hy+hr*0.42)} ${r(cx-hr*0.42)} ${r(hy+hr*0.5)} Z" fill="${o.mustache}" stroke="${o.mustache}" stroke-width="${r(hr*0.12)}" stroke-linejoin="round"/>`);
+  p.push(`<path d="M${r(cx-hr*0.28)} ${r(hy+hr*0.55)} Q${cx} ${r(hy+hr*0.8)} ${r(cx+hr*0.28)} ${r(hy+hr*0.55)}" stroke="${line}" stroke-width="${r(Math.max(1,hr*0.09))}" fill="none" stroke-linecap="round"/>`);
+  if(o.wrinkles)p.push(`<path d="M${r(cx-hr*0.4)} ${r(hy-hr*0.45)} h${r(hr*0.8)} M${r(cx-hr*0.3)} ${r(hy-hr*0.3)} h${r(hr*0.6)}" stroke="#c9906a" stroke-width="${r(hr*0.07)}" stroke-linecap="round"/>`);
+  if(o.glasses)p.push(`<g fill="none" stroke="${line}" stroke-width="${r(hr*0.08)}"><circle cx="${r(cx-ex)}" cy="${r(ey)}" r="${r(hr*0.27)}"/><circle cx="${r(cx+ex)}" cy="${r(ey)}" r="${r(hr*0.27)}"/><path d="M${r(cx-ex+hr*0.27)} ${r(ey)} H${r(cx+ex-hr*0.27)}"/></g>`);
+  // walking stick
+  if(o.cane){const hx=cx+tw+armW/2,hyy=armEnd;p.push(`<path d="M${r(hx+3)} ${r(foot-1)} L${r(hx+1)} ${r(hyy-2)} q0 -5 -5 -4" stroke="#8a5a2b" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="${r(hx-0.5)}" cy="${r(hyy-0.5)}" r="${r(armW*0.55)}" fill="${skin}"/>`)}
+  return `<svg class="fig" viewBox="18 4 84 114" aria-hidden="true">${p.join('')}</svg>`;
 }
 // A paint blob for the colors topic; the outline follows the text color so white and black still show
 function blob(c){
@@ -140,11 +181,14 @@ const TOPICS=[
   {id:'so-dem',name:'Số đếm',icon:'🔢',t:4,numbers:true,items:NUM_WORDS.map((w,i)=>({digit:String(i+1),label:w,say:cap(w),ask:'Số '+w+' đâu?'}))},
   {id:'co-the',name:'Cơ thể',icon:'✋',t:5,items:[['👀','Đôi mắt'],['👂','Cái tai'],[NOSE,'Cái mũi'],['👄','Cái miệng'],['🦷','Cái răng'],['✋','Bàn tay'],['🦶','Bàn chân'],
     [HAIR,'Mái tóc']]},
-  {id:'gia-dinh',name:'Gia đình',icon:'👨‍👩‍👦‍👦',t:6,items:[
-    [person({brows:true,shirt:'#4f7fd9'}),'Bố'],
-    [person({long:true,bow:true,shirt:'#f27aa6'}),'Mẹ'],
-    [person({s:.86,shirt:'#f5a623'}),'Anh Thư'],
-    [person({s:.72,tuft:true,shirt:'#4cbf6a'}),'Em Khôi']]}
+  // Same scale for everyone, so size shows age; grandparents have white hair, glasses, wrinkles
+  {id:'gia-dinh',name:'Gia đình',icon:'👨‍👩‍👧‍👦',t:6,items:[
+    [fam({h:104,hair:'bald',hc:'#d9d9d9',mustache:'#e6e6e6',glasses:true,wrinkles:true,cane:true,top:'#8d6e63',longSleeve:true,pants:'#5d5d6b'}),'Ông'],
+    [fam({h:98,bun:true,hair:'bun',hc:'#dcdcdc',glasses:true,wrinkles:true,top:'#9575cd',longSleeve:true,dress:true,shoes:'#5a4a3a'}),'Bà'],
+    [fam({h:108,hair:'short',hc:'#2b1d14',top:'#3f7fd9',pants:'#2f3e5c'}),'Bố Chung'],
+    [fam({h:102,hair:'long',hc:'#2b1d14',top:'#ef6fa0',dress:true,shoes:'#b0406a'}),'Mẹ Hiền'],
+    [fam({h:76,kid:true,hair:'pigtails',hc:'#2b1d14',bow:true,top:'#ffb02e',dress:true,shoes:'#e0566f'}),'Chị Anh Thư'],
+    [fam({h:60,kid:true,hair:'boy',hc:'#2b1d14',top:'#43b05c',shorts:'#2f6fb0',shoes:'#3a3a3a'}),'Em Khôi']]}
 ];
 // Turn [picture, name] pairs into items
 TOPICS.forEach(t=>{t.items=t.items.map(x=>Array.isArray(x)?{pic:x[0],label:x[1],say:x[1],ask:x[1]+' đâu?'}:x)});
