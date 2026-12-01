@@ -116,3 +116,5 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "In the past, only fishermen lived here, and there was no bridge, so people crossed the river in round basket boats." | how the area used to be |
 | Guest: "Do you come here often?" → Me: "I studied at university here and then stayed to work, so I know the old streets quite well." | answering "Do you come here often?" |
 | "But now I live and work in the newer part of the city, so I don't come to the old centre much anymore." | why I don't come to the old centre much |
+| "My wife told me to cut down on food, so I cut my hair instead!" | haircut joke |
+| Them: "You don't feel cold, so you don't need a jacket?" → Me: "Actually, I'm cold, but I have to look cool!" | joke when teased about not wearing a jacket |

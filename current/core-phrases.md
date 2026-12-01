@@ -11,8 +11,6 @@
 - After they tell you about their weekend → Me: "That sounds fun! Where did you go?"
 - "How was your day?" → Me: "It was pretty busy, but good. I got a lot done today!"
 - "I play badminton on Tuesdays." → Plan: "I'm playing badminton this Tuesday." → Past: "I played badminton on Tuesday." → Or: "I played Tuesday last week."
-- Them: "You don't feel cold, so you don't need a jacket?" → Me: "Actually, I'm cold, but I have to look cool!"
-- "My wife told me to cut down on food, so I cut my hair instead!"
 - "Honestly, I don't know much about that. What makes you think so?"
 - "No, I haven't heard about that. What happened?"
 - "Try not to stay up too late."
