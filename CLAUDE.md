@@ -68,6 +68,16 @@ move the first one into current. To bring a word back, move the line back.
 Never delete a line or a drawing in the page: pictures must stay recoverable.
 Then commit and push.
 
+## Kids big page (Bé học giỏi)
+
+[listen/kids-big.html](listen/kids-big.html) is the same kind of page for the older
+child. It shows only the words in [current/kids-big.md](current/kids-big.md) and
+follows the same rules as the kids play page, with
+[old/old-kids-big.md](old/old-kids-big.md) and
+[future/future-kids-big.md](future/future-kids-big.md). Left/right are from the
+child's point of view, looking at the screen. It reuses the speed and voice saved
+by kids-play-setup.html. Never delete a line or a drawing. Then commit and push.
+
 ## Grammar notes
 
 When adding to [grammar-notes.md](other/grammar-notes.md), show only the correct

@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151f" media="(prefers-color-scheme: dark)">
+<title>Bé học giỏi</title>
+<style>
+/* Phone-first play page for the older child: home = topic tiles; topic = picture cards; quiz = up to 4 choices.
+   Same engine as kids-play.html, different words (current/kids-big.md).
+   Everything is in this one file (no fonts, images or data from the network), so it keeps working offline once loaded. */
+:root{
+  --bg:#fff8ec;--fg:#2a2233;--muted:#6b6275;--card:#ffffff;--line:#eadfcd;--accent:#ff7a45;--accent-ink:#ffffff;
+  --ok:#2e9d4f;--ok-bg:#d9f5e1;
+  --t1:#ffe3a3;--t1b:#f0bf4c;--t2:#ffd0c7;--t2b:#f0907c;--t3:#e4d4ff;--t3b:#a987f0;
+  --t4:#c9ebff;--t4b:#5fb4e8;--t5:#cdefd6;--t5b:#62c07c;--t6:#ffd3e8;--t6b:#ee7fb3;
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17151f;--fg:#f3eef8;--muted:#b3aabf;--card:#231f2e;--line:#3a3448;--accent:#ff9a6b;--accent-ink:#1b1310;
+  --ok:#6fd68f;--ok-bg:#1d3a27;
+  --t1:#4a3b12;--t1b:#a88426;--t2:#4d2620;--t2b:#b8604f;--t3:#33295a;--t3b:#8167c9;
+  --t4:#173f57;--t4b:#3c8fc0;--t5:#1d4428;--t5b:#4a9b60;--t6:#4f2340;--t6b:#c05a8c;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}  /* the quiz grid bounces in at 112% size: never let it make a sideways scroll */
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.4;overflow-x:hidden}
+.wrap{max-width:620px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 16px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.reload{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:.85rem}
+
+/* Top bar on topic + quiz screens */
+.top{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.top h2{font-size:1.5rem;margin:0;flex:1;min-width:0}
+.back{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:52px;font-weight:700;font-size:1.05rem}
+.stars{font-weight:800;font-size:1.2rem;white-space:nowrap}
+.stars.bump{animation:pop .5s}
+
+/* Big tiles and picture cards share one look */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:12px 8px;
+  border-radius:26px;border:3px solid var(--tb);background:var(--tc);box-shadow:0 5px 0 var(--tb);user-select:none;-webkit-user-select:none;
+  transition:transform .08s,box-shadow .08s}
+.tile:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tb)}
+.pic{font-size:clamp(56px,17vw,78px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.pic svg{display:block;width:clamp(84px,25vw,110px);height:auto}
+.pic svg.fig{width:clamp(80px,24vw,100px)}
+/* Wide pictures (a row of 3 balls): full width, one card per line */
+.pic.wide{width:100%;display:flex;justify-content:center}
+.pic.wide svg{width:100%;max-width:150px}
+.grid.wide{grid-template-columns:minmax(0,1fr)}
+.grid.wide .tile{min-height:0;padding:14px 10px}
+.grid.wide .pic.wide svg{max-width:330px}
+.quiz.wide .tile{min-height:0}
+.name{font-weight:800;font-size:1.3rem;text-align:center}
+.t1{--tc:var(--t1);--tb:var(--t1b)}.t2{--tc:var(--t2);--tb:var(--t2b)}.t3{--tc:var(--t3);--tb:var(--t3b)}
+.t4{--tc:var(--t4);--tb:var(--t4b)}.t5{--tc:var(--t5);--tb:var(--t5b)}.t6{--tc:var(--t6);--tb:var(--t6b)}
+
+.quizbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:64px;margin:0 0 16px;border:0;border-radius:20px;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.35rem;box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 70%,#000)}
+.quizbtn:active{transform:translateY(4px);box-shadow:none}
+
+/* Numbers: a stage that shows N objects, then a compact 5-column keypad */
+.stage{background:var(--card);border:3px dashed var(--t4b);border-radius:24px;padding:14px;margin:0 0 14px;text-align:center}
+.stage .big{font-size:3.4rem;font-weight:900;line-height:1;min-height:3.4rem}
+.stage .objs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;min-height:104px;align-content:center;margin-top:8px}
+.stage .objs span{font-size:clamp(30px,9vw,42px);line-height:1.2;animation:pop .35s both;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.stage .hint{color:var(--muted);grid-column:1/-1}
+.nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.nums .tile{min-height:84px;border-radius:20px;padding:6px 2px;gap:0}
+.nums .digit{font-size:2.1rem;font-weight:900;line-height:1}
+.nums .name{font-size:.9rem;font-weight:700}
+
+/* Quiz */
+.ask{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 14px;margin:0 0 16px}
+.ask .q{flex:1;min-width:0;font-size:1.7rem;font-weight:900}
+.again{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:999px;min-height:52px;padding:0 16px;font-weight:700}
+.quiz .tile{min-height:160px}
+.quiz .digit{font-size:4rem;font-weight:900;line-height:1}
+.tile.right{--tc:var(--ok-bg);--tb:var(--ok)}
+.tile.wrong{opacity:.35;animation:shake .4s}
+.tile[disabled]{cursor:default}
+
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+#fx span{position:absolute;font-size:34px;animation:fly .9s ease-out forwards;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+@keyframes fly{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- Nothing but the game here (kids tap everything). Voice help + settings: kids-play-setup.html (shared speed + voice) -->
+<main id="view"></main>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<script>
+// ---------- Pictures drawn here (inline SVG), no images from other sites ----------
+// Left / middle / right: 3 balls in a row on a shelf. The chosen one is big, red and glowing;
+// the other two are small and grey, so the position is the only clue.
+// Left = left side of the screen, as the child looks at it.
+function row(pos){
+  const xs=[42,120,198];
+  let glow='',balls='';
+  xs.forEach((x,i)=>{
+    if(i===pos){
+      glow=`<circle cx="${x}" cy="52" r="40" fill="#ffd54f" opacity=".5"/>`;
+      balls+=`<circle cx="${x}" cy="54" r="30" fill="#e53935"/>`+
+        `<path d="M${x-29} ${54-6} C${x-12} ${54+6} ${x+12} ${54+6} ${x+29} ${54-6}" stroke="#fff" stroke-width="6" fill="none"/>`+
+        `<path d="M${x-29} ${54-6} C${x-12} ${54+6} ${x+12} ${54+6} ${x+29} ${54-6}" stroke="#1e88e5" stroke-width="2.5" fill="none"/>`+
+        `<circle cx="${x}" cy="54" r="30" fill="none" stroke="#a61f1c" stroke-width="2.5"/>`+
+        `<ellipse cx="${x-11}" cy="40" rx="9" ry="5.5" fill="#fff" opacity=".6" transform="rotate(-30 ${x-11} 40)"/>`;
+    }else{
+      balls+=`<circle cx="${x}" cy="68" r="16" fill="#bdb8c7" stroke="#8f899c" stroke-width="2"/>`+
+        `<ellipse cx="${x-5}" cy="62" rx="4.5" ry="2.8" fill="#fff" opacity=".55" transform="rotate(-30 ${x-5} 62)"/>`;
+    }
+  });
+  return `<svg class="row" viewBox="0 8 240 92" aria-hidden="true">${glow}<rect x="4" y="84" width="232" height="9" rx="4.5" fill="#b98a5a"/><rect x="4" y="84" width="232" height="3" rx="1.5" fill="#d9ad7c"/>${balls}</svg>`;
+}
+// A paint blob for a colors topic; the outline follows the text color so white and black still show
+function blob(c){
+  return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 C88 8 110 28 108 56 C106 84 92 110 62 108 C32 106 10 90 12 60 C14 32 32 12 60 10 Z" fill="${c}" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/>`+
+    `<ellipse cx="42" cy="38" rx="14" ry="8" fill="#fff" opacity=".4" transform="rotate(-25 42 38)"/></svg>`;
+}
+// ---------- What the page shows and says ----------
+// The words come from current/kids-big.md: "### Topic" headings, then "- Name | picture" lines.
+// Name = what the voice says (max 4-5 words). Picture = emoji, colour code, a number, or a drawing name below.
+// Lines moved to old/ or future/ keep their picture, because every drawing stays here.
+const PICS={trai:row(0),giua:row(1),phai:row(2)};
+// Wide pictures (a row of things): one card per line, full width
+const WIDE=new Set(['trai','giua','phai']);
+// Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
+const STYLE={'Trái, phải, giữa':{icon:'giua',t:4}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function picOf(spec){
+  if(/^#[0-9a-f]{3,8}$/i.test(spec))return blob(spec);
+  if(PICS[spec])return PICS[spec];
+  return esc(spec);  // emoji
+}
+function parseTopics(md){
+  const topics=[];let cur=null;
+  md.split('\n').forEach(line=>{
+    const h=line.match(/^###\s+(.+?)\s*$/);
+    if(h){const st=STYLE[h[1]]||{};cur={name:h[1],id:slug(h[1]),icon:st.icon,t:st.t||topics.length%6+1,items:[]};topics.push(cur);return}
+    const m=line.match(/^[-*]\s+(.+?)\s*\|\s*(\S+)\s*$/);
+    if(!m||!cur)return;
+    const label=m[1],spec=m[2];
+    if(/^\d+$/.test(spec))cur.items.push({digit:spec,label:label.toLowerCase(),say:label,ask:'Số '+label.toLowerCase()+' đâu?'});
+    else cur.items.push({spec,pic:picOf(spec),wide:WIDE.has(spec),label,say:label,ask:label+' đâu?'});
+  });
+  return topics.filter(t=>t.items.length).map(t=>{
+    t.numbers=t.items.every(i=>i.digit);
+    t.wide=t.items.every(i=>i.wide);
+    if(!t.icon)t.icon=t.items[0].spec||'⭐';
+    return t;
+  });
+}
+let TOPICS=[],BY_ID={};
+function useMd(md){TOPICS=parseTopics(md);BY_ID=Object.fromEntries(TOPICS.map(t=>[t.id,t]))}
+// Always ask for the newest file; offline, use the copy saved on this phone last time
+async function loadData(){
+  try{
+    const r=await fetch('../current/kids-big.md',{cache:'no-cache'});
+    if(!r.ok)throw new Error(r.status);
+    const md=await r.text();useMd(md);if(TOPICS.length)save('kb-md',md);
+  }catch(e){useMd(load('kb-md',''))}
+}
+// Quiz feedback: short and always the same, so kids learn it quickly
+const RIGHT='Đúng rồi.';
+const WRONG='Chưa đúng.';
+const NEW_QUESTION_DELAY=1000;  // new pictures show first, then the question, so kids notice it's a new one
+const COUNT_OBJS=['🍎','⭐','🐥','🎈','🌸','🐟','🍓','🦋','⚽','🧸'];
+
+// ---------- Small storage helpers (this phone only; the page works without them) ----------
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+// ---------- Voice: Vietnamese only, never a foreign fallback ----------
+// Voice and speed come from kids-play-setup.html (same phone). No voice → stay silent, never a foreign voice.
+const synth=window.speechSynthesis;
+let voices=[],voice=null,token=0;
+const rate=()=>parseFloat(load('kp-rate','0.75'))||0.75;
+function loadVoices(){
+  if(!synth)return;
+  voices=synth.getVoices().filter(v=>/^vi([-_]|$)/i.test(v.lang)||/vietnam|tiếng việt|linh/i.test(v.name));
+  // The voice chosen on the setup page, else an on-device voice (more natural, works offline on iPhone), else any Vietnamese one
+  voice=voices.find(v=>v.name===load('kp-voice',''))||voices.find(v=>v.localService)||voices[0]||null;
+}
+if(synth){
+  loadVoices();synth.onvoiceschanged=loadVoices;
+  // iPhone can list voices late without telling the page, so look again a few times
+  [300,1000,2500].forEach(ms=>setTimeout(()=>{if(!voice)loadVoices()},ms));
+}
+let keep=null;  // hold the current line, or iPhone Safari may drop it and never report the end
+const stripPics=t=>t.replace(/[\p{Extended_Pictographic}\uFE0F\u200D]/gu,'').replace(/\s+/g,' ').trim();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// Speak one line; split at commas for a short pause. Resolves when done (or right away if no voice).
+function speak(text){
+  return new Promise(res=>{
+    if(synth&&!voice)loadVoices();  // look again at tap time
+    const v=voice;
+    if(!synth||!v)return res(false);
+    const my=++token;
+    // iPhone: cancel() right before speak() can swallow the new line, so only cancel when something is
+    // playing, then wait a moment. The first tap has nothing playing, so it speaks inside the tap (iPhone needs that).
+    const busy=synth.speaking||synth.pending;
+    if(busy)synth.cancel();
+    if(synth.paused)synth.resume();
+    const segs=stripPics(text).split(',').map(s=>s.trim()).filter(Boolean);
+    let i=0;
+    const next=()=>{
+      if(my!==token)return res(false);
+      if(i>=segs.length)return res(true);
+      const seg=segs[i++];
+      let u;
+      try{u=new SpeechSynthesisUtterance(seg);u.lang='vi-VN';u.voice=v;u.rate=rate()}
+      catch(e){return res(false)}  // never let a speech error freeze the page
+      let done=false;
+      const fin=()=>{if(done)return;done=true;clearTimeout(guard);setTimeout(next,i<segs.length?450:0)};
+      const guard=setTimeout(fin,2500+seg.length*300);  // in case the phone never reports the end
+      u.onend=fin;u.onerror=fin;keep=u;
+      try{synth.speak(u)}catch(e){clearTimeout(guard);token++;res(false)}
+    };
+    if(busy)setTimeout(next,120);else next();
+  });
+}
+
+// ---------- Effects ----------
+function popEl(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function burst(el){
+  const r=el.getBoundingClientRect(),fx=document.getElementById('fx');
+  ['⭐','✨','🎉','⭐','✨','🌟'].forEach((e,i)=>{
+    const s=document.createElement('span');s.textContent=e;
+    const a=i/6*Math.PI*2;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';
+    s.style.setProperty('--dx',Math.round(Math.cos(a)*90)+'px');s.style.setProperty('--dy',Math.round(Math.sin(a)*90)+'px');
+    fx.appendChild(s);setTimeout(()=>s.remove(),950);
+  });
+}
+
+// ---------- Screens ----------
+const view=document.getElementById('view');
+const picHtml=it=>it.digit?`<span class="digit">${it.digit}</span>`:`<span class="pic${it.wide?' wide':''}">${it.pic}</span>`;
+let quizRun=0;
+function topBar(title,backHash,extra){
+  return `<div class="top"><button class="back" data-go="${backHash}">← Về</button><h2>${esc(title)}</h2>${extra||''}</div>`;
+}
+// Moving "up" (← Về) to the screen we came from steps back in history, so the phone's back button
+// never leads into a finished quiz. Other moves add a history step, inside the tap (iPhone speech needs that).
+function go(h,up){
+  if(up&&history.state&&history.state.from===h){history.back();return}
+  history.pushState({from:location.hash.slice(1)},'',h?'#'+h:location.pathname+location.search);route();
+}
+function bindBack(){view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go,b.classList.contains('back')))}
+
+function showHome(){
+  view.innerHTML=`<div class="head"><h1>Bé học giỏi</h1><button class="reload" id="reload" aria-label="Tải lại trang">↻ Tải lại</button></div><p class="sub">Chạm vào hình để nghe.</p><div class="grid">`+
+    TOPICS.map(t=>`<button class="tile t${t.t}" data-id="${t.id}" aria-label="${esc(t.name)}"><span class="pic${WIDE.has(t.icon)?' wide':''}">${picOf(t.icon)}</span><span class="name">${esc(t.name)}</span></button>`).join('')+`</div>`;
+  view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=BY_ID[b.dataset.id];popEl(b);speak(t.name);setTimeout(()=>go('hoc/'+t.id),250)});
+  // Load the newest version: a fresh address makes the phone skip its cached copy
+  document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
+}
+
+function showTopic(t){
+  const quiz=t.items.length>1?`<button class="quizbtn" data-go="do/${t.id}">🎯 Đố con</button>`:'';
+  if(t.numbers){
+    view.innerHTML=topBar(t.name,'')+quiz+
+      `<div class="stage" aria-live="polite"><div class="big" id="big"></div><div class="objs" id="objs"><span class="hint">Chạm vào một số nhé</span></div></div>`+
+      `<div class="nums">`+t.items.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.say)}"><span class="digit">${it.digit}</span><span class="name">${esc(it.label)}</span></button>`).join('')+`</div>`;
+    view.querySelectorAll('.nums .tile').forEach(b=>b.onclick=()=>{
+      const it=t.items[b.dataset.i],n=+it.digit,o=COUNT_OBJS[Math.floor(Math.random()*COUNT_OBJS.length)];
+      popEl(b);speak(it.say);
+      const big=document.getElementById('big');big.textContent=it.digit;popEl(big);
+      document.getElementById('objs').innerHTML=Array.from({length:n},(_,k)=>`<span style="animation-delay:${k*110}ms">${o}</span>`).join('');
+    });
+  }else{
+    view.innerHTML=topBar(t.name,'')+quiz+`<div class="grid${t.wide?' wide':''}">`+
+      t.items.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.say)}">${picHtml(it)}<span class="name">${esc(it.label)}</span></button>`).join('')+`</div>`;
+    view.querySelectorAll('.grid .tile').forEach(b=>b.onclick=()=>{popEl(b);speak(t.items[b.dataset.i].say)});
+  }
+  bindBack();
+}
+
+// Quiz: ask "X đâu?", show up to 4 pictures (no names), tap the right one to win a star
+function showQuiz(t){
+  const run=++quizRun;let last=-1,target=null,locked=false,askTimer=0;
+  let stars=parseInt(load('kb-stars','0'),10)||0;
+  view.innerHTML=topBar('Đố con',`hoc/${t.id}`,`<span class="stars" id="stars">⭐ ${stars}</span>`)+
+    `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div><div class="grid quiz${t.wide?' wide':''}" id="opts"></div>`;
+  bindBack();
+  document.getElementById('again').onclick=()=>target&&speak(target.ask);
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  function next(first){
+    if(run!==quizRun)return;
+    locked=false;
+    let ti;do{ti=Math.floor(Math.random()*t.items.length)}while(ti===last&&t.items.length>1);last=ti;target=t.items[ti];
+    const others=shuffle(t.items.filter(x=>x!==target)).slice(0,3);
+    const opts=shuffle([target,...others]);
+    const q=document.getElementById('q');q.textContent=target.ask;popEl(q);
+    const box=document.getElementById('opts');popEl(box);
+    box.innerHTML=opts.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.label)}">${picHtml(it)}</button>`).join('');
+    box.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
+      if(locked||b.disabled)return;
+      clearTimeout(askTimer);  // a tap during the wait: don't ask on top of the answer
+      const it=opts[b.dataset.i];
+      if(it===target){
+        locked=true;b.classList.add('right');popEl(b);burst(b);
+        stars++;save('kb-stars',String(stars));const s=document.getElementById('stars');s.textContent='⭐ '+stars;popEl(s);
+        await Promise.all([speak(RIGHT),wait(1200)]);
+        await wait(400);next(false);
+      }else{
+        b.classList.add('wrong');b.disabled=true;
+        const asked=target;
+        if(await speak(WRONG)&&run===quizRun&&target===asked&&!locked)speak(asked.ask);  // then ask again
+      }
+    });
+    // First question speaks inside the tap that opened the quiz (iPhone needs that); later ones wait a moment
+    if(first)speak(target.ask);
+    else{const asked=target;askTimer=setTimeout(()=>{if(run===quizRun&&target===asked&&!locked)speak(asked.ask)},NEW_QUESTION_DELAY)}
+  }
+  next(true);
+}
+
+// Screens live in the address hash, so the phone's back button works: #hoc/con-vat, #do/con-vat
+function route(){
+  // Don't cut speech here: a home tile says the topic name while the topic opens
+  quizRun++;
+  const [mode,id]=decodeURIComponent(location.hash.slice(1)).split('/');
+  const t=BY_ID[id];
+  if(mode==='hoc'&&t)showTopic(t);else if(mode==='do'&&t)showQuiz(t);else showHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener('popstate',()=>TOPICS.length&&route());  // phone back button
+loadData().then(()=>{
+  if(TOPICS.length)return route();
+  view.innerHTML=`<div class="head"><h1>Bé học giỏi</h1><button class="reload" id="reload">↻ Tải lại</button></div><p class="sub">Chưa tải được bài học. Kiểm tra mạng rồi bấm Tải lại.</p>`;
+  document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
+});
+</script>
+</body>
+</html>
