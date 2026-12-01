@@ -38,6 +38,7 @@ lives in the linked files, but these apply every message.
 - **current/** — the active practice files I work from every session
 - **other/** — supporting reference (vocab, grammar, drills, coaching rules)
 - **old/** — things I've mastered, archived out of the active files
+- **future/** — waiting list: things to learn later (the opposite of old/)
 
 ## Reference files (open when relevant)
 
@@ -55,6 +56,17 @@ lives in the linked files, but these apply every message.
 - [old-exam-cheatsheet.md](old/old-exam-cheatsheet.md) — exam cheatsheet sections I've mastered
 - [old-pronunciation-watchlist.md](old/old-pronunciation-watchlist.md) — sounds I've fixed
 - [old-corrections.md](old/old-corrections.md) — corrections that now come out naturally
+
+## Kids play page (Bé học vui)
+
+[listen/kids-play.html](listen/kids-play.html) shows only the words in
+[current/kids-play.md](current/kids-play.md) (`- Name | picture` lines under `### Topic`).
+When Ryan says the kids know a word, move its line unchanged to
+[old/old-kids-play.md](old/old-kids-play.md) (same topic heading), and if
+[future/future-kids-play.md](future/future-kids-play.md) has words for that topic,
+move the first one into current. To bring a word back, move the line back.
+Never delete a line or a drawing in the page: pictures must stay recoverable.
+Then commit and push.
 
 ## Grammar notes
 

@@ -167,32 +167,61 @@ const HAIR=`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient 
 // Nose, front view: bridge fading in from the top, rounded tip, wings and two nostrils
 const NOSE=`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="noseFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c39c" stop-opacity="0"/><stop offset=".3" stop-color="#f3c39c"/><stop offset="1" stop-color="#e9b089"/></linearGradient><linearGradient id="noseLine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98b62" stop-opacity="0"/><stop offset=".35" stop-color="#c98b62"/></linearGradient></defs><path d="M50 6 C50 34 44 58 32 74 C24 86 28 103 44 103 C50 103 53 100 57 102 C59 103 61 103 63 102 C67 100 70 103 76 103 C92 103 96 86 88 74 C76 58 70 34 70 6 Z" fill="url(#noseFill)"/><path d="M50 6 C50 34 44 58 32 74 C24 86 28 103 44 103 C50 103 53 100 57 102 C59 103 61 103 63 102 C67 100 70 103 76 103 C92 103 96 86 88 74 C76 58 70 34 70 6" fill="none" stroke="url(#noseLine)" stroke-width="2.5" stroke-linejoin="round"/><path d="M39 78 C32 86 34 97 44 99" stroke="#c98b62" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M81 78 C88 86 86 97 76 99" stroke="#c98b62" stroke-width="2.5" fill="none" stroke-linecap="round"/><ellipse cx="49" cy="94" rx="7.5" ry="4" fill="#7a4030" transform="rotate(18 49 94)"/><ellipse cx="71" cy="94" rx="7.5" ry="4" fill="#7a4030" transform="rotate(-18 71 94)"/><ellipse cx="60" cy="83" rx="10" ry="7" fill="#fff" opacity=".45"/><ellipse cx="60" cy="46" rx="3" ry="13" fill="#fff" opacity=".3"/></svg>`;
 
+// Cat lying down (side view, head turned to us), orange tabby
+const CAT=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M104 86 C116 96 108 108 88 106 C70 104 56 106 44 104" stroke="#e8933a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M107 92 l3 -1 M104 101 l3 1" stroke="#b8651f" stroke-width="3" stroke-linecap="round"/><ellipse cx="74" cy="84" rx="34" ry="19" fill="#f0a24a"/><path d="M66 67 q4 6 0 12 M78 66 q4 7 0 14 M90 69 q4 6 0 12 M100 75 q3 5 0 10" stroke="#c46f25" stroke-width="3.2" fill="none" stroke-linecap="round"/><ellipse cx="52" cy="92" rx="16" ry="11" fill="#fbe3c4"/><ellipse cx="40" cy="101" rx="9" ry="5" fill="#fbe3c4" stroke="#d99a5b" stroke-width="1.5"/><ellipse cx="56" cy="102" rx="9" ry="5" fill="#fbe3c4" stroke="#d99a5b" stroke-width="1.5"/><path d="M22 56 L20 32 L36 44 Z" fill="#f0a24a"/><path d="M24 50 L23 37 L32 45 Z" fill="#f6b8c0"/><path d="M58 56 L60 32 L44 44 Z" fill="#f0a24a"/><path d="M56 50 L57 37 L48 45 Z" fill="#f6b8c0"/><ellipse cx="40" cy="62" rx="21" ry="18" fill="#f0a24a"/><path d="M34 47 l2 6 M40 45 v7 M46 47 l-2 6" stroke="#c46f25" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="40" cy="71" rx="10" ry="7" fill="#fbe3c4"/><ellipse cx="32" cy="60" rx="4.2" ry="4.6" fill="#7cc242"/><ellipse cx="48" cy="60" rx="4.2" ry="4.6" fill="#7cc242"/><ellipse cx="32" cy="60" rx="1.3" ry="4" fill="#1d1d1d"/><ellipse cx="48" cy="60" rx="1.3" ry="4" fill="#1d1d1d"/><circle cx="33.3" cy="58.3" r="1" fill="#fff"/><circle cx="49.3" cy="58.3" r="1" fill="#fff"/><path d="M37.5 67 h5 l-2.5 3 z" fill="#e7778a"/><path d="M40 70 v2 M40 72 q-2.5 2.5 -5 0 M40 72 q2.5 2.5 5 0" stroke="#5a3a2a" stroke-width="1.3" fill="none" stroke-linecap="round"/><g stroke="#5a4a3a" stroke-width="1" stroke-linecap="round" opacity=".7"><path d="M30 69 l-14 -2 M30 71 l-14 2 M50 69 l14 -2 M50 71 l14 2"/></g></svg>`;
+// Dog standing (side view), beagle colours, red collar
+const DOG=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M96 60 C104 52 106 42 104 34" stroke="#d9a066" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M104 38 l1 -5" stroke="#fff" stroke-width="6" stroke-linecap="round"/><rect x="80" y="70" width="9" height="34" rx="4.5" fill="#d9a066"/><rect x="91" y="70" width="9" height="33" rx="4.5" fill="#c98f55"/><rect x="42" y="70" width="9" height="34" rx="4.5" fill="#d9a066"/><rect x="53" y="70" width="9" height="33" rx="4.5" fill="#c98f55"/><path d="M42 98 h9 v6 h-11 z M80 98 h9 v6 h-11 z" fill="#fff"/><ellipse cx="45.5" cy="104" rx="6.5" ry="3" fill="#fff"/><ellipse cx="83.5" cy="104" rx="6.5" ry="3" fill="#fff"/><rect x="38" y="52" width="64" height="28" rx="14" fill="#d9a066"/><path d="M56 53 C66 46 88 46 98 56 C96 64 82 66 68 64 C60 63 56 59 56 53 Z" fill="#3b2a20"/><path d="M40 64 C40 74 46 80 54 80 C50 74 48 68 50 60 Z" fill="#fff"/><path d="M30 46 C30 56 34 64 44 66 L52 56 C50 48 44 44 38 42 Z" fill="#d9a066"/><circle cx="30" cy="38" r="15" fill="#d9a066"/><path d="M8 44 C8 38 14 36 24 37 L32 40 L32 52 C24 54 12 54 9 50 Z" fill="#fff"/><ellipse cx="9" cy="42" rx="4.5" ry="3.6" fill="#1d1d1d"/><path d="M10 50 C14 53 20 53 24 50" stroke="#5a3a2a" stroke-width="1.6" fill="none" stroke-linecap="round"/><circle cx="25" cy="34" r="3" fill="#1d1d1d"/><circle cx="26" cy="33" r="1" fill="#fff"/><path d="M34 28 C44 26 46 40 44 54 C42 60 36 60 35 54 C34 46 32 38 34 28 Z" fill="#8a5a33"/><path d="M36 54 C40 58 46 60 52 58 L50 63 C44 65 38 63 35 59 Z" fill="#d93a3a"/><circle cx="45" cy="64" r="2.6" fill="#f2c230"/></svg>`;
+
 // ---------- What the page shows and says ----------
-// say = what the voice reads when tapped (max 4-5 words; a comma makes a short pause).
-// ask = the quiz question. Pictures (emoji/SVG) are never read aloud.
-const NUM_WORDS=['một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
-const cap=s=>s[0].toUpperCase()+s.slice(1);
-const TOPICS=[
-  // Full-body animal emoji (not the face-only ones like 🐱 🐶 🐷)
-  {id:'con-vat',name:'Con vật',icon:'🐈',t:1,items:[['🐈','Con mèo'],['🐕','Con chó'],['🐓','Con gà'],['🦆','Con vịt'],['🐟','Con cá'],['🐄','Con bò'],['🐖','Con heo'],['🐘','Con voi']]},
-  {id:'trai-cay',name:'Trái cây',icon:'🍎',t:2,items:[['🍎','Quả táo'],['🍌','Quả chuối'],['🍊','Quả cam'],['🍇','Quả nho'],['🍉','Dưa hấu'],['🍓','Quả dâu'],['🥭','Quả xoài'],['🍐','Quả lê']]},
-  {id:'mau-sac',name:'Màu sắc',icon:'🎨',t:3,items:[['#e53935','Màu đỏ'],['#fb8c00','Màu cam'],['#fdd835','Màu vàng'],['#43a047','Màu xanh lá'],['#1e88e5','Màu xanh dương'],
-    ['#8e24aa','Màu tím'],['#f06292','Màu hồng'],['#8d5524','Màu nâu'],['#222222','Màu đen'],['#ffffff','Màu trắng']].map(([c,n])=>[blob(c),n])},
-  {id:'so-dem',name:'Số đếm',icon:'🔢',t:4,numbers:true,items:NUM_WORDS.map((w,i)=>({digit:String(i+1),label:w,say:cap(w),ask:'Số '+w+' đâu?'}))},
-  {id:'co-the',name:'Cơ thể',icon:'✋',t:5,items:[['👀','Đôi mắt'],['👂','Cái tai'],[NOSE,'Cái mũi'],['👄','Cái miệng'],['🦷','Cái răng'],['✋','Bàn tay'],['🦶','Bàn chân'],
-    [HAIR,'Mái tóc']]},
+// The words come from current/kids-play.md: "### Topic" headings, then "- Name | picture" lines.
+// Name = what the voice says (max 4-5 words). Picture = emoji, colour code, a number, or a drawing name below.
+// Lines moved to old/ or future/ keep their picture, because every drawing stays here.
+const PICS={
+  meo:CAT,cho:DOG,mui:NOSE,toc:HAIR,
   // Same scale for everyone, so size shows age; grandparents have white hair, glasses, wrinkles
-  {id:'gia-dinh',name:'Gia đình',icon:'👨‍👩‍👧‍👦',t:6,items:[
-    [fam({h:104,hair:'bald',hc:'#d9d9d9',mustache:'#e6e6e6',glasses:true,wrinkles:true,cane:true,top:'#8d6e63',longSleeve:true,pants:'#5d5d6b'}),'Ông'],
-    [fam({h:98,bun:true,hair:'bun',hc:'#dcdcdc',glasses:true,wrinkles:true,top:'#9575cd',longSleeve:true,dress:true,shoes:'#5a4a3a'}),'Bà'],
-    [fam({h:108,hair:'short',hc:'#2b1d14',top:'#3f7fd9',pants:'#2f3e5c'}),'Bố Chung'],
-    [fam({h:102,hair:'long',hc:'#2b1d14',top:'#ef6fa0',dress:true,shoes:'#b0406a'}),'Mẹ Hiền'],
-    [fam({h:76,kid:true,hair:'pigtails',hc:'#2b1d14',bow:true,top:'#ffb02e',dress:true,shoes:'#e0566f'}),'Chị Anh Thư'],
-    [fam({h:60,kid:true,hair:'boy',hc:'#2b1d14',top:'#43b05c',shorts:'#2f6fb0',shoes:'#3a3a3a'}),'Em Khôi']]}
-];
-// Turn [picture, name] pairs into items
-TOPICS.forEach(t=>{t.items=t.items.map(x=>Array.isArray(x)?{pic:x[0],label:x[1],say:x[1],ask:x[1]+' đâu?'}:x)});
-const BY_ID=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+  ong:fam({h:104,hair:'bald',hc:'#d9d9d9',mustache:'#e6e6e6',glasses:true,wrinkles:true,cane:true,top:'#8d6e63',longSleeve:true,pants:'#5d5d6b'}),
+  ba:fam({h:98,bun:true,hair:'bun',hc:'#dcdcdc',glasses:true,wrinkles:true,top:'#9575cd',longSleeve:true,dress:true,shoes:'#5a4a3a'}),
+  bo:fam({h:108,hair:'short',hc:'#2b1d14',top:'#3f7fd9',pants:'#2f3e5c'}),
+  me:fam({h:102,hair:'long',hc:'#2b1d14',top:'#ef6fa0',dress:true,shoes:'#b0406a'}),
+  'chi-thu':fam({h:76,kid:true,hair:'pigtails',hc:'#2b1d14',bow:true,top:'#ffb02e',dress:true,shoes:'#e0566f'}),
+  'em-khoi':fam({h:60,kid:true,hair:'boy',hc:'#2b1d14',top:'#43b05c',shorts:'#2f6fb0',shoes:'#3a3a3a'})
+};
+// Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
+const STYLE={'Con vật':{icon:'meo',t:1},'Trái cây':{icon:'🍎',t:2},'Màu sắc':{icon:'🎨',t:3},'Số đếm':{icon:'🔢',t:4},'Cơ thể':{icon:'✋',t:5},'Gia đình':{icon:'👨‍👩‍👧‍👦',t:6}};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function picOf(spec){
+  if(/^#[0-9a-f]{3,8}$/i.test(spec))return blob(spec);
+  if(PICS[spec])return PICS[spec];
+  return esc(spec);  // emoji
+}
+function parseTopics(md){
+  const topics=[];let cur=null;
+  md.split('\n').forEach(line=>{
+    const h=line.match(/^###\s+(.+?)\s*$/);
+    if(h){const st=STYLE[h[1]]||{};cur={name:h[1],id:slug(h[1]),icon:st.icon,t:st.t||topics.length%6+1,items:[]};topics.push(cur);return}
+    const m=line.match(/^[-*]\s+(.+?)\s*\|\s*(\S+)\s*$/);
+    if(!m||!cur)return;
+    const label=m[1],spec=m[2];
+    if(/^\d+$/.test(spec))cur.items.push({digit:spec,label:label.toLowerCase(),say:label,ask:'Số '+label.toLowerCase()+' đâu?'});
+    else cur.items.push({spec,pic:picOf(spec),label,say:label,ask:label+' đâu?'});
+  });
+  return topics.filter(t=>t.items.length).map(t=>{
+    t.numbers=t.items.every(i=>i.digit);
+    if(!t.icon)t.icon=t.items[0].spec||'⭐';
+    return t;
+  });
+}
+let TOPICS=[],BY_ID={};
+function useMd(md){TOPICS=parseTopics(md);BY_ID=Object.fromEntries(TOPICS.map(t=>[t.id,t]))}
+// Always ask for the newest file; offline, use the copy saved on this phone last time
+async function loadData(){
+  try{
+    const r=await fetch('../current/kids-play.md',{cache:'no-cache'});
+    if(!r.ok)throw new Error(r.status);
+    const md=await r.text();useMd(md);if(TOPICS.length)save('kp-md',md);
+  }catch(e){useMd(load('kp-md',''))}
+}
 // Quiz feedback: short and always the same, so kids learn it quickly
 const RIGHT='Đúng rồi.';
 const WRONG='Chưa đúng.';
@@ -267,7 +296,6 @@ function burst(el){
 
 // ---------- Screens ----------
 const view=document.getElementById('view');
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const picHtml=it=>it.digit?`<span class="digit">${it.digit}</span>`:`<span class="pic">${it.pic}</span>`;
 let quizRun=0;
 function topBar(title,backHash,extra){
@@ -283,14 +311,14 @@ function bindBack(){view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>
 
 function showHome(){
   view.innerHTML=`<div class="head"><h1>Bé học vui</h1><button class="reload" id="reload" aria-label="Tải lại trang">↻ Tải lại</button></div><p class="sub">Chạm vào hình để nghe.</p><div class="grid">`+
-    TOPICS.map(t=>`<button class="tile t${t.t}" data-id="${t.id}" aria-label="${esc(t.name)}"><span class="pic">${t.icon}</span><span class="name">${esc(t.name)}</span></button>`).join('')+`</div>`;
+    TOPICS.map(t=>`<button class="tile t${t.t}" data-id="${t.id}" aria-label="${esc(t.name)}"><span class="pic">${picOf(t.icon)}</span><span class="name">${esc(t.name)}</span></button>`).join('')+`</div>`;
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=BY_ID[b.dataset.id];popEl(b);speak(t.name);setTimeout(()=>go('hoc/'+t.id),250)});
   // Load the newest version: a fresh address makes the phone skip its cached copy
   document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
 }
 
 function showTopic(t){
-  const quiz=`<button class="quizbtn" data-go="do/${t.id}">🎯 Đố con</button>`;
+  const quiz=t.items.length>1?`<button class="quizbtn" data-go="do/${t.id}">🎯 Đố con</button>`:'';
   if(t.numbers){
     view.innerHTML=topBar(t.name,'')+quiz+
       `<div class="stage" aria-live="polite"><div class="big" id="big"></div><div class="objs" id="objs"><span class="hint">Chạm vào một số nhé</span></div></div>`+
@@ -358,8 +386,12 @@ function route(){
   if(mode==='hoc'&&t)showTopic(t);else if(mode==='do'&&t)showQuiz(t);else showHome();
   window.scrollTo(0,0);
 }
-window.addEventListener('popstate',route);  // phone back button
-route();
+window.addEventListener('popstate',()=>TOPICS.length&&route());  // phone back button
+loadData().then(()=>{
+  if(TOPICS.length)return route();
+  view.innerHTML=`<div class="head"><h1>Bé học vui</h1><button class="reload" id="reload">↻ Tải lại</button></div><p class="sub">Chưa tải được bài học. Kiểm tra mạng rồi bấm Tải lại.</p>`;
+  document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
+});
 </script>
 </body>
 </html>
