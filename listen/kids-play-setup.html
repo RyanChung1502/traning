@@ -49,10 +49,20 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
   <label for="rate">Tốc độ <select id="rate"><option value="0.6">Rất chậm</option><option value="0.75">Chậm</option><option value="0.9">Hơi chậm</option><option value="1">Bình thường</option></select></label>
   <label for="voice">Giọng <select id="voice"></select></label>
   <button id="test">▶ Nghe thử</button>
+  <p class="muted" id="result" style="margin-top:10px" aria-live="polite"></p>
   <p class="muted" style="margin-top:10px">Chỉ dùng giọng tiếng Việt có sẵn trên máy.</p>
 </div>
 
+<div class="box" id="nosound" hidden>
+  <p><strong>Bấm Nghe thử mà không có tiếng?</strong></p>
+  <p>1. Tăng âm lượng bằng nút bên hông máy.</p>
+  <p>2. iPhone: tắt chế độ im lặng (công tắc / nút bên hông, hoặc Trung tâm điều khiển).</p>
+  <p>3. Mở trang bằng Safari, không mở trong Zalo hay Facebook.</p>
+  <p>4. Kiểm tra giọng Linh đã tải xong: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Việt.</p>
+</div>
+
 <a class="btn" href="kids-play.html">Mở trang chơi →</a>
+<p class="muted" id="tech" style="margin-top:16px"></p>
 </div>
 <script>
 function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
@@ -71,6 +81,10 @@ function show(){
     status.className='box warn';status.innerHTML='<p>❌ <strong>Chưa có giọng tiếng Việt.</strong></p>';help.hidden=false;
   }
   testBtn.disabled=!voices.length;
+  // Small technical line, to help find the problem if there's no sound
+  const all=synth?synth.getVoices():[];
+  document.getElementById('tech').textContent='Kỹ thuật: '+all.length+' giọng trên máy, '+voices.length+' giọng tiếng Việt'+
+    (voices.length?' ('+voices.map(v=>v.name+' '+v.lang).join(', ')+')':'')+'.';
 }
 function loadVoices(){
   if(!synth)return show();
@@ -85,15 +99,29 @@ function loadVoices(){
   if(pick>=0)vSel.value=pick;
   show();
 }
-if(synth){loadVoices();synth.addEventListener?synth.addEventListener('voiceschanged',loadVoices):(synth.onvoiceschanged=loadVoices)}
+if(synth){
+  loadVoices();synth.onvoiceschanged=loadVoices;
+  // iPhone can list voices late without telling the page, so look again a few times
+  [300,1000,2500].forEach(ms=>setTimeout(()=>{if(!voices.length)loadVoices()},ms));
+}
 // Some phones list voices a moment late, so wait before saying none was found
 setTimeout(()=>{checked=true;show()},1500);
 show();
+let keep=null;  // hold the line, or iPhone Safari may drop it
+const result=document.getElementById('result');
 testBtn.onclick=()=>{
+  if(synth&&!voices.length)loadVoices();
   const v=voices[vSel.value];if(!synth||!v)return;
-  synth.cancel();
-  const u=new SpeechSynthesisUtterance('Con mèo.');u.lang='vi-VN';u.voice=v;u.rate=parseFloat(rSel.value)||0.75;
-  synth.speak(u);
+  const u=new SpeechSynthesisUtterance('Con mèo.');u.lang='vi-VN';u.voice=v;u.rate=parseFloat(rSel.value)||0.75;keep=u;
+  let started=false;
+  result.textContent='Đang đọc bằng giọng '+v.name+'…';
+  u.onstart=()=>{started=true;result.textContent='🔊 Đang đọc bằng giọng '+v.name+'. Nếu không nghe thấy, xem các bước bên dưới.';document.getElementById('nosound').hidden=false};
+  u.onend=()=>{if(started)result.textContent='✅ Đã đọc xong "Con mèo". Không nghe thấy? Xem các bước bên dưới.'};
+  u.onerror=e=>{result.textContent='❌ Lỗi khi đọc: '+(e.error||'không rõ')+'.';document.getElementById('nosound').hidden=false};
+  setTimeout(()=>{if(!started){result.textContent='❌ Máy không bắt đầu đọc. Xem các bước bên dưới.';document.getElementById('nosound').hidden=false}},3000);
+  // iPhone: cancel() right before speak() can swallow the new line, so only cancel when something is playing
+  if(synth.paused)synth.resume();
+  if(synth.speaking||synth.pending){synth.cancel();setTimeout(()=>synth.speak(u),120)}else synth.speak(u);
 };
 </script>
 </body>
