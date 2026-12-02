@@ -10,13 +10,6 @@
 
 Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 
-## go / come / arrive / get
-
-- **go** = away from where the speaker is → "I'm going to the office."
-- **come** = toward the speaker *or the listener* → "Come here!" / "I'll come to your place." (not "go")
-- **arrive** = the moment you reach a place, a bit formal. **at** a small place, **in** a city/country, never **to** → "I arrived at the airport." / "She arrived in Da Nang."
-- **get** = same as arrive, but natural in speech. Uses **to** → "What time did you get to work?" No preposition with home / here / there → "I got home late."
-
 ## in / on / at (big → small)
 
 | | **in** (big, general) | **on** (middle) | **at** (small, exact) |
