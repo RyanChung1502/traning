@@ -20,3 +20,9 @@
 - Every morning, we have a short daily meeting to share updates and blockers. During the day, we mostly talk over chat, so we don't have to stop our work for meetings.
 - We also share the team work, like monitoring the system, fixing urgent bugs, or urgent tasks from our lead. We split it up and take turns, so it's fair for everyone.
 - Since we started using AI, the way we work has changed a lot. We spend less time coding and more time planning, reviewing designs and solutions, and making decisions together.
+
+### Technology and Kids
+- In my opinion, technology can be good for kids, but only if parents set limits.
+- On the one hand, it's a great way to learn. For example, I made a small learning page for my kids on my phone, where they can listen to the alphabet, numbers, and short Vietnamese sentences. They really enjoy it.
+- On the other hand, too much screen time isn't good for them. It can hurt their eyes, and they spend less time playing outside or talking with the family.
+- So I think the key is balance. Parents should choose what their kids watch, set a time limit, and spend real time with them.
