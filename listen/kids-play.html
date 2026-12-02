@@ -14,6 +14,7 @@
   --ok:#2e9d4f;--ok-bg:#d9f5e1;
   --t1:#ffe3a3;--t1b:#f0bf4c;--t2:#ffd0c7;--t2b:#f0907c;--t3:#e4d4ff;--t3b:#a987f0;
   --t4:#c9ebff;--t4b:#5fb4e8;--t5:#cdefd6;--t5b:#62c07c;--t6:#ffd3e8;--t6b:#ee7fb3;
+  --t7:#c4f1ec;--t7b:#3cb9ad;--t8:#dde3fb;--t8b:#7d90e0;--t9:#ffe0c2;--t9b:#f0a35e;
   --font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -22,6 +23,7 @@
   --ok:#6fd68f;--ok-bg:#1d3a27;
   --t1:#4a3b12;--t1b:#a88426;--t2:#4d2620;--t2b:#b8604f;--t3:#33295a;--t3b:#8167c9;
   --t4:#173f57;--t4b:#3c8fc0;--t5:#1d4428;--t5b:#4a9b60;--t6:#4f2340;--t6b:#c05a8c;
+  --t7:#15413d;--t7b:#2f998f;--t8:#262d52;--t8b:#6274c4;--t9:#4a3018;--t9b:#c27a3a;
   color-scheme:dark;
 }}
 *{box-sizing:border-box}
@@ -53,9 +55,10 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .pic{font-size:clamp(56px,17vw,78px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .pic svg{display:block;width:clamp(84px,25vw,110px);height:auto}
 .pic svg.fig{width:clamp(80px,24vw,100px)}
-.name{font-weight:800;font-size:1.3rem;text-align:center}
+.name{font-weight:800;font-size:1.3rem;text-align:center;text-wrap:balance}
 .t1{--tc:var(--t1);--tb:var(--t1b)}.t2{--tc:var(--t2);--tb:var(--t2b)}.t3{--tc:var(--t3);--tb:var(--t3b)}
 .t4{--tc:var(--t4);--tb:var(--t4b)}.t5{--tc:var(--t5);--tb:var(--t5b)}.t6{--tc:var(--t6);--tb:var(--t6b)}
+.t7{--tc:var(--t7);--tb:var(--t7b)}.t8{--tc:var(--t8);--tb:var(--t8b)}.t9{--tc:var(--t9);--tb:var(--t9b)}
 
 .quizbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:64px;margin:0 0 16px;border:0;border-radius:20px;
   background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.35rem;box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 70%,#000)}
@@ -177,6 +180,130 @@ const FISH_DISH=`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" 
 const SOUP=`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><clipPath id="soupTop"><ellipse cx="60" cy="54" rx="45" ry="17"/></clipPath><radialGradient id="broth" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#f4f6dc"/><stop offset="1" stop-color="#d9e4a8"/></radialGradient></defs><path d="M42 26 q-5 -7 0 -14 M60 24 q-5 -7 0 -14 M78 26 q-5 -7 0 -14" stroke="#b0bec5" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/><path d="M12 54 C12 90 34 110 60 110 C86 110 108 90 108 54 Z" fill="#fbfbf8" stroke="#cfd6dc" stroke-width="2"/><path d="M16 72 C26 86 94 86 104 72" stroke="#3f7fc9" stroke-width="5" fill="none"/><path d="M20 80 C32 92 88 92 100 80" stroke="#3f7fc9" stroke-width="2" fill="none" opacity=".6"/><ellipse cx="60" cy="54" rx="48" ry="19" fill="#fbfbf8" stroke="#cfd6dc" stroke-width="2"/><ellipse cx="60" cy="54" rx="45" ry="17" fill="url(#broth)"/><g clip-path="url(#soupTop)"><g opacity=".5" stroke-linecap="round"><path d="M24 60 L54 52 M66 62 L96 56" stroke="#6aa84f" stroke-width="4"/><path d="M40 66 q10 -5 22 -2 q-12 6 -22 2 Z" fill="#3d8b3d"/></g><g stroke-linecap="round"><path d="M26 50 L50 56" stroke="#8bc34a" stroke-width="4.5"/><path d="M26 50 L50 56" stroke="#c5e1a5" stroke-width="1.5"/><path d="M58 46 L84 50" stroke="#8bc34a" stroke-width="4.5"/><path d="M58 46 L84 50" stroke="#c5e1a5" stroke-width="1.5"/><path d="M70 58 L92 52" stroke="#8bc34a" stroke-width="4.5"/><path d="M70 58 L92 52" stroke="#c5e1a5" stroke-width="1.5"/></g><path d="M44 46 q12 -8 26 -3 q-13 8 -26 3 Z" fill="#43a047"/><path d="M45 46 q12 -2 24 -3" stroke="#a5d6a7" stroke-width="1" fill="none"/><path d="M50 60 q12 -7 24 -1 q-12 7 -24 1 Z" fill="#388e3c"/><path d="M22 56 q9 -7 19 -3 q-10 7 -19 3 Z" fill="#4caf50"/><path d="M82 46 q8 -6 16 -1 q-8 6 -16 1 Z" fill="#43a047"/><ellipse cx="44" cy="50" rx="10" ry="2.2" fill="#fff" opacity=".55"/></g></svg>`;
 // Fried egg only (no pan): wavy white with a slightly crispy edge, round yolk with a shine
 const EGG=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M58 16 C76 12 92 22 98 36 C112 42 112 62 104 72 C108 90 92 104 74 100 C62 110 40 108 32 96 C14 94 8 74 16 62 C8 46 18 28 34 26 C40 18 50 16 58 16 Z" fill="#e7b46a"/><path d="M58 20 C74 17 88 26 93 38 C106 44 106 61 99 70 C102 86 89 98 73 95 C62 104 42 102 35 91 C19 89 14 73 21 62 C14 48 22 32 36 30 C42 23 50 21 58 20 Z" fill="#ffffff"/><path d="M30 74 C34 82 44 88 52 86" stroke="#eef0f2" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="58" cy="58" r="20" fill="#f6a400"/><circle cx="58" cy="58" r="20" fill="none" stroke="#e08a00" stroke-width="2"/><ellipse cx="51" cy="51" rx="7" ry="4.5" fill="#fff" opacity=".6" transform="rotate(-30 51 51)"/></svg>`;
+// ---------- Action pictures: a posable child drawn here (kept inside its own scope) ----------
+const ACT=(()=>{
+// ---------- A posable child (side view), used for all action pictures ----------
+// Angles are in degrees "forward" from hanging straight down. Knees bend with a negative value.
+const K={skin:'#f3c6a0',skin2:'#e2b088',hair:'#2b1d14',shirt:'#43b05c',shirt2:'#37994d',pants:'#2f6fb0',pants2:'#285f99',shoe:'#3a3a3a',line:'#2b2b2b'};
+const R=n=>Math.round(n*10)/10;
+function seg(len,w,fill){return `<rect x="${R(-w/2)}" y="${R(-w/2)}" width="${R(w)}" height="${R(len+w)}" rx="${R(w/2)}" fill="${fill}"/>`}
+function arm([a1,a2],back,hold){
+  const c1=back?K.shirt2:K.shirt,c2=back?K.skin2:K.skin;
+  return `<g transform="rotate(${-a1})">${seg(10,6,c1)}<g transform="translate(0 10) rotate(${-a2})">${seg(10,5.5,c2)}<circle cx="0" cy="10" r="3.6" fill="${c2}"/>${hold||''}</g></g>`;
+}
+function leg([a1,a2],back,bare){
+  const c1=back?K.pants2:K.pants,c2=back?K.skin2:K.skin;
+  return `<g transform="rotate(${-a1})">${seg(13,7.5,c1)}<g transform="translate(0 13) rotate(${-a2})">${seg(13,6.5,c2)}<ellipse cx="2.5" cy="14" rx="5.5" ry="3.2" fill="${bare?c2:K.shoe}"/></g></g>`;
+}
+function head(o){
+  const eye=o.eyes==='closed'?`<path d="M3.5 -37 q2.5 2 5 0" stroke="${K.line}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`
+    :`<circle cx="6.5" cy="-37.5" r="1.7" fill="${K.line}"/>`;
+  const mouth=o.mouth==='open'?`<path d="M5.5 -32 q3.5 0 6.5 -0.8 q-1 4.2 -3.6 4.2 q-2.4 0 -2.9 -3.4 Z" fill="#7a2e2e"/>`
+    :`<path d="M5.5 -31.5 q3 2.4 6 -0.5" stroke="${K.line}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  return `<rect x="-2.5" y="-29" width="6" height="6" fill="${K.skin}"/><circle cx="1.5" cy="-37" r="11" fill="${K.skin}"/>`+
+    `<path d="M-9.5 -36 C-12 -52 12 -54 12.5 -41 C8 -46 0 -45 -3 -42 C-4 -38 -6 -33 -9 -31 Z" fill="${K.hair}"/>`+
+    `<circle cx="-1" cy="-35" r="2.6" fill="${K.skin2}"/><circle cx="8" cy="-33.5" r="2" fill="#ff8fa3" opacity=".5"/>`+eye+mouth+(o.face||'');
+}
+// o: x,y = hip; s = size; f = 1 facing right, -1 left; lean = torso tilt; rot = turn the whole child (e.g. -90 = lying)
+function kid(o){
+  const d=o.armF||[10,20],b=o.armB||[-10,20],lf=o.legF||[4,0],lb=o.legB||[-4,0];
+  return `<g transform="translate(${o.x} ${o.y}) rotate(${o.rot||0}) scale(${R((o.f||1)*(o.s||1))} ${o.s||1})">`+
+    `${leg(lb,true,o.bare)}<g transform="rotate(${o.lean||0})"><g transform="translate(0 -22)">${arm(b,true,o.holdB)}</g></g>`+
+    `${leg(lf,false,o.bare)}<g transform="rotate(${o.lean||0})"><rect x="-8" y="-27" width="16" height="30" rx="6" fill="${K.shirt}"/>${head(o)}`+
+    `<g transform="translate(0 -22)">${arm(d,false,o.holdF)}</g></g></g>`;
+}
+// Front view (for arms up): arms/legs angles are outward from hanging down; knees bend outward with kneeOut
+function kidFront(o){
+  const s=o.s||1,aa=o.arms||[20,20],la=o.legs||[6,6],ko=o.kneeOut||0;
+  const armF=(side,a)=>`<g transform="translate(${side*8} -22) rotate(${side*-a})">${seg(10,6,K.shirt)}<g transform="translate(0 10)">${seg(10,5.5,K.skin)}<circle cx="0" cy="10" r="3.6" fill="${K.skin}"/></g></g>`;
+  const legF=(side,a)=>`<g transform="translate(${side*4.5} 0) rotate(${side*-a})">${seg(13,7.5,K.pants)}<g transform="translate(0 13) rotate(${side*ko})">${seg(13,6.5,K.skin)}<ellipse cx="${side*2}" cy="14" rx="5" ry="3.2" fill="${K.shoe}"/></g></g>`;
+  const eyes=o.eyes==='closed'?`<path d="M-6.5 -37 q2.5 2 5 0 M1.5 -37 q2.5 2 5 0" stroke="${K.line}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`
+    :`<circle cx="-4" cy="-37.5" r="1.7" fill="${K.line}"/><circle cx="4" cy="-37.5" r="1.7" fill="${K.line}"/>`;
+  const mouth=o.mouth==='open'?`<ellipse cx="0" cy="-30.5" rx="3" ry="2.6" fill="#7a2e2e"/>`:`<path d="M-3.5 -31.5 q3.5 3 7 0" stroke="${K.line}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  return `<g transform="translate(${o.x} ${o.y}) scale(${s})">${o.noLegs?'':legF(-1,la[0])+legF(1,la[1])}${armF(-1,aa[0])}${armF(1,aa[1])}`+
+    `<rect x="-9" y="-27" width="18" height="30" rx="6" fill="${K.shirt}"/>${o.noLegs?'':`<rect x="-9" y="-4" width="18" height="8" rx="3" fill="${K.pants}"/>`}`+
+    `<rect x="-3" y="-29" width="6" height="6" fill="${K.skin}"/><circle cx="-11" cy="-36" r="2.6" fill="${K.skin2}"/><circle cx="11" cy="-36" r="2.6" fill="${K.skin2}"/><circle cx="0" cy="-37" r="11" fill="${K.skin}"/>`+
+    `<path d="M-11 -36 C-13 -52 13 -52 11 -36 C8 -44 2 -46 -2 -43 C-6 -46 -9 -42 -11 -36 Z" fill="${K.hair}"/>`+
+    `<circle cx="-7" cy="-33" r="2" fill="#ff8fa3" opacity=".5"/><circle cx="7" cy="-33" r="2" fill="#ff8fa3" opacity=".5"/>${eyes}${mouth}</g>`;
+}
+const svg=(body)=>`<svg viewBox="0 0 120 120" aria-hidden="true">${body}</svg>`;
+const ground=(y=110)=>`<ellipse cx="60" cy="${y}" rx="40" ry="3" fill="#000" opacity=".1"/>`;
+
+// ---------- Vệ sinh ----------
+const TOOTHBRUSH=`<g transform="translate(0 10) rotate(146)"><rect x="-10" y="-1.5" width="12" height="3" rx="1.5" fill="#29b6f6"/><rect x="-10" y="-4.6" width="4" height="3.2" rx="1" fill="#fff" stroke="#b0bec5" stroke-width=".5"/></g>`;
+const A_DANH_RANG=svg(kid({x:46,y:150,s:2.2,armF:[90,56],armB:[-10,20],holdF:TOOTHBRUSH,mouth:'open',
+  face:`<g fill="#fff" stroke="#b0bec5" stroke-width=".4"><circle cx="12" cy="-27" r="1.5"/><circle cx="13.5" cy="-24.5" r="1.1"/><circle cx="10.5" cy="-25" r="1"/></g>`}));
+const DROPS=(pts)=>pts.map(([x,y,r])=>`<path d="M${x} ${y-r*1.6} Q${x+r} ${y} ${x} ${y+r} Q${x-r} ${y} ${x} ${y-r*1.6} Z" fill="#4fc3f7"/>`).join('');
+const A_RUA_MAT=svg(`<path d="M86 18 h20 v8 h-8 v6 h-4 v-6 h-8 Z" fill="#b0bec5"/>`+DROPS([[96,40,2.5],[96,50,2]])+
+  kid({x:40,y:150,s:2.2,armF:[95,95],armB:[80,100],eyes:'closed'})+DROPS([[86,58,3],[92,70,2.5],[80,48,2.2],[94,86,2.5],[84,92,2]]));
+// toilet (tank on the right), side view
+const TOILET=`<rect x="92" y="44" width="16" height="34" rx="3" fill="#eceff1" stroke="#b0bec5" stroke-width="2"/>`+
+  `<path d="M58 72 H96 V78 C96 90 88 94 84 96 L86 108 H68 L70 96 C62 92 58 84 58 78 Z" fill="#ffffff" stroke="#b0bec5" stroke-width="2"/>`+
+  `<rect x="56" y="68" width="42" height="5" rx="2.5" fill="#cfd8dc"/>`;
+const A_DI_DAI=svg(ground()+TOILET+kid({x:36,y:80,s:1.25,armF:[40,20],armB:[30,20]})+
+  `<path d="M52 86 q8 -4 12 -12" stroke="#f6d34a" stroke-width="2" fill="none" stroke-dasharray="2 3" stroke-linecap="round"/>`);
+const A_DI_I=svg(ground()+TOILET+`<rect x="102" y="24" width="12" height="12" rx="2" fill="#fff" stroke="#b0bec5" stroke-width="1.5"/><circle cx="108" cy="30" r="2.5" fill="#cfd8dc"/>`+
+  kid({x:80,y:70,s:1.25,f:-1,legF:[80,-80],legB:[75,-75],armF:[40,40],armB:[30,40]}));
+
+// ---------- Ngủ ----------
+const BED=(blanketTop)=>`<rect x="6" y="64" width="10" height="44" rx="3" fill="#a1887f"/><rect x="104" y="80" width="8" height="28" rx="3" fill="#a1887f"/>`+
+  `<rect x="10" y="84" width="100" height="14" rx="3" fill="#bcaaa4"/><rect x="10" y="78" width="100" height="10" rx="4" fill="#ffffff"/>`+
+  `<ellipse cx="28" cy="74" rx="14" ry="7" fill="#e3f2fd" stroke="#bbdefb" stroke-width="1.5"/>`;
+const BLANKET=(x1,top)=>`<path d="M${x1} 88 C${x1} ${top} ${x1+6} ${top-6} ${x1+14} ${top-6} L102 ${top-2} C108 ${top} 110 84 110 88 Z" fill="#7e57c2"/>`+
+  `<path d="M${x1+8} ${top+2} L104 ${top+4}" stroke="#b39ddb" stroke-width="2" stroke-dasharray="3 4"/>`;
+const A_DI_NGU=svg(BED()+kid({x:50,y:72,s:1.1,rot:-90,eyes:'closed'})+BLANKET(38,72)+
+  `<text x="70" y="40" font-family="system-ui,sans-serif" font-weight="800" fill="#7e9cd8"><tspan font-size="12">z</tspan><tspan dx="2" dy="-8" font-size="16">z</tspan><tspan dx="2" dy="-10" font-size="20">Z</tspan></text>`+
+  `<path d="M22 22 a12 12 0 1 0 12 16 a9 9 0 1 1 -12 -16 Z" fill="#ffd54f"/>`);
+const A_THUC_DAY=svg(`<circle cx="96" cy="22" r="10" fill="#ffca28"/><g stroke="#ffca28" stroke-width="3" stroke-linecap="round"><path d="M96 4 v5 M96 35 v5 M78 22 h5 M109 22 h5 M84 10 l3 3 M105 31 l3 3 M84 34 l3 -3 M105 13 l3 -3"/></g>`+
+  BED()+kidFront({x:40,y:80,s:1.2,arms:[150,150],noLegs:true,mouth:'open'})+
+  `<path d="M40 88 C40 76 48 74 56 74 L102 76 C108 78 110 84 110 88 Z" fill="#7e57c2"/>`);
+const A_DAP_CHAN=svg(BED()+kid({x:50,y:72,s:1.1,rot:-90,armF:[12,8]})+BLANKET(48,74)+
+  `<path d="M96 60 C88 46 70 44 58 52" stroke="#ef6c00" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M58 52 l8 -1 l-4 7 Z" fill="#ef6c00"/>`);
+const HAND=(x,y,rot)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-40" y="-7.5" width="24" height="15" rx="4" fill="${K.shirt}"/>`+
+  `<rect x="-19" y="-7" width="19" height="14" rx="6" fill="${K.skin}"/><rect x="-4" y="-7" width="16" height="5.5" rx="2.75" fill="${K.skin}"/>`+
+  `<path d="M-15 -7 q2 -5 8 -4" stroke="${K.skin}" stroke-width="4" fill="none" stroke-linecap="round"/>`+
+  `<path d="M-3 0 h3 M-3 3.5 h3" stroke="${K.skin2}" stroke-width="1.2" stroke-linecap="round"/></g>`;
+const A_BAT_QUAT=svg(`<g stroke="#90caf9" stroke-width="3" stroke-linecap="round" fill="none"><path d="M86 30 q8 4 16 0 M88 42 q8 4 16 0 M86 54 q8 4 16 0"/></g>`+
+  `<rect x="46" y="62" width="6" height="36" fill="#90a4ae"/><ellipse cx="49" cy="102" rx="22" ry="6" fill="#78909c"/>`+
+  `<circle cx="49" cy="40" r="26" fill="#e3f2fd" stroke="#90a4ae" stroke-width="3"/>`+
+  `<g fill="#42a5f5" opacity=".9"><ellipse cx="49" cy="28" rx="6" ry="12"/><ellipse cx="49" cy="28" rx="6" ry="12" transform="rotate(120 49 40)"/><ellipse cx="49" cy="28" rx="6" ry="12" transform="rotate(240 49 40)"/></g>`+
+  `<circle cx="49" cy="40" r="5" fill="#1e88e5"/><g stroke="#90a4ae" stroke-width="1" opacity=".6"><path d="M23 40 h52 M49 14 v52"/></g>`+
+  `<circle cx="40" cy="101" r="3" fill="#66bb6a"/><circle cx="49" cy="101" r="3" fill="#cfd8dc"/><circle cx="58" cy="101" r="3" fill="#cfd8dc"/>`+HAND(52.3,104.7,-135));
+const SWITCH=(on)=>`<rect x="82" y="56" width="26" height="38" rx="5" fill="#fafafa" stroke="#b0bec5" stroke-width="2"/><rect x="89" y="64" width="12" height="22" rx="3" fill="#eceff1" stroke="#b0bec5" stroke-width="1.5"/>`+
+  (on?`<rect x="90" y="65" width="10" height="10" rx="2" fill="#66bb6a"/>`:`<rect x="90" y="75" width="10" height="10" rx="2" fill="#90a4ae"/>`);
+const BULB=(on)=>`<path d="M40 6 V22" stroke="#78909c" stroke-width="2.5"/><rect x="34" y="20" width="12" height="9" rx="2" fill="#90a4ae"/>`+
+  `<path d="M40 74 C24 74 18 62 18 52 C18 38 28 28 40 28 C52 28 62 38 62 52 C62 62 56 74 40 74 Z" fill="${on?'#ffe066':'#cfd8dc'}" stroke="${on?'#f5b400':'#90a4ae'}" stroke-width="2.5" transform="rotate(180 40 51)"/>`+
+  `<path d="M33 50 l3.5 -4 l3.5 4 l3.5 -4 l3.5 4" stroke="${on?'#f5b400':'#90a4ae'}" stroke-width="2" fill="none" stroke-linejoin="round"/>`+
+  (on?`<g stroke="#ffca28" stroke-width="3.5" stroke-linecap="round"><path d="M8 52 h-6 M72 52 h6 M14 26 l-5 -4 M66 26 l5 -4 M14 78 l-5 4 M66 78 l5 4 M40 84 v6"/></g>`:'');
+const A_BAT_DEN=svg(BULB(true)+SWITCH(true)+HAND(99,82,-90));
+const A_TAT_DEN=svg(`<rect x="2" y="2" width="116" height="116" rx="18" fill="#263159"/><circle cx="98" cy="22" r="1.6" fill="#fff"/><circle cx="80" cy="12" r="1.2" fill="#fff"/><circle cx="108" cy="40" r="1.2" fill="#fff"/>`+
+  BULB(false)+SWITCH(false)+HAND(99,93,-90));
+
+// ---------- Đi lại ----------
+function stairs(){let d='M4 112';for(let i=0;i<6;i++){const x=4+i*19,y=112-(i+1)*11;d+=` V${y} H${x+19}`}return `<path d="${d} V112 Z" fill="#d7ccc8" stroke="#a1887f" stroke-width="2" stroke-linejoin="round"/>`}
+const ARROW=(x1,y1,x2,y2,c)=>{const a=Math.atan2(y2-y1,x2-x1),h=9;return `<path d="M${x1} ${y1} L${x2} ${y2}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M${R(x2+Math.cos(a)*4)} ${R(y2+Math.sin(a)*4)} L${R(x2-h*Math.cos(a-0.5))} ${R(y2-h*Math.sin(a-0.5))} L${R(x2-h*Math.cos(a+0.5))} ${R(y2-h*Math.sin(a+0.5))} Z" fill="${c}"/>`};
+const A_LEN_CAU_THANG=svg(stairs()+kid({x:36,y:61,s:1,legF:[75,-75],legB:[-4,0],armF:[-25,30],armB:[35,30],lean:8})+ARROW(8,68,20,46,'#43a047'));
+const A_XUONG_CAU_THANG=svg(stairs()+kid({x:54,y:50,s:1,f:-1,legF:[35,-10],legB:[-3,0],armF:[20,30],armB:[-20,30]})+ARROW(28,20,14,44,'#ef6c00'));
+const CAR_SIDE=`<path d="M30 92 C30 80 36 74 46 72 L58 56 C60 53 64 52 68 52 H96 C100 52 104 54 106 58 L112 72 C116 73 118 78 118 84 V92 Z" fill="#e53935"/>`+
+  `<path d="M62 70 L70 58 H84 V70 Z M88 58 H98 C100 58 102 59 103 61 L107 70 H88 Z" fill="#bbdefb"/>`+
+  `<circle cx="50" cy="94" r="10" fill="#37474f"/><circle cx="50" cy="94" r="4" fill="#cfd8dc"/><circle cx="100" cy="94" r="10" fill="#37474f"/><circle cx="100" cy="94" r="4" fill="#cfd8dc"/>`;
+const A_LEN_XE=svg(ground(106)+`<g transform="translate(16 10) scale(.88)">${CAR_SIDE}<path d="M62 70 L70 57 H84 V92 H62 Z" fill="#4e342e"/></g>`+
+  `<path d="M71 72 L58 64 L57 98 L71 92 Z" fill="#c62828" stroke="#8e0000" stroke-width="1.5"/><path d="M70 72 L60 66 L60 76 L70 80 Z" fill="#bbdefb"/>`+
+  kid({x:54,y:74,s:1.1,legF:[80,-70],legB:[-6,0],armF:[85,10],armB:[60,30],lean:10}));
+const A_CHAY=svg(ground()+`<g stroke="#90a4ae" stroke-width="3" stroke-linecap="round"><path d="M14 50 h16 M8 62 h18 M14 74 h14"/></g>`+
+  kid({x:62,y:72,s:1.3,lean:14,legF:[55,-45],legB:[-35,-75],armF:[-45,85],armB:[55,70],mouth:'open'}));
+const A_NHAY=svg(`<ellipse cx="60" cy="110" rx="18" ry="3" fill="#000" opacity=".12"/><g stroke="#90a4ae" stroke-width="3" stroke-linecap="round"><path d="M48 96 v8 M60 98 v8 M72 96 v8"/></g>`+
+  kidFront({x:60,y:62,s:1.2,arms:[145,145],legs:[25,25],kneeOut:-45,mouth:'open'}));
+const CHAIR=`<rect x="34" y="78" width="34" height="6" rx="2" fill="#8d6e63"/><rect x="34" y="40" width="6" height="68" rx="2" fill="#8d6e63"/><rect x="62" y="84" width="5" height="24" rx="2" fill="#8d6e63"/><rect x="40" y="84" width="5" height="24" rx="2" fill="#6d4c41"/>`;
+const A_NGOI_XUONG=svg(ground()+CHAIR+kid({x:50,y:74,s:1.25,legF:[90,-90],legB:[85,-85],armF:[40,30],armB:[30,30]}));
+
+// ---------- Phương tiện ----------
+const XE_CHOI=svg(ground()+kid({x:58,y:68,s:1.15,legF:[60,-15],legB:[40,-20],armF:[70,0],armB:[60,10],lean:6})+
+  `<path d="M34 92 C34 80 42 74 54 74 H74 C80 74 82 70 86 68 L94 68 C98 70 100 76 100 82 V92 Z" fill="#ff7043"/>`+
+  `<path d="M84 68 L90 54" stroke="#455a64" stroke-width="3" stroke-linecap="round"/><ellipse cx="90" cy="53" rx="7" ry="2.5" fill="#455a64" transform="rotate(-20 90 53)"/>`+
+  `<rect x="44" y="72" width="26" height="6" rx="3" fill="#ffca28"/><circle cx="46" cy="96" r="7" fill="#37474f"/><circle cx="46" cy="96" r="2.5" fill="#cfd8dc"/><circle cx="90" cy="96" r="7" fill="#37474f"/><circle cx="90" cy="96" r="2.5" fill="#cfd8dc"/>`);
+return {A_DANH_RANG,A_RUA_MAT,A_DI_DAI,A_DI_I,A_DI_NGU,A_THUC_DAY,A_DAP_CHAN,A_BAT_QUAT,A_BAT_DEN,A_TAT_DEN,A_LEN_CAU_THANG,A_XUONG_CAU_THANG,A_LEN_XE,A_CHAY,A_NHAY,A_NGOI_XUONG,XE_CHOI};
+})();
 
 // ---------- What the page shows and says ----------
 // The words come from current/kids-play.md: "### Topic" headings, then "- Name | picture" lines.
@@ -184,6 +311,10 @@ const EGG=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M58 16 C76 12 
 // Lines moved to old/ or future/ keep their picture, because every drawing stays here.
 const PICS={
   meo:CAT,cho:DOG,mui:NOSE,toc:HAIR,'ca-chien':FISH_DISH,canh:SOUP,'trung-op':EGG,
+  'danh-rang':ACT.A_DANH_RANG,'rua-mat':ACT.A_RUA_MAT,'di-dai':ACT.A_DI_DAI,'di-i':ACT.A_DI_I,
+  'di-ngu':ACT.A_DI_NGU,'thuc-day':ACT.A_THUC_DAY,'dap-chan':ACT.A_DAP_CHAN,'bat-quat':ACT.A_BAT_QUAT,'bat-den':ACT.A_BAT_DEN,'tat-den':ACT.A_TAT_DEN,
+  'len-cau-thang':ACT.A_LEN_CAU_THANG,'xuong-cau-thang':ACT.A_XUONG_CAU_THANG,'len-xe':ACT.A_LEN_XE,chay:ACT.A_CHAY,nhay:ACT.A_NHAY,'ngoi-xuong':ACT.A_NGOI_XUONG,
+  'xe-choi':ACT.XE_CHOI,
   // Same scale for everyone, so size shows age; grandparents have white hair, glasses, wrinkles
   ong:fam({h:104,hair:'bald',hc:'#d9d9d9',mustache:'#e6e6e6',glasses:true,wrinkles:true,cane:true,top:'#8d6e63',longSleeve:true,pants:'#5d5d6b'}),
   ba:fam({h:98,bun:true,hair:'bun',hc:'#dcdcdc',glasses:true,wrinkles:true,top:'#9575cd',longSleeve:true,dress:true,shoes:'#5a4a3a'}),
@@ -193,7 +324,8 @@ const PICS={
   'em-khoi':fam({h:60,kid:true,hair:'boy',hc:'#2b1d14',top:'#43b05c',shorts:'#2f6fb0',shoes:'#3a3a3a'})
 };
 // Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
-const STYLE={'Con vật':{icon:'meo',t:1},'Trái cây':{icon:'🍎',t:2},'Màu sắc':{icon:'🎨',t:3},'Số đếm':{icon:'🔢',t:4},'Đồ ăn':{icon:'🍚',t:4},'Cơ thể':{icon:'✋',t:5},'Gia đình':{icon:'👨‍👩‍👧‍👦',t:6}};
+const STYLE={'Con vật':{icon:'meo',t:1},'Trái cây':{icon:'🍎',t:2},'Màu sắc':{icon:'🎨',t:3},'Số đếm':{icon:'🔢',t:4},'Đồ ăn':{icon:'🍚',t:4},
+  'Vệ sinh':{icon:'danh-rang',t:7},'Ngủ':{icon:'di-ngu',t:8},'Đi lại':{icon:'chay',t:9},'Phương tiện đi lại':{icon:'🚗',t:3},'Cơ thể':{icon:'✋',t:5},'Gia đình':{icon:'👨‍👩‍👧‍👦',t:6}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function picOf(spec){

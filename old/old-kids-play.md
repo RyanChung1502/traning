@@ -9,8 +9,18 @@ Vẫn giữ đủ tên và hình (cùng cách ghi `- Tên | hình`); muốn ôn 
 
 ### Màu sắc
 
+### Đồ ăn
+
 ### Số đếm
 
 ### Cơ thể
 
 ### Gia đình
+
+### Vệ sinh
+
+### Ngủ
+
+### Đi lại
+
+### Phương tiện đi lại

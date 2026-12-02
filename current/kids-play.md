@@ -4,7 +4,9 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 
 - Mỗi dòng: `- Tên | hình`. Tên là câu bé nghe (tối đa 4–5 chữ).
 - Hình là emoji (🐓), mã màu (#e53935), con số (3), hoặc tên hình vẽ sẵn trong trang
-  (meo, cho, mui, toc, ca-chien, canh, trung-op, ong, ba, bo, me, chi-thu, em-khoi).
+  (meo, cho, mui, toc, ca-chien, canh, trung-op,
+  danh-rang, rua-mat, di-dai, di-i, di-ngu, thuc-day, dap-chan, bat-quat, bat-den, tat-den,
+  len-cau-thang, xuong-cau-thang, len-xe, chay, nhay, ngoi-xuong, xe-choi, ong, ba, bo, me, chi-thu, em-khoi).
 - Bé thuộc rồi → chuyển dòng sang [old-kids-play.md](../old/old-kids-play.md).
 - Muốn học thêm → lấy dòng từ [future-kids-play.md](../future/future-kids-play.md).
 
@@ -59,3 +61,31 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Mẹ Hiền | me
 - Chị Anh Thư | chi-thu
 - Em Khôi | em-khoi
+
+### Vệ sinh
+- Đánh răng | danh-rang
+- Rửa mặt | rua-mat
+- Đi đái | di-dai
+- Đi ị | di-i
+
+### Ngủ
+- Đi ngủ | di-ngu
+- Thức dậy | thuc-day
+- Đắp chăn | dap-chan
+- Bật quạt | bat-quat
+- Bật đèn | bat-den
+- Tắt đèn | tat-den
+
+### Đi lại
+- Lên cầu thang | len-cau-thang
+- Xuống cầu thang | xuong-cau-thang
+- Lên xe | len-xe
+- Chạy | chay
+- Nhảy | nhay
+- Ngồi xuống | ngoi-xuong
+
+### Phương tiện đi lại
+- Ô tô | 🚗
+- Xe máy | 🛵
+- Xe đạp | 🚲
+- Xe chòi | xe-choi
