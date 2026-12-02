@@ -51,3 +51,13 @@
 - Some parts of the road were really bumpy, and I wasn't used to that. Sometimes, big container trucks passed right next to me, so a few times, my heart almost stopped!
 - But the views on the way were amazing: hills, rivers, and rice fields. Everything felt open and beautiful, so the drive was definitely worth it.
 - In the end, I got there and back safely. Now I feel much more confident about driving long distances.
+
+### Listening: Buy Thinking Time
+- Do you think AI will replace developers in the future?
+- That's an interesting question. Let me think for a second... Well, I think AI will change our jobs more than replace them.
+- Should companies have a four-day work week?
+- Hmm, I've never really thought about that, but I'd say it's a good idea, because people need more time with their families.
+- How do you deal with burnout at work?
+- Sorry, I'm not sure what 'burnout' means. Could you explain it?
+- What do you think are the biggest challenges when you work with people from different countries and time zones?
+- So you're asking about the challenges of working with people in other countries, right?
