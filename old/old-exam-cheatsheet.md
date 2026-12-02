@@ -129,3 +129,11 @@ Receiving feedback
 - "Thanks for telling me." (thank)
 - "Sorry, was it every week, or just the last two?" (clarify)
 - "I'll leave home earlier from now on." (commit)
+
+### Handle Complaints (S45)
+- Apologize: "I'm so sorry about this."
+- Acknowledge: "I understand how frustrating this is, especially when you have many expenses to submit."
+- Reassure: "We'll fix this as soon as possible."
+- Take ownership: "I'll investigate this issue personally."
+- Dig for details: "Does it crash every time you submit, or only sometimes? What exactly happens on the screen?"
+- Suggest a fix (try + -ing): "In the meantime, have you tried logging out and logging in again?"
