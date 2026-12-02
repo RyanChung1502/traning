@@ -32,3 +32,9 @@
 - My job is to give it clear tasks, check its work, and give it direction when it gets stuck. It's a bit like working with a very fast junior developer who never gets tired.
 - I also use it outside work. It helps me practise my spoken English, and it even helped me build a small learning page for my kids.
 - The biggest lesson for me is that the result depends on how clearly you explain the task. If my instructions aren't clear, the result isn't good either.
+
+### How I Learn New Skills
+- These days, I learn new skills mostly by doing. When I need to learn something new for work, I try it on a real task, and I ask AI to explain the parts I don't understand.
+- Right now, I'm focusing on two skills. One is design and planning, because I want to become a solution architect. The other is my spoken English, because I talk with clients in New Zealand.
+- For English, I have a simple routine. I keep a list of useful phrases and listen to them on my phone. When I chat at work, I use AI to check my English, and I'm also taking an English class.
+- For any skill, I think the key is to practise a little every day, not a lot once in a while.
