@@ -1,12 +1,5 @@
 # Exam cheatsheet
 
-### Basic Presentations (S28)
-Let me tell you about Hai Van Pass, one of the most beautiful roads in Vietnam.
-First of all, the views are amazing: you can see the sea and the mountains from the top.
-In addition, there are many good places to stop and take photos, and the road is famous on YouTube.
-Of course, the road has a lot of sharp turns, and in winter it can be rainy and foggy, so we'll have to check the weather first.
-To sum it up, if the weather is good, it's the best half-day trip from Da Nang.
-
 ### Demonstrating Products (S29)
 So, I'd like to show you Valo. Basically, it helps organisations that manage money for people with disabilities or older people. It keeps track of all that money in one place.
 The biggest problem for their staff is, they're jumping between lots of different tools that don't talk to each other. So they end up spending hours checking everything matches by hand.

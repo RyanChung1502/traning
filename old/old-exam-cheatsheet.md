@@ -99,3 +99,10 @@ We've confirmed Thursday evening for local food and drinks. We're currently choo
 
 ### Explain an Urgent Problem (S03)
 Our car is having a problem. We should have checked it before the long trip. We must find a repair shop as soon as possible. Let's try searching on Google Maps.
+
+### Basic Presentations (S28)
+Let me tell you about Hai Van Pass, one of the most beautiful roads in Vietnam.
+First of all, the views are amazing: you can see the sea and the mountains from the top.
+In addition, there are many good places to stop and take photos, and the road is famous on YouTube.
+Of course, the road has a lot of sharp turns, and in winter it can be rainy and foggy, so we'll have to check the weather first.
+To sum it up, if the weather is good, it's the best half-day trip from Da Nang.
