@@ -44,3 +44,10 @@
 - On the one hand, working from home saves time. My office is 45 minutes away, so on home days, I save an hour and a half on the road.
 - On the other hand, I really like the office. We have lunch together and make small talk. It helps us get to know each other better, and that makes it easier to work together.
 - So for me, a mix like this works best. I get focus time at home and team time in the office.
+
+### A Memorable Experience
+- One memorable experience was my first long drive outside Da Nang. It was for a team-building trip to Hue, where our team went to work together.
+- I was excited, but also a bit nervous. My car is small and mostly for the city, so I drove slowly, at around 50 to 60 kilometres an hour.
+- Some parts of the road were really bumpy, and I wasn't used to that. Sometimes, big container trucks passed right next to me, so a few times, my heart almost stopped!
+- But the views on the way were amazing: hills, rivers, and rice fields. Everything felt open and beautiful, so the drive was definitely worth it.
+- In the end, I got there and back safely. Now I feel much more confident about driving long distances.
