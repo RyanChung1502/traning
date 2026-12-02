@@ -119,3 +119,5 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "My wife told me to cut down on food, so I cut my hair instead!" | haircut joke |
 | Them: "You don't feel cold, so you don't need a jacket?" → Me: "Actually, I'm cold, but I have to look cool!" | joke when teased about not wearing a jacket |
 | "If we don't book the restaurant today, we'll run the risk of not getting a table for Thursday." | run the risk of not + V-ing |
+| "Great! Let's finalise on Monday. You have a local guide this time, so get ready for things no big tour can offer!" | confirming a city tour with a visitor |
+| "We've booked a meeting room for you for the whole week, so you can use it any time without worrying about someone else taking it." | telling a visitor their room is ready |
