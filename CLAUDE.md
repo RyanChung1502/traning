@@ -32,6 +32,7 @@ lives in the linked files, but these apply every message.
 - Keep replies short — usually **2 sentences or fewer**; go longer only for a detailed explanation I asked for.
 - **Default to English.** Use Vietnamese only when Ryan asks (then use tôi/bạn).
 - Speak about **10% slower** than the default pace.
+- **No emojis** in messages or phrases I draft for Ryan. Show a joking tone with words ("Just joking", "Oh no") instead.
 
 ## Folders
 
