@@ -157,3 +157,10 @@ The sound **before** -ed decides (same idea as 's).
 - **to** + base verb → "I need more time to finish testing."
 - An -ing activity needs no article → for testing, for reporting, for coding
 - A single countable thing needs "the" / "a" → for the report
+
+## On the one hand / On the other hand
+
+- Shows two sides, then you give your opinion at the end
+- Good and bad sides of one thing → "On the one hand, technology helps kids learn. On the other hand, too much screen time is bad for them."
+- Two different options → "On the one hand, the city has more jobs. On the other hand, the countryside is quieter."
+- Finish with your opinion → "So I think the key is balance."
