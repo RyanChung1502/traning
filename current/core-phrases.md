@@ -44,3 +44,4 @@
 - "What do you like to do when you're not working?"
 - "What do you usually do at lunchtime?" → Me: "In Vietnam, we usually get a one-hour lunch break, and some companies even give an hour and a half." → Follow-up: "So what time do people usually finish work in New Zealand?"
 - "Would you ever think about moving to Da Nang?" → Or: "Have you ever thought about moving to Da Nang?"
+- Them: "Please book your speaking test. If you don't book by 6pm today, the team will choose a time for you." → Me: "Oh no, you should have told me sooner! What happens if they book a time that conflicts with my client meeting and I can't join?" → Follow-up: "Just joking, I already booked it an hour ago. If I pass, we'll celebrate together for sure!"
