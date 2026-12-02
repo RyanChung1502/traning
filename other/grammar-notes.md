@@ -10,12 +10,6 @@
 
 Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 
-## Note-style vs spoken shortening
-
-- **Note-style (writing only):** drop is/are/were/the → "Comments addressed." "Build passing." "Ready for review." Good for PR comments, commits, chat status.
-- **Spoken shortening:** drop the subject at the front, keep the verb → "Sounds good." "Got it." "Makes sense." Never drop the verb when speaking.
-- In a meeting, put the words back: not "Comments addressed" but "The comments have been addressed."
-
 ## go / come / arrive / get
 
 - **go** = away from where the speaker is → "I'm going to the office."
