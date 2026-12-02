@@ -33,3 +33,11 @@ No plural form → always singular verb (is / looks / has).
 - **come** = toward the speaker *or the listener* → "Come here!" / "I'll come to your place." (not "go")
 - **arrive** = the moment you reach a place, a bit formal. **at** a small place, **in** a city/country, never **to** → "I arrived at the airport." / "She arrived in Da Nang."
 - **get** = same as arrive, but natural in speech. Uses **to** → "What time did you get to work?" No preposition with home / here / there → "I got home late."
+
+## would like vs would love
+
+*"What's the difference between 'would like' and 'would love'?"*
+
+- **would like** = neutral, polite → requests, formal situations: "I'd like to request a day off."
+- **would love** = warmer, excited → invitations, happy offers: "I'd love to take you out for lunch!"
+- Don't use "would love" in a formal request ("I'd love a day off" sounds too emotional).

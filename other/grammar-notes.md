@@ -45,14 +45,6 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - Ask about **Ryan** (subject) → no did, verb keeps its tense: "Who **played** badminton with Viktor?"
 - Same rule as "Who approves the refund?" (no do/does/did when who is the subject)
 
-## would like vs would love
-
-*"What's the difference between 'would like' and 'would love'?"*
-
-- **would like** = neutral, polite → requests, formal situations: "I'd like to request a day off."
-- **would love** = warmer, excited → invitations, happy offers: "I'd love to take you out for lunch!"
-- Don't use "would love" in a formal request ("I'd love a day off" sounds too emotional).
-
 ## See you then / see you at 1pm
 
 - **See you then** = see you at the time we just agreed (casual) → "Lunch at 12? See you then!"
