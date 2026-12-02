@@ -1,13 +1,14 @@
 # Grammar notes
 
-## 's — /s/ or /z/?
+## 's and -ed: the sound before decides
 
-The sound **before** it decides.
+| Sound before | 's | -ed |
+|---|---|---|
+| Voiceless: p, k, f, th, s, sh, ch, x | /s/ → that's, it's, what's | /t/ → worked, asked, fixed, finished |
+| Vowels and voiced: b, g, l, m, n, v, z | /z/ → how's, where's, he's, there's | /d/ → played, called, planned |
+| t / d | 't' → /s/ → that's, it's | /ɪd/ (extra syllable) → wanted, needed, completed |
 
-- After voiceless p / t / k / f / th → **/s/** → that's, it's, what's
-- After vowels and voiced consonants → **/z/** → how's, where's, he's, there's
-
-Test: put a hand on your throat. Vibration before the 's' → /z/.
+Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 
 ## Uncountable nouns take a singular verb
 
@@ -67,14 +68,6 @@ No plural form → always singular verb (is / looks / has).
 - Ask about **Viktor** (object) → use did: "Who **did** Ryan play with?"
 - Ask about **Ryan** (subject) → no did, verb keeps its tense: "Who **played** badminton with Viktor?"
 - Same rule as "Who approves the refund?" (no do/does/did when who is the subject)
-
-## -ed endings: /t/, /d/ or /ɪd/?
-
-The sound **before** -ed decides (same idea as 's).
-
-- After voiceless p / k / f / s / sh / ch / x → **/t/** → finished, fixed, worked, asked
-- After vowels and voiced b / g / l / m / n / v / z → **/d/** → played, called, planned
-- After t / d → **/ɪd/** (extra syllable) → wanted, needed, completed
 
 ## would like vs would love
 
