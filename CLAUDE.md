@@ -57,6 +57,7 @@ lives in the linked files, but these apply every message.
 - [old-exam-cheatsheet.md](old/old-exam-cheatsheet.md) — exam cheatsheet sections I've mastered
 - [old-pronunciation-watchlist.md](old/old-pronunciation-watchlist.md) — sounds I've fixed
 - [old-corrections.md](old/old-corrections.md) — corrections that now come out naturally
+- [old-grammar-notes.md](old/old-grammar-notes.md) — grammar rules I now use without thinking
 
 ## Kids play page (Bé học vui)
 
