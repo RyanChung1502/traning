@@ -5,4 +5,4 @@ Vẫn giữ đủ tên và hình (cùng cách ghi `- Tên | hình`); muốn ôn 
 
 ### Trái, phải, giữa
 
-### Trên, dưới
+### Trên, dưới, trong, ngoài

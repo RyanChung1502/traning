@@ -130,20 +130,32 @@ function row(pos){
   });
   return `<svg class="row" viewBox="0 8 240 92" aria-hidden="true">${glow}<rect x="4" y="84" width="232" height="9" rx="4.5" fill="#b98a5a"/><rect x="4" y="84" width="232" height="3" rx="1.5" fill="#d9ad7c"/>${balls}</svg>`;
 }
-// Up / down: a table with one big red glowing ball, either on the table or under it.
+// One big red glowing ball, shared by the up/down and in/out pictures
+const glow=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="27" fill="#ffd54f" opacity=".5"/>`;
+const ball=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="20" fill="#e53935"/>`+
+  `<path d="M${cx-19} ${cy-4} C${cx-8} ${cy+4} ${cx+8} ${cy+4} ${cx+19} ${cy-4}" stroke="#fff" stroke-width="4.5" fill="none"/>`+
+  `<path d="M${cx-19} ${cy-4} C${cx-8} ${cy+4} ${cx+8} ${cy+4} ${cx+19} ${cy-4}" stroke="#1e88e5" stroke-width="2" fill="none"/>`+
+  `<circle cx="${cx}" cy="${cy}" r="20" fill="none" stroke="#a61f1c" stroke-width="2"/>`+
+  `<ellipse cx="${cx-7}" cy="${cy-9}" rx="6" ry="3.8" fill="#fff" opacity=".6" transform="rotate(-30 ${cx-7} ${cy-9})"/>`;
+const FLOOR=`<rect x="4" y="119" width="112" height="4" rx="2" fill="#8f899c" opacity=".5"/>`;
+// Up / down: a table with the ball on it or under it
 function updown(up){
-  const glow=cy=>`<circle cx="60" cy="${cy}" r="27" fill="#ffd54f" opacity=".5"/>`;
-  const big=(cx,cy)=>`<circle cx="${cx}" cy="${cy}" r="20" fill="#e53935"/>`+
-    `<path d="M${cx-19} ${cy-4} C${cx-8} ${cy+4} ${cx+8} ${cy+4} ${cx+19} ${cy-4}" stroke="#fff" stroke-width="4.5" fill="none"/>`+
-    `<path d="M${cx-19} ${cy-4} C${cx-8} ${cy+4} ${cx+8} ${cy+4} ${cx+19} ${cy-4}" stroke="#1e88e5" stroke-width="2" fill="none"/>`+
-    `<circle cx="${cx}" cy="${cy}" r="20" fill="none" stroke="#a61f1c" stroke-width="2"/>`+
-    `<ellipse cx="${cx-7}" cy="${cy-9}" rx="6" ry="3.8" fill="#fff" opacity=".6" transform="rotate(-30 ${cx-7} ${cy-9})"/>`;
-  const table=`<rect x="4" y="119" width="112" height="4" rx="2" fill="#8f899c" opacity=".5"/>`+
-    `<rect x="17" y="64" width="8" height="56" rx="3" fill="#a8743f"/><rect x="95" y="64" width="8" height="56" rx="3" fill="#a8743f"/>`+
+  const table=`<rect x="17" y="64" width="8" height="56" rx="3" fill="#a8743f"/><rect x="95" y="64" width="8" height="56" rx="3" fill="#a8743f"/>`+
     `<rect x="8" y="56" width="104" height="10" rx="4" fill="#b98a5a"/><rect x="8" y="56" width="104" height="3.5" rx="1.75" fill="#d9ad7c"/>`;
   // the glow goes behind the table, the ball in front of it
-  return `<svg class="ud" viewBox="0 6 120 120" aria-hidden="true">`+
-    glow(up?35:98)+table+(up?big(60,35):big(60,98))+`</svg>`;
+  const y=up?35:98;
+  return `<svg class="ud" viewBox="0 6 120 120" aria-hidden="true">${glow(60,y)}${FLOOR}${table}${ball(60,y)}</svg>`;
+}
+// In / out: an open glass box in the same place; the ball is inside it (seen through the glass) or next to it
+function inout(inside){
+  const x=inside?42:94,y=97;
+  const back=`<path d="M14 62 V115 Q14 118 17 118 H67 Q70 118 70 115 V62 Z" fill="#9fd3f5" opacity=".28"/>`;
+  const front=`<path d="M14 58 V115 Q14 118 17 118 H67 Q70 118 70 115 V58" fill="none" stroke="#5aa9df" stroke-width="3.5" stroke-linejoin="round"/>`+
+    `<path d="M14 62 H70" stroke="#5aa9df" stroke-width="1.5" opacity=".6"/>`+
+    `<path d="M22 70 V96 M28 68 V80" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".55"/>`;
+  // inside: glass is drawn over the ball, so the ball sits in the box
+  return `<svg class="ud" viewBox="0 6 120 120" aria-hidden="true">${glow(x,y)}${FLOOR}${back}`+
+    (inside?ball(x,y)+front:front+ball(x,y))+`</svg>`;
 }
 // A paint blob for a colors topic; the outline follows the text color so white and black still show
 function blob(c){
@@ -154,11 +166,11 @@ function blob(c){
 // The words come from current/kids-big.md: "### Topic" headings, then "- Name | picture" lines.
 // Name = what the voice says (max 4-5 words). Picture = emoji, colour code, a number, or a drawing name below.
 // Lines moved to old/ or future/ keep their picture, because every drawing stays here.
-const PICS={trai:row(0),giua:row(1),phai:row(2),tren:updown(true),duoi:updown(false)};
+const PICS={trai:row(0),giua:row(1),phai:row(2),tren:updown(true),duoi:updown(false),trong:inout(true),ngoai:inout(false)};
 // Wide pictures (a row of things): one card per line, full width
 const WIDE=new Set(['trai','giua','phai']);
 // Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
-const STYLE={'Trái, phải, giữa':{icon:'giua',t:4},'Trên, dưới':{icon:'tren',t:5}};
+const STYLE={'Trái, phải, giữa':{icon:'giua',t:4},'Trên, dưới, trong, ngoài':{icon:'trong',t:5}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function picOf(spec){

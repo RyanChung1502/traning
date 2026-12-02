@@ -6,4 +6,4 @@ Cách ghi giống file đang học: `- Tên | hình`.
 
 ### Trái, phải, giữa
 
-### Trên, dưới
+### Trên, dưới, trong, ngoài
