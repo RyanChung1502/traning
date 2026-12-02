@@ -38,3 +38,9 @@
 - Right now, I'm focusing on two skills. One is design and planning, because I want to become a solution architect. The other is my spoken English, because I talk with clients in New Zealand.
 - For English, I have a simple routine. I keep a list of useful phrases and listen to them on my phone. When I chat at work, I use AI to check my English, and I'm also taking an English class.
 - For any skill, I think the key is to practise a little every day, not a lot once in a while.
+
+### Remote vs Office Work
+- My company is hybrid, so I work three days in the office and two days at home. Our clients are in New Zealand, so a lot of our work is remote anyway, mostly over chat and video calls.
+- On the one hand, working from home saves time. My office is 45 minutes away, so on home days, I save an hour and a half on the road.
+- On the other hand, I really like the office. We have lunch together and make small talk. It helps us get to know each other better, and that makes it easier to work together.
+- So for me, a mix like this works best. I get focus time at home and team time in the office.
