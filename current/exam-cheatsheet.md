@@ -1,18 +1,5 @@
 # Exam cheatsheet
 
-### Give and Receive Negative Feedback (S40)
-Giving feedback
-- "Hey Dung, do you have a minute?" (private)
-- "Last Saturday, you arrived 30 minutes late, and it was the same the week before." (specific)
-- "Because of that, we had to wait, and we lost our time on the field." (behavior + impact)
-- "You're one of our best players, so we really want you there from the start." (balanced)
-- "Is anything making it hard to get there on time?" (2-way)
-
-Receiving feedback
-- "Thanks for telling me." (thank)
-- "Sorry, was it every week, or just the last two?" (clarify)
-- "I'll leave home earlier from now on." (commit)
-
 ### Handle Complaints (S45)
 - Apologize: "I'm so sorry about this."
 - Acknowledge: "I understand how frustrating this is, especially when you have many expenses to submit."
