@@ -26,3 +26,9 @@
 - On the one hand, it's a great way to learn. For example, I made a small learning page for my kids on my phone, where they can listen to the alphabet, numbers, and short Vietnamese sentences. They really enjoy it.
 - On the other hand, too much screen time isn't good for them. It can hurt their eyes, and they spend less time playing outside or talking with the family.
 - So I think the key is balance. Parents should choose what their kids watch, set a time limit, and spend real time with them.
+
+### Tools I Use
+- The main tool I use at work now is Claude, as an AI agent. It connects to our other tools, like GitHub and Azure, so it can write the code and finish the work on its own. That way, I can focus on planning and solutions.
+- My job is to give it clear tasks, check its work, and give it direction when it gets stuck. It's a bit like working with a very fast junior developer who never gets tired.
+- I also use it outside work. It helps me practise my spoken English, and it even helped me build a small learning page for my kids.
+- The biggest lesson for me is that the result depends on how clearly you explain the task. If my instructions aren't clear, the result isn't good either.
