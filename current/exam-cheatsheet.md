@@ -1,8 +1,5 @@
 # Exam cheatsheet
 
-### Delivering Bad News (S30)
-I'm afraid I can't join the badminton tournament next week. The reason is I have to go onsite to Hanoi for work. This will affect our team, because we won't be able to play as a full team. However, I can help find someone to take my place, and I'll cheer for you online.
-
 ### Give and Receive Negative Feedback (S40)
 Giving feedback
 - "Hey Dung, do you have a minute?" (private)
