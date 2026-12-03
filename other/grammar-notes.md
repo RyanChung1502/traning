@@ -124,3 +124,9 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - Three things → "One is design and planning. Another is my spoken English. And the third is leadership."
 - More than three → keep using "another", then finish with "and the last one is..."
 - "The other" = the only one left → use it when there are exactly two
+
+## It takes (someone) + time + to + verb
+
+- Full form → "It takes me 45 minutes to get to work."
+- When the person and the action are clear, keep it short → "It takes about 45 minutes."
+- "It" is the subject; "me" is the person who spends the time
