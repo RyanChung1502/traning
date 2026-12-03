@@ -44,3 +44,4 @@
 - "Would you ever think about moving to Da Nang?" → Or: "Have you ever thought about moving to Da Nang?"
 - Them: "Please book your speaking test. If you don't book by 6pm today, the team will choose a time for you." → Me: "Oh no, you should have told me sooner! What happens if they book a time that conflicts with my client meeting and I can't join?" → Follow-up: "Just joking, I already booked it an hour ago. If I pass, we'll celebrate together for sure!"
 - Them: "Haha, even if you don't pass, we can still celebrate together." → Me: "It's a deal, pass or fail, we'll celebrate/cry together"
+- "The countryside around Da Nang is really beautiful. Next time you're here, would you like to take a drive out there with me?"
