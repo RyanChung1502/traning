@@ -51,5 +51,3 @@
 - Hmm, I've never really thought about that, but I'd say it's a good idea, because people need more time with their families.
 - How do you deal with burnout at work?
 - Sorry, I'm not sure what 'burnout' means. Could you explain it?
-- What do you think are the biggest challenges when you work with people from different countries and time zones?
-- So you're asking about the challenges of working with people in other countries, right?
