@@ -51,3 +51,6 @@
 - Hmm, I've never really thought about that, but I'd say it's a good idea, because people need more time with their families.
 - How do you deal with burnout at work?
 - Sorry, I'm not sure what 'burnout' means. Could you explain it?
+
+### Team Atmosphere
+- We have a really friendly atmosphere at work, and everyone gets along well.
