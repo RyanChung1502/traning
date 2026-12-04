@@ -1,8 +1,5 @@
 # Exam cheatsheet
 
-### Ask for More Time
-- Could we push the deadline back to Friday? I need a bit more time to finish testing.
-
 ### My Typical Day
 - On weekdays, I get up early and help my kids get ready. Then I head to work. I live in the old part of the city, so I have to go through the city centre, and it takes about 45 minutes.
 - I usually start work at around nine. My clients are in New Zealand, five or six hours ahead, so my mornings are pretty busy with chats and discussions.
