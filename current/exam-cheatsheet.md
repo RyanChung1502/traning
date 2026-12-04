@@ -15,7 +15,7 @@
 
 ### Technology and Kids
 - In my opinion, technology can be good for kids, but only if parents set limits.
-- On the one hand, it's a great way to learn. For example, I made a small learning page for my kids on my phone. They can listen to the alphabet, numbers, and short Vietnamese sentences. They really enjoy it.
+- On the one hand, it's a great way to learn. For example, I made a small learning page for my kids on my phone, where they can listen to the alphabet, numbers, and short Vietnamese sentences. They really enjoy it.
 - On the other hand, too much screen time isn't good for them. It can hurt their eyes, and they spend less time playing outside or talking with the family.
 - So I think the key is balance. Parents should choose what their kids watch, set a time limit, and spend real time with them.
 
