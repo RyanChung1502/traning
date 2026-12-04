@@ -130,3 +130,10 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - Full form → "It takes me 45 minutes to get to work."
 - When the person and the action are clear, keep it short → "It takes about 45 minutes."
 - "It" is the subject; "me" is the person who spends the time
+
+## X, not Y (contrast with matching parts)
+
+- "Practise a little every day, not a lot once in a while."
+- a little / a lot = how much · every day / once in a while = how often
+- once in a while = sometimes, not regularly
+- Both halves use the same shape → "Speak slowly and clearly, not fast and messy."
