@@ -137,3 +137,9 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - a little / a lot = how much · every day / once in a while = how often
 - once in a while = sometimes, not regularly
 - Both halves use the same shape → "Speak slowly and clearly, not fast and messy."
+
+## get more done / more productive
+
+- **get more done** = everyday talk, most natural → "Focusing on the most important work helps me get more done overall."
+- **more productive** = a bit more professional, for meetings → "Focusing on the most important work makes me more productive overall."
+- **productive** = more useful work done · **efficient** = less time or effort for one task
