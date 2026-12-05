@@ -54,3 +54,7 @@
 
 ### Team Atmosphere
 - We have a really friendly atmosphere at work, and everyone gets along well.
+
+### How to Answer
+- Quick-fire questions: give a short answer, then a list or one simple reason. About 10 to 15 seconds.
+- Topic questions: give your opinion, then two reasons. Develop each reason in two or three sentences, with an example if needed. End with one short line. About 30 to 45 seconds.
