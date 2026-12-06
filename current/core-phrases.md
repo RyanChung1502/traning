@@ -47,3 +47,4 @@
 - "The countryside around Da Nang is really beautiful. Next time you're here, would you like to take a drive out there with me?"
 - "How late do you usually work?"
 - "How fast does the AI fix a bug?"
+- "Turn left at the first intersection, go straight at the second one, and turn right at the third one."
