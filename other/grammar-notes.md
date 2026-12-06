@@ -149,3 +149,9 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - **in the office** = working inside the office, the opposite of working from home → "I work three days in the office." / "Are you in the office today, or working from home?"
 - **at the office** = the office as a place → "I'm still at the office." / "Let's meet at the office." / "I left my laptop at the office."
 - Quick test: "not working from home" → in · "this place" → at
+
+## it vs that (pointing back)
+
+- **it** = the same thing you're talking about, to continue the topic → "I bought a new laptop. It's really fast." / "I tried the new tool. It works well."
+- **that** = the whole idea someone just said, when you react to it → "I'm moving to Da Nang." "That's great!" / "Let's push the deadline back." "That makes sense." / "Thanks, that was really helpful!"
+- Quick test: reacting → that · describing the thing more → it
