@@ -155,3 +155,10 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - **it** = the same thing you're talking about, to continue the topic → "I bought a new laptop. It's really fast." / "I tried the new tool. It works well."
 - **that** = the whole idea someone just said, when you react to it → "I'm moving to Da Nang." "That's great!" / "Let's push the deadline back." "That makes sense." / "Thanks, that was really helpful!"
 - Quick test: reacting → that · describing the thing more → it
+
+## it pointing forward (to + verb)
+
+- **it** can point forward to a "to + verb" part later in the sentence
+- "It's hard to wake up early." (= waking up early is hard)
+- "AI makes it easier to finish tasks."
+- "It helps us get to know each other better, and that makes it easier to work together." → **that** = the idea before · **it** = "to work together"
