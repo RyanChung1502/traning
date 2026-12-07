@@ -46,6 +46,7 @@ lives in the linked files, but these apply every message.
 - [how-to-coach-me.md](other/how-to-coach-me.md) — full session rules + three-tier test
 - [core-phrases.md](current/core-phrases.md) — go-to phrases
 - [exam-cheatsheet.md](current/exam-cheatsheet.md) — English class exam cheatsheet (Ryan adds to it over time)
+- [work-scripts.md](current/work-scripts.md) — scripts for real work meetings and conversations (listening page: listen/work.html)
 - [speaking-test-info.md](other/speaking-test-info.md) — the speaking exam: criteria, 4-part structure, topics
 - [pronunciation-watchlist.md](current/pronunciation-watchlist.md) — tracked sounds
 - [grammar-notes.md](other/grammar-notes.md) — recurring grammar rules
