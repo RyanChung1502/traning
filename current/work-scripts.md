@@ -9,3 +9,9 @@
 - One lesson I've learnt is, the AI tends to over-engineer, so I need to stop it sooner. Now I set a clear target myself before I accept any improvement it suggests. For minor edge cases and extra findings, I either ignore them or create tickets for a later version. Do you think that would work?
 - I'm also taking an English class to improve my spoken English. Thank you for being patient with me. My goal is to go up one or two levels before you visit next year.
 - Thanks, that's really helpful. I'll try this and let you know how it goes.
+
+### Speaking Test: Questions for the Examiner
+- You look happy today. Is it a good day so far?
+- Did you enjoy the English club in Da Nang when you visited last time?
+- I hear the traffic in Saigon is really heavy. How do you get to the office on workdays?
+- Your schedule looks really busy. What's a typical workday like for you?
