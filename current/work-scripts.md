@@ -14,4 +14,4 @@
 - You look happy today. Is it a good day so far?
 - Did you enjoy the English club in Da Nang when you visited last time?
 - I hear the traffic in Saigon is really heavy. How do you get to the office on workdays?
-- You always look so cheerful. What's your secret?
+- Your schedule looks really busy, but you always sound so full of energy. What's your secret?
