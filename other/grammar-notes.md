@@ -162,3 +162,12 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - "It's hard to wake up early." (= waking up early is hard)
 - "AI makes it easier to finish tasks."
 - "It helps us get to know each other better, and that makes it easier to work together." → **that** = the idea before · **it** = "to work together"
+
+## Then vs now
+
+- **Your own past** → used to + base verb, then these days + present: "It used to be really hard to learn a new codebase. These days, it's much easier."
+- **Before + something** → "Before AI, it was hard to learn a new codebase." / "Before I joined, the team was smaller."
+- **Distant past with a time** → "Fifty years ago, people used to write letters. Back then, a letter could take weeks to arrive."
+- **No specific time** → "In the old days, people used to write letters to keep in touch."
+- **Now** → these days / nowadays + present: "These days, we just send a message in seconds."
+- **Comparing** → much / a lot + comparative: "much easier", "a lot faster"
