@@ -15,3 +15,7 @@
 - Did you enjoy the English club in Da Nang when you visited last time?
 - I hear the traffic in Saigon is really heavy. How do you get to the office on workdays?
 - Your schedule looks really busy, but you always sound so full of energy. What's your secret?
+
+### Welcoming New Team Members
+- Hi, welcome to the team! I'm Ryan, a developer based in Da Nang, Vietnam. I'm working on Valo, mostly on the foundation and the overall setup.
+- I know you'll focus on a more specific area. If you have any questions about the big picture, feel free to ask me anytime. I'm happy to help!
