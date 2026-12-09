@@ -332,7 +332,7 @@ function showTopic(t){
 }
 
 // Quiz: ask "X đâu?", show up to 4 pictures (no names), tap the right one to win a star.
-// Numbers topic: every other question shows some things and asks "Mấy con cá đây?"; the child taps the number.
+// Numbers topic: every question shows some things and asks "Mấy con cá đây?"; the child taps the number (0 is only a wrong choice).
 function showQuiz(t){
   const run=++quizRun;let last=null,target=null,ask='',qn=0,locked=false,askTimer=0;
   let stars=parseInt(load('kb-stars','0'),10)||0;
@@ -347,7 +347,7 @@ function showQuiz(t){
     if(run!==quizRun)return;
     locked=false;
     const myQ=++qn;
-    const counting=countable.length>1&&myQ%2===0;  // 1st question is "Số X đâu?", then they take turns
+    const counting=countable.length>1;  // numbers: always count the pictures
     const pool=counting?countable:t.items;
     let ti;do{ti=Math.floor(Math.random()*pool.length)}while(pool[ti]===last&&pool.length>1);target=last=pool[ti];
     let showFor=0;
