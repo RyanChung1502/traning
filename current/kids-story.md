@@ -17,6 +17,10 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 3. Sau đó, em đánh răng | 🪥
 4. Rồi em ăn sáng | 🍳
 
-### Nobita và Dekhi
-- Nobita học kém nhất lớp | kem
-- Dekhi học giỏi nhất lớp | gioi
+### Doremon
+- Dekhi học giỏi nhất | gioi
+- Nobita học kém nhất | kem
+- Doremon có nhiều bảo bối nhất | 🎁
+- Chaien khỏe nhất | 💪
+- Xeko nói chuyện hay nhất | 🗣️
+- Xuka xinh đẹp nhất | 🎀
