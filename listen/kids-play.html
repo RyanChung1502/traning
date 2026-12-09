@@ -337,9 +337,13 @@ const STYLE={'Con vật':{icon:'meo',t:1},'Trái cây':{icon:'🍎',t:2},'Màu s
   'Vệ sinh':{icon:'danh-rang',t:7},'Ngủ':{icon:'di-ngu',t:8},'Đi lại':{icon:'chay',t:9},'Phương tiện đi lại':{icon:'🚗',t:3},'Vật dụng trong gia đình':{icon:'🪑',t:10},'Cơ thể':{icon:'✋',t:5},'Gia đình':{icon:'👨‍👩‍👧‍👦',t:6}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+let missingPic=false;
 function picOf(spec){
   if(/^#[0-9a-f]{3,8}$/i.test(spec))return blob(spec);
   if(PICS[spec])return PICS[spec];
+  // A drawing name this copy of the page doesn't know: the phone kept an old page with a new word list.
+  // Never show the name as text; the page reloads itself once to get the new drawings.
+  if(/^[a-z0-9-]+$/i.test(spec)){missingPic=true;return ''}
   return esc(spec);  // emoji
 }
 function parseTopics(md){
@@ -535,6 +539,9 @@ function route(){
 }
 window.addEventListener('popstate',()=>TOPICS.length&&route());  // phone back button
 loadData().then(()=>{
+  if(missingPic&&!/[?&]fresh=/.test(location.search)){
+    location.replace(location.pathname+'?fresh='+Date.now()+location.hash);return;
+  }
   if(TOPICS.length)return route();
   view.innerHTML=`<div class="head"><h1>Bé học vui</h1><button class="reload" id="reload">↻ Tải lại</button></div><p class="sub">Chưa tải được bài học. Kiểm tra mạng rồi bấm Tải lại.</p>`;
   document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
