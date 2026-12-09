@@ -24,3 +24,5 @@ Vẫn giữ đủ tên và hình (cùng cách ghi `- Tên | hình`); muốn ôn 
 ### Đi lại
 
 ### Phương tiện đi lại
+
+### Vật dụng trong gia đình

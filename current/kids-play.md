@@ -6,7 +6,7 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Hình là emoji (🐓), mã màu (#e53935), con số (3), hoặc tên hình vẽ sẵn trong trang
   (meo, cho, mui, toc, ca-chien, canh, trung-op,
   danh-rang, rua-mat, di-dai, di-i, di-ngu, thuc-day, dap-chan, bat-quat, bat-den, tat-den,
-  len-cau-thang, xuong-cau-thang, len-xe, chay, nhay, ngoi-xuong, xe-choi, ong, ba, bo, me, chi-thu, em-khoi).
+  len-cau-thang, xuong-cau-thang, len-xe, chay, nhay, ngoi-xuong, xe-choi, ban, tu, quat, man, ong, ba, bo, me, chi-thu, em-khoi).
 - Bé thuộc rồi → chuyển dòng sang [old-kids-play.md](../old/old-kids-play.md).
 - Muốn học thêm → lấy dòng từ [future-kids-play.md](../future/future-kids-play.md).
 
@@ -89,3 +89,15 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Xe máy | 🛵
 - Xe đạp | 🚲
 - Xe chòi | xe-choi
+
+### Vật dụng trong gia đình
+- Bàn | ban
+- Ghế | 🪑
+- Tủ | tu
+- Quạt | quat
+- Màn | man
+- Quần | 👖
+- Áo | 👕
+- Váy | 👗
+- Cửa chính | 🚪
+- Cửa sổ | 🪟
