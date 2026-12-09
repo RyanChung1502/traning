@@ -171,3 +171,8 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - **No specific time** → "In the old days, people used to write letters to keep in touch."
 - **Now** → these days / nowadays + present: "These days, we just send a message in seconds."
 - **Comparing** → much / a lot + comparative: "much easier", "a lot faster"
+
+## Calling people by name
+
+- In English, call your teacher, lead, or colleague by their name → "See you next week, Sarah!" / "Thanks, Mark!"
+- Don't know the name, or it feels too direct? Just leave it out → "See you next week!"
