@@ -20,3 +20,16 @@ Trang [kids-big.html](../listen/kids-big.html) chỉ đọc file này.
 - Ở dưới | duoi
 - Ở trong | trong
 - Ở ngoài | ngoai
+
+### Số đếm
+- Không | 0
+- Một | 1
+- Hai | 2
+- Ba | 3
+- Bốn | 4
+- Năm | 5
+- Sáu | 6
+- Bảy | 7
+- Tám | 8
+- Chín | 9
+- Mười | 10

@@ -7,3 +7,5 @@ Cách ghi giống file đang học: `- Tên | hình`.
 ### Trái, phải, giữa
 
 ### Trên, dưới, trong, ngoài
+
+### Số đếm
