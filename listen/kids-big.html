@@ -87,6 +87,12 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .again{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:999px;min-height:52px;padding:0 16px;font-weight:700}
 .quiz .tile{min-height:160px}
 .quiz .digit{font-size:4rem;font-weight:900;line-height:1}
+/* Numbers quiz: 4 numbers in one row; a counting question shows its things above them */
+.grid.quiz.cnt{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.quiz.cnt .tile{min-height:100px;border-radius:20px;padding:6px 2px}
+.quiz.cnt .digit{font-size:2.8rem}
+.stage.count{padding:10px}
+.stage.count .objs{margin-top:0;min-height:0}
 .tile.right{--tc:var(--ok-bg);--tb:var(--ok)}
 .tile.wrong{opacity:.35;animation:shake .4s}
 .tile[disabled]{cursor:default}
@@ -210,7 +216,11 @@ async function loadData(){
 const RIGHT='Đúng rồi.';
 const WRONG='Chưa đúng.';
 const NEW_QUESTION_DELAY=1000;  // new pictures show first, then the question, so kids notice it's a new one
-const COUNT_OBJS=['🍎','⭐','🐥','🎈','🌸','🐟','🍓','🦋','⚽','🧸'];
+// Things to count. ask = the counting question in the quiz (the emoji itself is never read)
+const COUNT_OBJS=[{e:'🐟',ask:'Mấy con cá đây?'},{e:'🍎',ask:'Mấy quả táo đây?'},{e:'⭐',ask:'Mấy ngôi sao đây?'},
+  {e:'🐥',ask:'Mấy con gà con đây?'},{e:'🎈',ask:'Mấy quả bóng bay đây?'},{e:'🌸',ask:'Mấy bông hoa đây?'},
+  {e:'🍓',ask:'Mấy quả dâu đây?'},{e:'🦋',ask:'Mấy con bướm đây?'},{e:'⚽',ask:'Mấy quả bóng đây?'},{e:'🧸',ask:'Mấy con gấu bông đây?'}];
+const COUNT_STEP=80;  // ms between things popping in, so the child can count along
 
 // ---------- Small storage helpers (this phone only; the page works without them) ----------
 function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
@@ -308,7 +318,7 @@ function showTopic(t){
       `<div class="stage" aria-live="polite"><div class="big" id="big"></div><div class="objs" id="objs"><span class="hint">Chạm vào một số nhé</span></div></div>`+
       `<div class="nums">`+t.items.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.say)}"><span class="digit">${it.digit}</span><span class="name">${esc(it.label)}</span></button>`).join('')+`</div>`;
     view.querySelectorAll('.nums .tile').forEach(b=>b.onclick=()=>{
-      const it=t.items[b.dataset.i],n=+it.digit,o=COUNT_OBJS[Math.floor(Math.random()*COUNT_OBJS.length)];
+      const it=t.items[b.dataset.i],n=+it.digit,o=COUNT_OBJS[Math.floor(Math.random()*COUNT_OBJS.length)].e;
       popEl(b);speak(it.say);
       const big=document.getElementById('big');big.textContent=it.digit;popEl(big);
       document.getElementById('objs').innerHTML=Array.from({length:n},(_,k)=>`<span style="animation-delay:${k*110}ms">${o}</span>`).join('');
@@ -321,22 +331,38 @@ function showTopic(t){
   bindBack();
 }
 
-// Quiz: ask "X đâu?", show up to 4 pictures (no names), tap the right one to win a star
+// Quiz: ask "X đâu?", show up to 4 pictures (no names), tap the right one to win a star.
+// Numbers topic: every other question shows some things and asks "Mấy con cá đây?"; the child taps the number.
 function showQuiz(t){
-  const run=++quizRun;let last=-1,target=null,locked=false,askTimer=0;
+  const run=++quizRun;let last=null,target=null,ask='',qn=0,locked=false,askTimer=0;
   let stars=parseInt(load('kb-stars','0'),10)||0;
   view.innerHTML=topBar('Đố con',`hoc/${t.id}`,`<span class="stars" id="stars">⭐ ${stars}</span>`)+
-    `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div><div class="grid quiz${t.wide?' wide':''}" id="opts"></div>`;
+    `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div>`+(t.numbers?`<div class="stage count" id="cstage" hidden><div class="objs" id="cobjs"></div></div>`:'')+
+    `<div class="grid quiz${t.wide?' wide':''}${t.numbers?' cnt':''}" id="opts"></div>`;
   bindBack();
-  document.getElementById('again').onclick=()=>target&&speak(target.ask);
+  document.getElementById('again').onclick=()=>ask&&speak(ask);
+  const countable=t.numbers?t.items.filter(i=>+i.digit>0):[];  // never "how many" for 0
   const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   function next(first){
     if(run!==quizRun)return;
     locked=false;
-    let ti;do{ti=Math.floor(Math.random()*t.items.length)}while(ti===last&&t.items.length>1);last=ti;target=t.items[ti];
+    const myQ=++qn;
+    const counting=countable.length>1&&myQ%2===0;  // 1st question is "Số X đâu?", then they take turns
+    const pool=counting?countable:t.items;
+    let ti;do{ti=Math.floor(Math.random()*pool.length)}while(pool[ti]===last&&pool.length>1);target=last=pool[ti];
+    let showFor=0;
+    if(t.numbers){
+      const st=document.getElementById('cstage'),objs=document.getElementById('cobjs');
+      st.hidden=!counting;objs.innerHTML='';
+      if(counting){
+        const o=COUNT_OBJS[Math.floor(Math.random()*COUNT_OBJS.length)],n=+target.digit;
+        ask=o.ask;showFor=n*COUNT_STEP;
+        objs.innerHTML=Array.from({length:n},(_,k)=>`<span style="animation-delay:${k*COUNT_STEP}ms">${o.e}</span>`).join('');
+      }else ask=target.ask;
+    }else ask=target.ask;
     const others=shuffle(t.items.filter(x=>x!==target)).slice(0,3);
     const opts=shuffle([target,...others]);
-    const q=document.getElementById('q');q.textContent=target.ask;popEl(q);
+    const q=document.getElementById('q');q.textContent=ask;popEl(q);
     const box=document.getElementById('opts');popEl(box);
     box.innerHTML=opts.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.label)}">${picHtml(it)}</button>`).join('');
     box.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
@@ -350,13 +376,13 @@ function showQuiz(t){
         await wait(400);next(false);
       }else{
         b.classList.add('wrong');b.disabled=true;
-        const asked=target;
-        if(await speak(WRONG)&&run===quizRun&&target===asked&&!locked)speak(asked.ask);  // then ask again
+        if(await speak(WRONG)&&run===quizRun&&qn===myQ&&!locked)speak(ask);  // then ask the same question again
       }
     });
     // First question speaks inside the tap that opened the quiz (iPhone needs that); later ones wait a moment
-    if(first)speak(target.ask);
-    else{const asked=target;askTimer=setTimeout(()=>{if(run===quizRun&&target===asked&&!locked)speak(asked.ask)},NEW_QUESTION_DELAY)}
+    // A counting question waits until all its things have popped in
+    if(first)speak(ask);
+    else askTimer=setTimeout(()=>{if(run===quizRun&&qn===myQ&&!locked)speak(ask)},Math.max(NEW_QUESTION_DELAY,showFor+400));
   }
   next(true);
 }
