@@ -82,6 +82,19 @@ follows the same rules as the kids play page, with
 child's point of view, looking at the screen. It reuses the speed and voice saved
 by kids-play-setup.html. Never delete a line or a drawing. Then commit and push.
 
+## Kids story page (Bé kể chuyện)
+
+[listen/kids-story.html](listen/kids-story.html) teaches the older child to tell
+short stories. It shows only the stories in [current/kids-story.md](current/kids-story.md):
+`### Story` heading, then one sentence per line. Numbered lines (`1. Câu | hình`)
+are a story in order (game: put the pictures in order); `- Câu | hình` lines have no
+order, e.g. comparing two people (game: hear a sentence, pick its picture). The unit
+is a whole story: when Ryan says the child can tell it, move the heading and all its
+lines unchanged to [old/old-kids-story.md](old/old-kids-story.md), and bring in the
+first story from [future/future-kids-story.md](future/future-kids-story.md) if there
+is one. Reuses the speed and voice from kids-play-setup.html. Never delete a story or
+a drawing. Then commit and push.
+
 ## Grammar notes
 
 When adding to [grammar-notes.md](other/grammar-notes.md), show only the correct

@@ -1,0 +1,22 @@
+# Bé kể chuyện — đang học
+
+Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
+
+- Mỗi chuyện: dòng `### Tên chuyện`, rồi mỗi câu một dòng.
+- Chuyện có thứ tự (việc nào trước, việc nào sau): đánh số `1. Câu | hình`. Trò chơi: bé xếp hình theo thứ tự.
+- Chuyện không có thứ tự (so sánh hai bạn, hai đồ vật): gạch đầu dòng `- Câu | hình`. Trò chơi: nghe câu rồi chọn hình.
+- Câu dài thì thêm dấu phẩy để giọng đọc ngắt.
+- Hình là emoji (🪥) hoặc tên hình vẽ sẵn trong trang
+  (kem: bé cầm bài 0 điểm, mặt buồn; gioi: bé cầm bài 10 điểm, cười, có ngôi sao).
+- Bé kể được rồi → chuyển cả chuyện (tên + các câu) sang [old-kids-story.md](../old/old-kids-story.md).
+- Muốn học thêm → lấy một chuyện từ [future-kids-story.md](../future/future-kids-story.md).
+
+### Buổi sáng của em
+1. Em ngủ dậy | 🛏️
+2. Em đi đái | 🚽
+3. Sau đó, em đánh răng | 🪥
+4. Rồi em ăn sáng | 🍳
+
+### Nobita và Dekhi
+- Nobita học kém nhất lớp | kem
+- Dekhi học giỏi nhất lớp | gioi

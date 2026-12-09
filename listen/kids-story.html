@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17151f" media="(prefers-color-scheme: dark)">
+<title>Bé kể chuyện</title>
+<style>
+/* Phone-first storytelling page for the older child: home = story tiles; story = one card per sentence;
+   game = put the pictures in order (numbered stories) or hear a sentence and pick its picture (other stories).
+   Same look and voice as kids-big.html; the stories come from current/kids-story.md.
+   Everything is in this one file (no fonts, images or data from the network), so it keeps working offline once loaded. */
+:root{
+  --bg:#fff8ec;--fg:#2a2233;--muted:#6b6275;--card:#ffffff;--line:#eadfcd;--accent:#ff7a45;--accent-ink:#ffffff;
+  --ok:#2e9d4f;--ok-bg:#d9f5e1;
+  --t1:#ffe3a3;--t1b:#f0bf4c;--t2:#ffd0c7;--t2b:#f0907c;--t3:#e4d4ff;--t3b:#a987f0;
+  --t4:#c9ebff;--t4b:#5fb4e8;--t5:#cdefd6;--t5b:#62c07c;--t6:#ffd3e8;--t6b:#ee7fb3;
+  --font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#17151f;--fg:#f3eef8;--muted:#b3aabf;--card:#231f2e;--line:#3a3448;--accent:#ff9a6b;--accent-ink:#1b1310;
+  --ok:#6fd68f;--ok-bg:#1d3a27;
+  --t1:#4a3b12;--t1b:#a88426;--t2:#4d2620;--t2b:#b8604f;--t3:#33295a;--t3b:#8167c9;
+  --t4:#173f57;--t4b:#3c8fc0;--t5:#1d4428;--t5b:#4a9b60;--t6:#4f2340;--t6b:#c05a8c;
+  color-scheme:dark;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:18px;line-height:1.4;overflow-x:hidden}
+.wrap{max-width:620px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 16px}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.reload{flex:none;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font-size:.85rem}
+
+/* Top bar on story + game screens */
+.top{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.top h2{font-size:1.4rem;margin:0;flex:1;min-width:0}
+.back{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:52px;font-weight:700;font-size:1.05rem}
+.stars{font-weight:800;font-size:1.2rem;white-space:nowrap}
+
+/* Tiles (home + game) and sentence cards share one look */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.tile,.line{border-radius:26px;border:3px solid var(--tb);background:var(--tc);box-shadow:0 5px 0 var(--tb);user-select:none;-webkit-user-select:none;
+  transition:transform .08s,box-shadow .08s}
+.tile:active,.line:active{transform:translateY(4px);box-shadow:0 1px 0 var(--tb)}
+.tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;padding:12px 8px}
+.pic{font-size:clamp(56px,17vw,78px);line-height:1;font-family:var(--emoji)}
+.pic svg{display:block;width:clamp(84px,25vw,110px);height:auto}
+.name{font-weight:800;font-size:1.25rem;text-align:center}
+.t1{--tc:var(--t1);--tb:var(--t1b)}.t2{--tc:var(--t2);--tb:var(--t2b)}.t3{--tc:var(--t3);--tb:var(--t3b)}
+.t4{--tc:var(--t4);--tb:var(--t4b)}.t5{--tc:var(--t5);--tb:var(--t5b)}.t6{--tc:var(--t6);--tb:var(--t6b)}
+
+/* Story screen: one card per sentence, top to bottom, numbered when the order matters */
+.lines{display:flex;flex-direction:column;gap:14px}
+.line{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px 10px 10px;text-align:left}
+.line .pic{flex:none;width:86px;display:flex;justify-content:center;font-size:58px}
+.line .pic svg{width:86px}
+.line .say{flex:1;min-width:0;font-weight:800;font-size:1.35rem;line-height:1.3}
+.num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--card);border:3px solid var(--tb);font-weight:900;font-size:1.2rem}
+.line.on{--tc:var(--ok-bg);--tb:var(--ok);transform:scale(1.03)}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.bigbtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:6px 10px;border:0;border-radius:20px;
+  background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.15rem;box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 70%,#000)}
+.bigbtn.alt{background:var(--card);color:var(--fg);border:3px solid var(--line);box-shadow:0 5px 0 var(--line)}
+.bigbtn:active{transform:translateY(4px);box-shadow:none}
+
+/* Game */
+.ask{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 14px;margin:0 0 14px}
+.ask .q{flex:1;min-width:0;font-size:1.45rem;font-weight:900;line-height:1.25}
+.again{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:999px;min-height:52px;padding:0 16px;font-weight:700}
+.slots{display:flex;gap:8px;margin:0 0 14px}
+.slot{flex:1;min-width:0;aspect-ratio:1;max-height:96px;display:grid;place-items:center;border:3px dashed var(--line);border-radius:18px;
+  font-weight:900;font-size:1.3rem;color:var(--muted);font-family:var(--emoji)}
+.slot.full{border-style:solid;border-color:var(--ok);background:var(--ok-bg);font-size:clamp(28px,9vw,44px)}
+.slot svg{width:85%;height:auto}
+.tile.right{--tc:var(--ok-bg);--tb:var(--ok)}
+.tile.done{opacity:.45}
+.tile .num{position:absolute;top:8px;left:8px}
+.tile.wrong{animation:shake .4s}
+.tile.gone{opacity:.35}
+.tile[disabled]{cursor:default}
+
+.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.6);opacity:.3}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+#fx span{position:absolute;font-size:34px;animation:fly .9s ease-out forwards;font-family:var(--emoji)}
+@keyframes fly{from{transform:translate(-50%,-50%) scale(.5);opacity:1}to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<!-- Nothing but the game here (kids tap everything). Voice help + settings: kids-play-setup.html (shared speed + voice) -->
+<main id="view"></main>
+</div>
+<div id="fx" aria-hidden="true"></div>
+<script>
+// ---------- Pictures drawn here (inline SVG), no images from other sites ----------
+// A child holding a test paper: kem = score 0, sad face with a tear; gioi = score 10, big smile and a gold star.
+function kid(good){
+  const face=good
+    ?`<path d="M32 52 Q42 62 52 52" stroke="#5b3a29" stroke-width="3" fill="none" stroke-linecap="round"/>`
+    :`<path d="M33 58 Q42 50 51 58" stroke="#5b3a29" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M31 47 q-3 6 0 8 q3 -2 0 -8z" fill="#5aa9df"/>`;
+  const score=good?'10':'0';
+  const star=good?`<path d="M100 30 l3.5 7 7.7 1.1 -5.6 5.4 1.3 7.7 -6.9 -3.6 -6.9 3.6 1.3 -7.7 -5.6 -5.4 7.7 -1.1z" fill="#ffc107" stroke="#e0a000" stroke-width="1.5"/>`:'';
+  return `<svg viewBox="0 0 120 120" aria-hidden="true">`+
+    `<rect x="20" y="70" width="44" height="46" rx="14" fill="${good?'#5fb4e8':'#f0bf4c'}"/>`+
+    `<circle cx="42" cy="46" r="24" fill="#ffd9b3"/>`+
+    `<path d="M18 44 Q18 20 42 20 Q66 20 66 44 Q60 32 50 32 Q44 26 36 32 Q26 30 18 44z" fill="#3a2a20"/>`+
+    `<circle cx="34" cy="44" r="3" fill="#2a2233"/><circle cx="50" cy="44" r="3" fill="#2a2233"/>`+face+
+    `<g transform="rotate(8 86 70)"><rect x="64" y="40" width="44" height="58" rx="4" fill="#fff" stroke="#bdb8c7" stroke-width="2"/>`+
+    `<path d="M70 50 H102 M70 57 H96" stroke="#d8d3e0" stroke-width="2"/>`+
+    `<text x="86" y="88" text-anchor="middle" font-family="system-ui,sans-serif" font-weight="900" font-size="${good?26:30}" fill="#e53935">${score}</text></g>`+
+    star+`<path d="M58 84 Q66 82 70 76" stroke="#ffd9b3" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`;
+}
+// ---------- What the page shows and says ----------
+// The stories come from current/kids-story.md: "### Story" headings, then one sentence per line.
+// "1. Sentence | picture" = a story in order (game: put the pictures in order).
+// "- Sentence | picture" = no order, e.g. two people side by side (game: hear a sentence, pick its picture).
+// Picture = emoji or a drawing name below. Stories moved to old/ or future/ keep their pictures, because every drawing stays here.
+const PICS={kem:kid(false),gioi:kid(true)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const picOf=spec=>PICS[spec]||esc(spec);
+function parseStories(md){
+  const stories=[];let cur=null;
+  md.split('\n').forEach(line=>{
+    const h=line.match(/^###\s+(.+?)\s*$/);
+    if(h){cur={name:h[1],id:slug(h[1]),t:stories.length%6+1,items:[],ordered:false};stories.push(cur);return}
+    const m=line.match(/^(?:[-*]|(\d+)[.)])\s+(.+?)\s*\|\s*(\S+)\s*$/);
+    if(!m||!cur)return;
+    if(m[1])cur.ordered=true;
+    cur.items.push({say:m[2],spec:m[3],pic:picOf(m[3])});
+  });
+  return stories.filter(s=>s.items.length);
+}
+let STORIES=[],BY_ID={};
+function useMd(md){STORIES=parseStories(md);BY_ID=Object.fromEntries(STORIES.map(s=>[s.id,s]))}
+// Always ask for the newest file; offline, use the copy saved on this phone last time
+async function loadData(){
+  try{
+    const r=await fetch('../current/kids-story.md',{cache:'no-cache'});
+    if(!r.ok)throw new Error(r.status);
+    const md=await r.text();useMd(md);if(STORIES.length)save('ks-md',md);
+  }catch(e){useMd(load('ks-md',''))}
+}
+// Game feedback: short and always the same, so kids learn it quickly
+const RIGHT='Đúng rồi.';
+const WRONG='Chưa đúng.';
+const FIRST_Q='Đầu tiên là gì?';
+const NEXT_Q='Tiếp theo là gì?';
+
+// ---------- Small storage helpers (this phone only; the page works without them) ----------
+function load(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+// ---------- Voice: Vietnamese only, never a foreign fallback ----------
+// Voice and speed come from kids-play-setup.html (same phone). No voice → stay silent, never a foreign voice.
+const synth=window.speechSynthesis;
+let voices=[],voice=null,token=0;
+const rate=()=>parseFloat(load('kp-rate','0.75'))||0.75;
+function loadVoices(){
+  if(!synth)return;
+  voices=synth.getVoices().filter(v=>/^vi([-_]|$)/i.test(v.lang)||/vietnam|tiếng việt|linh/i.test(v.name));
+  voice=voices.find(v=>v.name===load('kp-voice',''))||voices.find(v=>v.localService)||voices[0]||null;
+}
+if(synth){
+  loadVoices();synth.onvoiceschanged=loadVoices;
+  [300,1000,2500].forEach(ms=>setTimeout(()=>{if(!voice)loadVoices()},ms));
+}
+let keep=null;  // hold the current line, or iPhone Safari may drop it and never report the end
+const stripPics=t=>t.replace(/[\p{Extended_Pictographic}️‍]/gu,'').replace(/\s+/g,' ').trim();
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+// Speak one line; split at commas for a short pause. Resolves true when done, false if cut off or no voice.
+function speak(text){
+  return new Promise(res=>{
+    if(synth&&!voice)loadVoices();
+    const v=voice;
+    if(!synth||!v)return res(false);
+    const my=++token;
+    // iPhone: cancel() right before speak() can swallow the new line, so only cancel when something is playing
+    const busy=synth.speaking||synth.pending;
+    if(busy)synth.cancel();
+    if(synth.paused)synth.resume();
+    const segs=stripPics(text).split(',').map(s=>s.trim()).filter(Boolean);
+    let i=0;
+    const next=()=>{
+      if(my!==token)return res(false);
+      if(i>=segs.length)return res(true);
+      const seg=segs[i++];
+      let u;
+      try{u=new SpeechSynthesisUtterance(seg);u.lang='vi-VN';u.voice=v;u.rate=rate()}
+      catch(e){return res(false)}
+      let done=false;
+      const fin=()=>{if(done)return;done=true;clearTimeout(guard);setTimeout(next,i<segs.length?450:0)};
+      const guard=setTimeout(fin,2500+seg.length*300);
+      u.onend=fin;u.onerror=fin;keep=u;
+      try{synth.speak(u)}catch(e){clearTimeout(guard);token++;res(false)}
+    };
+    if(busy)setTimeout(next,120);else next();
+  });
+}
+// Say a line and wait for it; with no voice, still give the child a moment, so the flow keeps the same pace
+async function sayAndWait(text){const ok=await speak(text);if(!ok&&!voice)await wait(1200);return ok}
+
+// ---------- Effects ----------
+function popEl(el){el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+function burst(el){
+  const r=el.getBoundingClientRect(),fx=document.getElementById('fx');
+  ['⭐','✨','🎉','⭐','✨','🌟'].forEach((e,i)=>{
+    const s=document.createElement('span');s.textContent=e;
+    const a=i/6*Math.PI*2;s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';
+    s.style.setProperty('--dx',Math.round(Math.cos(a)*90)+'px');s.style.setProperty('--dy',Math.round(Math.sin(a)*90)+'px');
+    fx.appendChild(s);setTimeout(()=>s.remove(),950);
+  });
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- Screens ----------
+const view=document.getElementById('view');
+let run=0;  // bumps on every screen change, so a story or game that is still talking stops
+function topBar(title,backHash,extra){
+  return `<div class="top"><button class="back" data-go="${backHash}">← Về</button><h2>${esc(title)}</h2>${extra||''}</div>`;
+}
+// Moving "up" (← Về) steps back in history, so the phone's back button never leads into a finished game.
+function go(h,up){
+  if(up&&history.state&&history.state.from===h){history.back();return}
+  history.pushState({from:location.hash.slice(1)},'',h?'#'+h:location.pathname+location.search);route();
+}
+function bindBack(){view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go,b.classList.contains('back')))}
+
+function showHome(){
+  view.innerHTML=`<div class="head"><h1>Bé kể chuyện</h1><button class="reload" id="reload" aria-label="Tải lại trang">↻ Tải lại</button></div><p class="sub">Nhìn hình, con kể lại nhé.</p><div class="grid">`+
+    STORIES.map(s=>`<button class="tile t${s.t}" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pic">${s.items[0].pic}</span><span class="name">${esc(s.name)}</span></button>`).join('')+`</div>`;
+  view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const s=BY_ID[b.dataset.id];popEl(b);speak(s.name);setTimeout(()=>go('ke/'+s.id),250)});
+  document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
+}
+
+// Story: one card per sentence. Tap a card to hear it; "Nghe cả chuyện" reads them all, lighting up each card.
+function showStory(s){
+  const my=run;let playing=0;
+  const game=s.items.length>1?`<button class="bigbtn" data-go="do/${s.id}">🎯 Đố con</button>`:'';
+  view.innerHTML=topBar(s.name,'')+`<div class="btns"><button class="bigbtn alt" id="all">▶ Nghe cả chuyện</button>${game}</div><div class="lines">`+
+    s.items.map((it,i)=>`<button class="line t${s.t}" data-i="${i}">${s.ordered?`<span class="num">${i+1}</span>`:''}<span class="pic">${it.pic}</span><span class="say">${esc(it.say)}</span></button>`).join('')+`</div>`;
+  bindBack();
+  const cards=[...view.querySelectorAll('.line')],all=document.getElementById('all');
+  const light=i=>cards.forEach((c,k)=>c.classList.toggle('on',k===i));
+  const stop=()=>{playing++;light(-1);all.textContent='▶ Nghe cả chuyện'};
+  cards.forEach(c=>c.onclick=()=>{stop();popEl(c);speak(s.items[c.dataset.i].say)});
+  all.onclick=async()=>{
+    if(all.textContent.startsWith('■')){stop();speak('');return}
+    const me=++playing;all.textContent='■ Dừng';
+    for(let i=0;i<s.items.length;i++){
+      if(me!==playing||my!==run)return;
+      light(i);cards[i].scrollIntoView({block:'nearest',behavior:'smooth'});
+      await sayAndWait(s.items[i].say);
+      if(me!==playing||my!==run)return;
+      await wait(500);
+    }
+    if(me===playing&&my===run)stop();
+  };
+}
+
+function starsHtml(){return `<span class="stars" id="stars">⭐ ${parseInt(load('ks-stars','0'),10)||0}</span>`}
+function addStar(){
+  const n=(parseInt(load('ks-stars','0'),10)||0)+1;save('ks-stars',String(n));
+  const el=document.getElementById('stars');if(el){el.textContent='⭐ '+n;popEl(el)}
+}
+
+// Game for a numbered story: tap the pictures in the right order. Each right tap fills the next slot and says its sentence.
+function showOrder(s){
+  const my=run,n=s.items.length;let step=0,busy=false;
+  // shuffled, but never already in the right order
+  let order;do{order=shuffle(s.items.map((_,i)=>i))}while(n>1&&order.every((v,i)=>v===i));
+  view.innerHTML=topBar('Xếp theo thứ tự',`ke/${s.id}`,starsHtml())+
+    `<div class="ask"><span class="q" id="q" aria-live="polite">${FIRST_Q}</span><button class="again" id="again">🔊 Nghe lại</button></div>`+
+    `<div class="slots">`+s.items.map((_,i)=>`<div class="slot" id="slot${i}">${i+1}</div>`).join('')+`</div>`+
+    `<div class="grid" id="opts">`+order.map(i=>`<button class="tile t${s.t}" data-i="${i}" aria-label="Hình"><span class="pic">${s.items[i].pic}</span></button>`).join('')+`</div>`;
+  bindBack();
+  const q=document.getElementById('q');
+  const askNow=()=>speak(step===0?FIRST_Q:NEXT_Q);
+  document.getElementById('again').onclick=()=>{if(step<n)askNow()};
+  view.querySelectorAll('#opts .tile').forEach(b=>b.onclick=async()=>{
+    if(busy||b.disabled)return;
+    const i=+b.dataset.i;
+    if(i===step){
+      busy=true;b.disabled=true;b.classList.add('right');popEl(b);
+      b.insertAdjacentHTML('afterbegin',`<span class="num">${i+1}</span>`);
+      const slot=document.getElementById('slot'+i);slot.innerHTML=s.items[i].pic;slot.classList.add('full');popEl(slot);
+      step++;
+      q.textContent=s.items[i].say;popEl(q);
+      await sayAndWait(s.items[i].say);
+      if(my!==run)return;
+      b.classList.add('done');
+      if(step<n){q.textContent=NEXT_Q;popEl(q);busy=false;await wait(300);if(my===run&&!busy)speak(NEXT_Q);return}
+      // all in order: a star, then the whole story once more, then play again
+      burst(document.querySelector('.slots'));addStar();q.textContent=RIGHT;popEl(q);
+      await sayAndWait(RIGHT);
+      if(my!==run)return;
+      const box=document.getElementById('opts');
+      box.outerHTML=`<div class="btns"><button class="bigbtn alt" id="hear">▶ Nghe cả chuyện</button><button class="bigbtn" id="replay">🔁 Chơi lại</button></div>`;
+      document.getElementById('replay').onclick=()=>{run++;showOrder(s)};
+      document.getElementById('hear').onclick=async()=>{
+        const me=++run;
+        for(const it of s.items){q.textContent=it.say;popEl(q);await sayAndWait(it.say);if(me!==run)return;await wait(400)}
+      };
+    }else{
+      b.classList.remove('wrong');void b.offsetWidth;b.classList.add('wrong');
+      busy=true;const ok=await speak(WRONG);busy=false;
+      if(ok&&my===run)askNow();
+    }
+  });
+  askNow();  // inside the tap that opened the game (iPhone needs that)
+}
+
+// Game for a story without numbers: hear one sentence, tap its picture
+function showPick(s){
+  const my=run;let last=-1,target=null,locked=false;
+  view.innerHTML=topBar('Đố con',`ke/${s.id}`,starsHtml())+
+    `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div><div class="grid" id="opts"></div>`;
+  bindBack();
+  document.getElementById('again').onclick=()=>target&&speak(target.say);
+  function next(first){
+    if(my!==run)return;
+    locked=false;
+    let ti;do{ti=Math.floor(Math.random()*s.items.length)}while(ti===last&&s.items.length>1);last=ti;target=s.items[ti];
+    const opts=shuffle([target,...shuffle(s.items.filter(x=>x!==target)).slice(0,3)]);
+    const q=document.getElementById('q');q.textContent=target.say;popEl(q);
+    const box=document.getElementById('opts');popEl(box);
+    box.innerHTML=opts.map((it,i)=>`<button class="tile t${s.t}" data-i="${i}" aria-label="Hình"><span class="pic">${it.pic}</span></button>`).join('');
+    box.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
+      if(locked||b.disabled)return;
+      const it=opts[b.dataset.i];
+      if(it===target){
+        locked=true;b.classList.add('right');popEl(b);burst(b);addStar();
+        await Promise.all([speak(RIGHT),wait(1200)]);
+        await wait(400);next(false);
+      }else{
+        b.classList.add('wrong','gone');b.disabled=true;
+        const asked=target;
+        if(await speak(WRONG)&&my===run&&target===asked&&!locked)speak(asked.say);
+      }
+    });
+    if(first)speak(target.say);
+    else{const asked=target;setTimeout(()=>{if(my===run&&target===asked&&!locked)speak(asked.say)},1000)}
+  }
+  next(true);
+}
+
+// Screens live in the address hash, so the phone's back button works: #ke/buoi-sang, #do/buoi-sang
+function route(){
+  run++;
+  const [mode,id]=decodeURIComponent(location.hash.slice(1)).split('/');
+  const s=BY_ID[id];
+  if(mode==='ke'&&s)showStory(s);
+  else if(mode==='do'&&s&&s.items.length>1)(s.ordered?showOrder:showPick)(s);
+  else showHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener('popstate',()=>STORIES.length&&route());
+loadData().then(()=>{
+  if(STORIES.length)return route();
+  view.innerHTML=`<div class="head"><h1>Bé kể chuyện</h1><button class="reload" id="reload">↻ Tải lại</button></div><p class="sub">Chưa tải được bài học. Kiểm tra mạng rồi bấm Tải lại.</p>`;
+  document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
+});
+</script>
+</body>
+</html>
