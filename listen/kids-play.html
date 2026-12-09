@@ -14,7 +14,7 @@
   --ok:#2e9d4f;--ok-bg:#d9f5e1;
   --t1:#ffe3a3;--t1b:#f0bf4c;--t2:#ffd0c7;--t2b:#f0907c;--t3:#e4d4ff;--t3b:#a987f0;
   --t4:#c9ebff;--t4b:#5fb4e8;--t5:#cdefd6;--t5b:#62c07c;--t6:#ffd3e8;--t6b:#ee7fb3;
-  --t7:#c4f1ec;--t7b:#3cb9ad;--t8:#dde3fb;--t8b:#7d90e0;--t9:#ffe0c2;--t9b:#f0a35e;
+  --t7:#c4f1ec;--t7b:#3cb9ad;--t8:#dde3fb;--t8b:#7d90e0;--t9:#ffe0c2;--t9b:#f0a35e;--t10:#efe3d3;--t10b:#b08d64;
   --font:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI",system-ui,sans-serif;
   color-scheme:light;
 }
@@ -23,7 +23,7 @@
   --ok:#6fd68f;--ok-bg:#1d3a27;
   --t1:#4a3b12;--t1b:#a88426;--t2:#4d2620;--t2b:#b8604f;--t3:#33295a;--t3b:#8167c9;
   --t4:#173f57;--t4b:#3c8fc0;--t5:#1d4428;--t5b:#4a9b60;--t6:#4f2340;--t6b:#c05a8c;
-  --t7:#15413d;--t7b:#2f998f;--t8:#262d52;--t8b:#6274c4;--t9:#4a3018;--t9b:#c27a3a;
+  --t7:#15413d;--t7b:#2f998f;--t8:#262d52;--t8b:#6274c4;--t9:#4a3018;--t9b:#c27a3a;--t10:#3a2f24;--t10b:#9c7a55;
   color-scheme:dark;
 }}
 *{box-sizing:border-box}
@@ -58,7 +58,7 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .name{font-weight:800;font-size:1.3rem;text-align:center;text-wrap:balance}
 .t1{--tc:var(--t1);--tb:var(--t1b)}.t2{--tc:var(--t2);--tb:var(--t2b)}.t3{--tc:var(--t3);--tb:var(--t3b)}
 .t4{--tc:var(--t4);--tb:var(--t4b)}.t5{--tc:var(--t5);--tb:var(--t5b)}.t6{--tc:var(--t6);--tb:var(--t6b)}
-.t7{--tc:var(--t7);--tb:var(--t7b)}.t8{--tc:var(--t8);--tb:var(--t8b)}.t9{--tc:var(--t9);--tb:var(--t9b)}
+.t7{--tc:var(--t7);--tb:var(--t7b)}.t8{--tc:var(--t8);--tb:var(--t8b)}.t9{--tc:var(--t9);--tb:var(--t9b)}.t10{--tc:var(--t10);--tb:var(--t10b)}
 
 .quizbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:64px;margin:0 0 16px;border:0;border-radius:20px;
   background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:1.35rem;box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 70%,#000)}
@@ -304,6 +304,14 @@ const XE_CHOI=svg(ground()+kid({x:58,y:68,s:1.15,legF:[60,-15],legB:[40,-20],arm
   `<rect x="44" y="72" width="26" height="6" rx="3" fill="#ffca28"/><circle cx="46" cy="96" r="7" fill="#37474f"/><circle cx="46" cy="96" r="2.5" fill="#cfd8dc"/><circle cx="90" cy="96" r="7" fill="#37474f"/><circle cx="90" cy="96" r="2.5" fill="#cfd8dc"/>`);
 return {A_DANH_RANG,A_RUA_MAT,A_DI_DAI,A_DI_I,A_DI_NGU,A_THUC_DAY,A_DAP_CHAN,A_BAT_QUAT,A_BAT_DEN,A_TAT_DEN,A_LEN_CAU_THANG,A_XUONG_CAU_THANG,A_LEN_XE,A_CHAY,A_NHAY,A_NGOI_XUONG,XE_CHOI};
 })();
+// Table (bàn): wooden, seen slightly from above
+const TABLE=`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="106" rx="46" ry="4" fill="#000" opacity=".1"/><rect x="96" y="44" width="6" height="56" rx="1.5" fill="#7a4e28"/><rect x="34" y="44" width="5" height="40" rx="1.5" fill="#7a4e28"/><path d="M12 50 L30 34 H108 L90 50 Z" fill="#d39a5e"/><path d="M20 47 L34 36 M40 47 L54 36 M62 47 L76 36" stroke="#c2884d" stroke-width="1.5" opacity=".7"/><rect x="12" y="50" width="78" height="8" fill="#ae7440"/><path d="M90 50 L108 34 V42 L90 58 Z" fill="#8f5d30"/><rect x="16" y="58" width="7" height="46" rx="1.5" fill="#95602f"/><rect x="80" y="58" width="7" height="46" rx="1.5" fill="#95602f"/></svg>`;
+// Wardrobe (tủ): two doors, handles, a mirror on one door
+const WARDROBE=`<svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="110" rx="40" ry="3.5" fill="#000" opacity=".1"/><rect x="24" y="8" width="72" height="6" rx="2" fill="#8f5d30"/><rect x="26" y="14" width="68" height="88" rx="2" fill="#c98f56"/><rect x="30" y="18" width="28" height="80" rx="2" fill="#d9a066" stroke="#a8703c" stroke-width="1.5"/><rect x="62" y="18" width="28" height="80" rx="2" fill="#d9a066" stroke="#a8703c" stroke-width="1.5"/><rect x="66" y="24" width="20" height="44" rx="2" fill="#cfe8f7" stroke="#a8703c" stroke-width="1"/><path d="M70 30 l8 -4 M70 38 l12 -6" stroke="#fff" stroke-width="2" opacity=".8"/><rect x="53" y="50" width="3" height="12" rx="1.5" fill="#6d4c2a"/><rect x="64" y="50" width="3" height="12" rx="1.5" fill="#6d4c2a"/><rect x="30" y="102" width="6" height="7" fill="#8f5d30"/><rect x="84" y="102" width="6" height="7" fill="#8f5d30"/></svg>`;
+// Standing fan (quạt), no hand
+const FAN=`<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke="#90caf9" stroke-width="3" stroke-linecap="round" fill="none"><path d="M92 30 q8 4 16 0 M94 44 q8 4 16 0 M92 58 q8 4 16 0"/></g><rect x="57" y="68" width="6" height="34" fill="#90a4ae"/><ellipse cx="60" cy="106" rx="24" ry="6.5" fill="#78909c"/><circle cx="51" cy="105" r="2.6" fill="#cfd8dc"/><circle cx="60" cy="105" r="2.6" fill="#cfd8dc"/><circle cx="69" cy="105" r="2.6" fill="#cfd8dc"/><circle cx="60" cy="42" r="30" fill="#e3f2fd" stroke="#90a4ae" stroke-width="3"/><g fill="#42a5f5" opacity=".9"><ellipse cx="60" cy="28" rx="7" ry="14"/><ellipse cx="60" cy="28" rx="7" ry="14" transform="rotate(120 60 42)"/><ellipse cx="60" cy="28" rx="7" ry="14" transform="rotate(240 60 42)"/></g><circle cx="60" cy="42" r="6" fill="#1e88e5"/><g stroke="#90a4ae" stroke-width="1" opacity=".6"><path d="M30 42 h60 M60 12 v60 M39 21 l42 42 M81 21 l-42 42"/></g></svg>`;
+// Mosquito net (màn) hung over a bed
+const NET=`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><pattern id="netMesh" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 0 H4 M0 0 V4" stroke="#78909c" stroke-width=".8"/></pattern></defs><rect x="8" y="66" width="8" height="42" rx="2" fill="#a1887f"/><rect x="104" y="80" width="8" height="28" rx="2" fill="#a1887f"/><rect x="12" y="84" width="98" height="14" rx="3" fill="#bcaaa4"/><rect x="12" y="78" width="98" height="10" rx="4" fill="#ffffff"/><ellipse cx="30" cy="74" rx="13" ry="6" fill="#e3f2fd" stroke="#bbdefb" stroke-width="1.5"/><path d="M22 16 H98 L110 84 H10 Z" fill="url(#netMesh)" opacity=".9"/><path d="M22 16 H98 L110 84 H10 Z" fill="#ffffff" opacity=".25"/><path d="M22 16 L10 84 M98 16 L110 84 M60 16 V84" stroke="#b0bec5" stroke-width="1.2" opacity=".8"/><path d="M22 16 H98" stroke="#78909c" stroke-width="2.5" stroke-linecap="round"/><path d="M22 16 V8 M98 16 V8" stroke="#78909c" stroke-width="1.5"/><path d="M10 84 Q60 90 110 84" stroke="#b0bec5" stroke-width="1.5" fill="none"/></svg>`;
 
 // ---------- What the page shows and says ----------
 // The words come from current/kids-play.md: "### Topic" headings, then "- Name | picture" lines.
@@ -315,6 +323,7 @@ const PICS={
   'di-ngu':ACT.A_DI_NGU,'thuc-day':ACT.A_THUC_DAY,'dap-chan':ACT.A_DAP_CHAN,'bat-quat':ACT.A_BAT_QUAT,'bat-den':ACT.A_BAT_DEN,'tat-den':ACT.A_TAT_DEN,
   'len-cau-thang':ACT.A_LEN_CAU_THANG,'xuong-cau-thang':ACT.A_XUONG_CAU_THANG,'len-xe':ACT.A_LEN_XE,chay:ACT.A_CHAY,nhay:ACT.A_NHAY,'ngoi-xuong':ACT.A_NGOI_XUONG,
   'xe-choi':ACT.XE_CHOI,
+  ban:TABLE,tu:WARDROBE,quat:FAN,man:NET,
   // Same scale for everyone, so size shows age; grandparents have white hair, glasses, wrinkles
   ong:fam({h:104,hair:'bald',hc:'#d9d9d9',mustache:'#e6e6e6',glasses:true,wrinkles:true,cane:true,top:'#8d6e63',longSleeve:true,pants:'#5d5d6b'}),
   ba:fam({h:98,bun:true,hair:'bun',hc:'#dcdcdc',glasses:true,wrinkles:true,top:'#9575cd',longSleeve:true,dress:true,shoes:'#5a4a3a'}),
@@ -325,7 +334,7 @@ const PICS={
 };
 // Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
 const STYLE={'Con vật':{icon:'meo',t:1},'Trái cây':{icon:'🍎',t:2},'Màu sắc':{icon:'🎨',t:3},'Số đếm':{icon:'🔢',t:4},'Đồ ăn':{icon:'🍚',t:4},
-  'Vệ sinh':{icon:'danh-rang',t:7},'Ngủ':{icon:'di-ngu',t:8},'Đi lại':{icon:'chay',t:9},'Phương tiện đi lại':{icon:'🚗',t:3},'Cơ thể':{icon:'✋',t:5},'Gia đình':{icon:'👨‍👩‍👧‍👦',t:6}};
+  'Vệ sinh':{icon:'danh-rang',t:7},'Ngủ':{icon:'di-ngu',t:8},'Đi lại':{icon:'chay',t:9},'Phương tiện đi lại':{icon:'🚗',t:3},'Vật dụng trong gia đình':{icon:'🪑',t:10},'Cơ thể':{icon:'✋',t:5},'Gia đình':{icon:'👨‍👩‍👧‍👦',t:6}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function picOf(spec){
