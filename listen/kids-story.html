@@ -166,7 +166,8 @@ function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 // Voice and speed come from kids-play-setup.html (same phone). No voice → stay silent, never a foreign voice.
 const synth=window.speechSynthesis;
 let voices=[],voice=null,token=0;
-const rate=()=>parseFloat(load('kp-rate','0.75'))||0.75;
+// Stories are whole sentences, so they're read a bit slower than the word pages: 80% of the shared speed
+const rate=()=>(parseFloat(load('kp-rate','0.75'))||0.75)*0.8;
 function loadVoices(){
   if(!synth)return;
   voices=synth.getVoices().filter(v=>/^vi([-_]|$)/i.test(v.lang)||/vietnam|tiếng việt|linh/i.test(v.name));
