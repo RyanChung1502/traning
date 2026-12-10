@@ -24,3 +24,7 @@
 - Sorry, how do you pronounce your name?
 - Ruel.
 - Ruel. Did I say it right?
+
+### Asking About Christmas Time Off
+- Are you taking time off between Christmas and New Year?
+- Does your company close for that time, or do you use your own annual leave?
