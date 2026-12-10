@@ -140,10 +140,11 @@ function parseStories(md){
   md.split('\n').forEach(line=>{
     const h=line.match(/^###\s+(.+?)\s*$/);
     if(h){cur={name:h[1],id:slug(h[1]),t:stories.length%6+1,items:[],ordered:false};stories.push(cur);return}
-    const m=line.match(/^(?:[-*]|(\d+)[.)])\s+(.+?)\s*\|\s*(\S+)\s*(?:\|\s*(.+?)\s*)?$/);
+    const m=line.match(/^(?:[-*]|(\d+)[.)])\s+([^|]+?)\s*\|\s*(\S+)\s*(?:\|\s*([^|]+?)\s*)?(?:\|\s*([^|]+?)\s*)?$/);
     if(!m||!cur)return;
     if(m[1])cur.ordered=true;
-    cur.items.push({say:m[2],spec:m[3],pic:picOf(m[3]),ask:m[4]||m[2]});  // ask = the game's question, e.g. "Ai học kém nhất?"
+    // ask = the game's question ("Ai học kém nhất?"); answer = what shows and is said after a right tap ("Vì Nobita không học bài.")
+    cur.items.push({say:m[2],spec:m[3],pic:picOf(m[3]),ask:m[4]||m[2],answer:m[5]||(m[4]?m[2]:'')});
   });
   return stories.filter(s=>s.items.length);
 }
@@ -348,8 +349,8 @@ function showPick(s){
       if(it===target){
         locked=true;b.classList.add('right');popEl(b);burst(b);addStar();
         // with a question, the answer is said as a full sentence: "Đúng rồi, Nobita học kém nhất."
-        q.textContent=it.say;popEl(q);
-        await Promise.all([speak(it.ask!==it.say?RIGHT.replace(/\.$/,'')+', '+it.say:RIGHT),wait(1200)]);
+        if(it.answer){q.textContent=it.answer;popEl(q)}
+        await Promise.all([speak(it.answer?RIGHT.replace(/\.$/,'')+', '+it.answer:RIGHT),wait(1600)]);
         await wait(400);next(false);
       }else{
         b.classList.add('wrong','gone');b.disabled=true;

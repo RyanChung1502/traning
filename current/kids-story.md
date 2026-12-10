@@ -6,8 +6,10 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Chuyện có thứ tự (việc nào trước, việc nào sau): đánh số `1. Câu | hình`. Trò chơi: bé xếp hình theo thứ tự.
 - Chuyện không có thứ tự (so sánh hai bạn, hai đồ vật): gạch đầu dòng `- Câu | hình`. Trò chơi: nghe câu rồi chọn hình.
 - Câu dài thì thêm dấu phẩy để giọng đọc ngắt.
+- Hình của câu đầu tiên là hình của chuyện ở trang chủ.
 - Muốn trò chơi hỏi khác câu kể thì thêm câu hỏi sau dấu `|` thứ hai: `- Nobita học kém nhất | hình | Ai học kém nhất?`.
   Bé chọn đúng thì giọng đọc nói lại cả câu: "Đúng rồi, Nobita học kém nhất."
+- Muốn câu trả lời khác câu kể thì thêm sau dấu `|` thứ ba: `- ... | hình | Vì sao Nobita học dốt? | Vì Nobita không học bài.`
 - Hình là emoji (🪥), file ảnh trong listen/img/ (img/xuka.webp), hoặc tên hình vẽ sẵn trong trang
   (kem: bé cầm bài 0 điểm, mặt buồn; gioi: bé cầm bài 10 điểm, cười, có ngôi sao).
 - Bé kể được rồi → chuyển cả chuyện (tên + các câu) sang [old-kids-story.md](../old/old-kids-story.md).
@@ -20,13 +22,13 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 4. Rồi em ăn sáng | 🍳
 
 ### Doremon
-- Nobita học kém nhất | img/nobita.webp | Ai học kém nhất?
 - Doremon có nhiều bảo bối nhất | img/doremon.webp | Ai có nhiều bảo bối nhất?
+- Nobita học kém nhất | img/nobita.webp | Ai học kém nhất?
 - Chaien khỏe nhất | img/chaien.webp | Ai khỏe nhất?
 - Xeko nói chuyện hay nhất | img/xeko.webp | Ai nói chuyện hay nhất?
 - Xuka xinh đẹp nhất | img/xuka.webp | Ai xinh đẹp nhất?
 
 ### Vì sao?
-- Nobita không học bài, nên học dốt | img/vs-nobita-ngu.webp
-- Xuka học bài, nên học giỏi | img/xuka.webp
-- Chaien ăn nhiều, nên to khỏe | img/vs-chaien-an.webp
+- Nobita không học bài, nên học dốt | img/vs-nobita-ngu.webp | Vì sao Nobita học dốt? | Vì Nobita không học bài.
+- Xuka học bài, nên học giỏi | img/vs-lop-hoc.webp | Vì sao Xuka học giỏi? | Vì Xuka học bài.
+- Chaien ăn nhiều, nên to khỏe | img/vs-chaien-an.webp | Vì sao Chaien to khỏe? | Vì Chaien ăn nhiều.
