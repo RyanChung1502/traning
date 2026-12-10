@@ -213,3 +213,11 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - **but** = everyday, for speech and chat; joins two parts of one sentence → "I was busy, but I'm sure you had fun."
 - **however** = more formal, for emails, reports, presentations; starts a new sentence + comma → "The demo went well. However, we still need to fix a few bugs."
 - In conversation and chat → but
+
+## Dates
+
+- **NZ / UK (use this with NZ clients):** write "15 Feb 2027" / "15 February 2027" (no comma) · say "the fifteenth of February, twenty twenty-seven"
+- **American:** write "Feb 15, 2027" (comma before the year) · say "February fifteenth, twenty twenty-seven"
+- With a weekday → "Monday 7 Dec"
+- Years → "twenty twenty-seven" (most common) or "two thousand and twenty-seven"
+- Sounds → fifteenth = "fif-TEENTH" (land the th) · February = "FEB-roo-uh-ree"
