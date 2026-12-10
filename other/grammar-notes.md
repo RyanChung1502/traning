@@ -176,3 +176,9 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 
 - In English, call your teacher, lead, or colleague by their name → "See you next week, Sarah!" / "Thanks, Mark!"
 - Don't know the name, or it feels too direct? Just leave it out → "See you next week!"
+
+## talk to / talk with / talk about
+
+- **to** → the person you're talking to (the default) → "I'll talk to my lead."
+- **with** → a two-way conversation → "I talked with the client."
+- **about** → the topic → "Let's talk about the deadline."
