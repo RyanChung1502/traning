@@ -206,3 +206,9 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - **for your reference** = something to look at or use later, usually a file or link → "I've attached the design doc for your reference."
 - **as far as I know** = true based on what I know, but not 100% sure → "As far as I know, the client is happy with the demo."
 - No need to repeat the verb just mentioned → "Just so you know, we've already done that." / "Just so you know, we already did."
+
+## but vs however
+
+- **but** = everyday, for speech and chat; joins two parts of one sentence → "I was busy, but I'm sure you had fun."
+- **however** = more formal, for emails, reports, presentations; starts a new sentence + comma → "The demo went well. However, we still need to fix a few bugs."
+- In conversation and chat → but
