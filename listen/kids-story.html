@@ -140,10 +140,10 @@ function parseStories(md){
   md.split('\n').forEach(line=>{
     const h=line.match(/^###\s+(.+?)\s*$/);
     if(h){cur={name:h[1],id:slug(h[1]),t:stories.length%6+1,items:[],ordered:false};stories.push(cur);return}
-    const m=line.match(/^(?:[-*]|(\d+)[.)])\s+(.+?)\s*\|\s*(\S+)\s*$/);
+    const m=line.match(/^(?:[-*]|(\d+)[.)])\s+(.+?)\s*\|\s*(\S+)\s*(?:\|\s*(.+?)\s*)?$/);
     if(!m||!cur)return;
     if(m[1])cur.ordered=true;
-    cur.items.push({say:m[2],spec:m[3],pic:picOf(m[3])});
+    cur.items.push({say:m[2],spec:m[3],pic:picOf(m[3]),ask:m[4]||m[2]});  // ask = the game's question, e.g. "Ai học kém nhất?"
   });
   return stories.filter(s=>s.items.length);
 }
@@ -333,13 +333,13 @@ function showPick(s){
   view.innerHTML=topBar('Đố con',`ke/${s.id}`,starsHtml())+
     `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div><div class="grid" id="opts"></div>`;
   bindBack();
-  document.getElementById('again').onclick=()=>target&&speak(target.say);
+  document.getElementById('again').onclick=()=>target&&speak(target.ask);
   function next(first){
     if(my!==run)return;
     locked=false;
     let ti;do{ti=Math.floor(Math.random()*s.items.length)}while(ti===last&&s.items.length>1);last=ti;target=s.items[ti];
     const opts=shuffle([target,...shuffle(s.items.filter(x=>x!==target)).slice(0,3)]);
-    const q=document.getElementById('q');q.textContent=target.say;popEl(q);
+    const q=document.getElementById('q');q.textContent=target.ask;popEl(q);
     const box=document.getElementById('opts');popEl(box);
     box.innerHTML=opts.map((it,i)=>`<button class="tile t${s.t}" data-i="${i}" aria-label="Hình"><span class="pic">${it.pic}</span></button>`).join('');
     box.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
@@ -347,16 +347,18 @@ function showPick(s){
       const it=opts[b.dataset.i];
       if(it===target){
         locked=true;b.classList.add('right');popEl(b);burst(b);addStar();
-        await Promise.all([speak(RIGHT),wait(1200)]);
+        // with a question, the answer is said as a full sentence: "Đúng rồi, Nobita học kém nhất."
+        q.textContent=it.say;popEl(q);
+        await Promise.all([speak(it.ask!==it.say?RIGHT.replace(/\.$/,'')+', '+it.say:RIGHT),wait(1200)]);
         await wait(400);next(false);
       }else{
         b.classList.add('wrong','gone');b.disabled=true;
         const asked=target;
-        if(await speak(WRONG)&&my===run&&target===asked&&!locked)speak(asked.say);
+        if(await speak(WRONG)&&my===run&&target===asked&&!locked)speak(asked.ask);
       }
     });
-    if(first)speak(target.say);
-    else{const asked=target;setTimeout(()=>{if(my===run&&target===asked&&!locked)speak(asked.say)},1000)}
+    if(first)speak(target.ask);
+    else{const asked=target;setTimeout(()=>{if(my===run&&target===asked&&!locked)speak(asked.ask)},1000)}
   }
   next(true);
 }
