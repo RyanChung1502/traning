@@ -221,3 +221,10 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - With a weekday → "Monday 7 Dec"
 - Years → "twenty twenty-seven" (most common) or "two thousand and twenty-seven"
 - Sounds → fifteenth = "fif-TEENTH" (land the th) · February = "FEB-roo-uh-ree"
+
+## on vs about
+
+- Work nouns → **on**: an update on, feedback on, thoughts on, comments on, progress on
+  - "Can you give me an update on the bug?" / "Any feedback on my code?" / "What are your thoughts on this?" / "We made good progress on the PR."
+- Talking and thinking → **about**: talk about, think about, ask about, a question about
+  - "Let's talk about the deadline." / "I have a question about the design."
