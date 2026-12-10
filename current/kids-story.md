@@ -23,3 +23,8 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Chaien khỏe nhất | img/chaien.webp
 - Xeko nói chuyện hay nhất | img/xeko.webp
 - Xuka xinh đẹp nhất | img/xuka.webp
+
+### Vì sao?
+- Nobita không học bài, nên học dốt | img/nobita.webp
+- Xuka học bài, nên học giỏi | img/xuka.webp
+- Chaien ăn nhiều, nên to khỏe | img/chaien.webp
