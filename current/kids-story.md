@@ -25,6 +25,6 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Xuka xinh đẹp nhất | img/xuka.webp
 
 ### Vì sao?
-- Nobita không học bài, nên học dốt | img/nobita.webp
+- Nobita không học bài, nên học dốt | img/vs-nobita-ngu.webp
 - Xuka học bài, nên học giỏi | img/xuka.webp
-- Chaien ăn nhiều, nên to khỏe | img/chaien.webp
+- Chaien ăn nhiều, nên to khỏe | img/vs-chaien-an.webp
