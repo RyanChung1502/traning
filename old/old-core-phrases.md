@@ -121,3 +121,14 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "If we don't book the restaurant today, we'll run the risk of not getting a table for Thursday." | run the risk of not + V-ing |
 | "Great! Let's finalise on Monday. You have a local guide this time, so get ready for things no big tour can offer!" | confirming a city tour with a visitor |
 | "We've booked a meeting room for you for the whole week, so you can use it any time without worrying about someone else taking it." | telling a visitor their room is ready |
+| "Hi, my Vietnamese name is Chung, but you can call me Ryan. I'm a software developer based in Da Nang." | self-intro: name and job |
+| "I studied at university here and stayed to work. Now I build software for clients in New Zealand. I'm also working toward a solution architect or project manager role." | self-intro: background and goal |
+| "Outside work, I'm a dad, and my kids keep me very busy. I'm working hard on my spoken English, so thanks for being patient with me!" | self-intro: outside work |
+| Them: "How much do you earn?" → Me: "I'd rather keep that one to myself!" → Or: "I'd prefer to keep that one to myself." | deflecting a salary question |
+| Me: "As an international speaker, which one should I use?" → Them: "You should have used 'in the future'." | asking which word to use |
+| "I live on the other side of the city, in the old part, so I have to go through the city centre to get to work." | where I live and my commute |
+| "When are you arriving in Da Nang, and when are you planning to come to the office?" | asking a visitor about arrival |
+| "Are you going back to the hotel first, or straight to the restaurant tonight?" → Me: "I'll go straight to the restaurant after work." | asking a visitor about tonight |
+| "You look younger in person than on camera!" | compliment when meeting in person |
+| "You look just like your photos!" | compliment when meeting in person |
+| "I heard your flight was delayed. I hope you're not too tired! Are you still planning to come to the office today, or would you like to rest first?" | visitor with a delayed flight |
