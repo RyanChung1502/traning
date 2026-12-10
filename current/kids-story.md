@@ -32,3 +32,9 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Nobita không học bài, nên học dốt | img/vs-nobita-ngu.webp | Vì sao Nobita học dốt? | Vì Nobita không học bài.
 - Xuka học bài, nên học giỏi | img/vs-lop-hoc.webp | Vì sao Xuka học giỏi? | Vì Xuka học bài.
 - Chaien ăn nhiều, nên to khỏe | img/vs-chaien-an.webp | Vì sao Chaien to khỏe? | Vì Chaien ăn nhiều.
+
+### Trời nắng, trời mưa
+- Trời nắng, nên em đội mũ | img/tt-nang.webp | Trời nắng thì em làm gì? | Em đội mũ.
+- Trời mưa, nên em mặc áo mưa | img/tt-mua.webp | Trời mưa thì em làm gì? | Em mặc áo mưa.
+- Trời nóng, nên em bật quạt | img/tt-nong.webp | Trời nóng thì em làm gì? | Em bật quạt.
+- Trời lạnh, nên em mặc áo ấm | img/tt-lanh.webp | Trời lạnh thì em làm gì? | Em mặc áo ấm.
