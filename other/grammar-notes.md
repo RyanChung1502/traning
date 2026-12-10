@@ -228,3 +228,9 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
   - "Can you give me an update on the bug?" / "Any feedback on my code?" / "What are your thoughts on this?" / "We made good progress on the PR."
 - Talking and thinking → **about**: talk about, think about, ask about, a question about
   - "Let's talk about the deadline." / "I have a question about the design."
+
+## start on vs start
+
+- **start on** something = begin working on something that already exists → "I start on another PHA." (same "on" as work on, progress on)
+- **start** something = begin or create it → "We'll start a new project next month."
+- Singular → **another** PHA
