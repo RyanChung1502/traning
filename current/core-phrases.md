@@ -38,3 +38,4 @@
 - "How fast does the AI fix a bug?"
 - "Turn left at the next intersection. Then keep going straight at the next one. After that, turn right at the following intersection."
 - "Glad to hear that, and thanks for your trust. We'll do our best to keep earning it and take more ownership of the product."
+- Them: "This task needs to be done by Friday." → Me: "That's a hard one, but we'll do our best." → Or: "That's a hard one. Good luck to whoever picks it up!"
