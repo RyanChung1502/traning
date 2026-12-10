@@ -198,3 +198,10 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - **design** = how it will be built → "The design is a two-metre-high roof, open on all sides, with insulated metal sheets."
 - **planning** = what to do and when → "The plan is to do it next month. We'll hire workers, and my family will buy the materials."
 - In software → "The report page is too slow." / "We need a solution for it." / "I design the database structure." / "I plan the tasks for the week."
+
+## just so you know / FYI / for your reference / as far as I know
+
+- **just so you know** = giving info someone may not have (speaking) → "Just so you know, we've already introduced ourselves."
+- **FYI** = the same, in chat or email → "FYI, we've already introduced ourselves."
+- **for your reference** = something to look at or use later, usually a file or link → "I've attached the design doc for your reference."
+- **as far as I know** = true based on what I know, but not 100% sure → "As far as I know, the client is happy with the demo."
