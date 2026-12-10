@@ -182,3 +182,11 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - **to** → the person you're talking to (the default) → "I'll talk to my lead."
 - **with** → a two-way conversation → "I talked with the client."
 - **about** → the topic → "Let's talk about the deadline."
+
+## a lot of + verb
+
+- The noun after "of" decides the verb:
+  - plural noun → are: "A lot of people are here."
+  - uncountable noun → is: "A lot of work is done."
+- "A lot" on its own → singular verb: "A lot has changed."
+- "Another" always takes a singular noun: "another task"
