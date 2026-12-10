@@ -190,3 +190,11 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
   - uncountable noun → is: "A lot of work is done."
 - "A lot" on its own → singular verb: "A lot has changed."
 - "Another" always takes a singular noun: "another task"
+
+## problem vs solution vs design vs planning
+
+- **problem** = what's wrong → "The problem is the heat on the top floor."
+- **solution** = the answer to the problem → "The solution is to add a roof over the rooftop."
+- **design** = how it will be built → "The design is a two-metre-high roof, open on all sides, with insulated metal sheets."
+- **planning** = what to do and when → "The plan is to do it next month. We'll hire workers, and my family will buy the materials."
+- In software → "The report page is too slow." / "We need a solution for it." / "I design the database structure." / "I plan the tasks for the week."
