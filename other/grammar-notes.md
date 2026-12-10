@@ -205,3 +205,4 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - **FYI** = the same, in chat or email → "FYI, we've already introduced ourselves."
 - **for your reference** = something to look at or use later, usually a file or link → "I've attached the design doc for your reference."
 - **as far as I know** = true based on what I know, but not 100% sure → "As far as I know, the client is happy with the demo."
+- No need to repeat the verb just mentioned → "Just so you know, we've already done that." / "Just so you know, we already did."
