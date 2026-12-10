@@ -190,6 +190,7 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
   - uncountable noun → is: "A lot of work is done."
 - "A lot" on its own → singular verb: "A lot has changed."
 - "Another" always takes a singular noun: "another task"
+- **a lot** is always two words → "Thanks a lot!" / "We laughed a lot."
 
 ## problem vs solution vs design vs planning
 
