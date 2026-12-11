@@ -4,11 +4,12 @@
 
 | Sound before | 's | -ed |
 |---|---|---|
-| Voiceless: p, k, f, th, s, sh, ch, x | /s/ → that's, it's, what's | /t/ → worked, asked, fixed, finished |
-| Vowels and voiced: b, g, l, m, n, v, z | /z/ → how's, where's, he's, there's | /d/ → played, called, planned |
-| t / d | 't' → /s/ → that's, it's | /ɪd/ (extra syllable) → wanted, needed, completed |
+| Voiceless: p, k, f, th, s, sh, ch, x, t | /s/ → that's, it's, what's | /t/ → worked, asked, fixed |
+| Voiced: vowels, b, g, l, m, n, v, z, d | /z/ → how's, he's, there's | /d/ → played, called, planned |
 
-Test: put a hand on your throat. Vibration before it → /z/ or /d/.
+Extra syllable:
+- -ed after t / d → /ɪd/ → wanted, needed
+- 's after s, sh, ch, x, z → /ɪz/ → boxes, the boss's
 
 ## in / on / at (big → small)
 
