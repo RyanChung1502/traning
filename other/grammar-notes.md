@@ -238,3 +238,9 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 - **work for** = your employer → "I work for a New Zealand company."
 - **work with** = people or tools → "I work with clients in New Zealand."
 - **work in / at** = a place → "I work in Da Nang."
+
+## over-engineer (word family)
+
+- **verb** → "The AI tends to over-engineer." (tend to + base verb)
+- **adjective** → "This solution is over-engineered."
+- **noun** → "Over-engineering wastes time."
