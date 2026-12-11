@@ -34,10 +34,10 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Chaien ăn nhiều, nên to khỏe | img/vs-chaien-an.webp | Vì sao Chaien to khỏe? | Vì Chaien ăn nhiều.
 
 ### Trời nắng, trời mưa
-- Trời nắng, nên em đội mũ | img/tt-nang.webp | Trời nắng thì em làm gì? | Em đội mũ.
-- Trời mưa, nên em mặc áo mưa | img/tt-mua.webp | Trời mưa thì em làm gì? | Em mặc áo mưa.
-- Trời nóng, nên em bật quạt | img/tt-nong.webp | Trời nóng thì em làm gì? | Em bật quạt.
-- Trời lạnh, nên em mặc áo ấm | img/tt-lanh.webp | Trời lạnh thì em làm gì? | Em mặc áo ấm.
+- Trời nắng, nên em đội mũ | img/tt-nang-lam.webp | Trời nắng thì em làm gì? | Em đội mũ.
+- Trời mưa, nên em mặc áo mưa | img/tt-mua-lam.webp | Trời mưa thì em làm gì? | Em mặc áo mưa.
+- Trời nóng, nên em bật quạt | img/tt-nong-lam.webp | Trời nóng thì em làm gì? | Em bật quạt.
+- Trời lạnh, nên em mặc áo ấm | img/tt-lanh-lam.webp | Trời lạnh thì em làm gì? | Em mặc áo ấm.
 
 ### Đi ăn kem | img/kem-an.webp
 1. Em đi bộ tới quán | img/kem-di-toi.webp
