@@ -40,7 +40,7 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Trời lạnh, nên em mặc áo ấm | img/tt-lanh.webp | Trời lạnh thì em làm gì? | Em mặc áo ấm.
 
 ### Đi ăn kem
-1. Em đi bộ tới quán | 🚶
-2. Bố mua kem cho em | 🍦
-3. Sau đó, em ăn kem | 😋
-4. Rồi em đi bộ về nhà | 🏠
+1. Em đi bộ tới quán | img/kem-di-toi.webp
+2. Bố mua kem cho em | img/kem-mua.webp
+3. Sau đó, em ăn kem | img/kem-an.webp
+4. Rồi em đi bộ về nhà | img/kem-ve-nha.webp
