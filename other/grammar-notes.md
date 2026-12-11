@@ -41,13 +41,6 @@ Extra syllable:
 - **all the people** → a specific group: "All the people in the meeting agreed."
 - **all people** → people in general: "All people need sleep."
 
-## Talking kindly about people's situation
-
-- "uneducated people" can sound insulting
-- Talk about the chance they didn't get, not about the people → "people who didn't have the chance to go to school"
-- e.g. "In the past, only fishermen lived here. Their kids didn't have the chance to go to school."
-- In reports / research, avoid "uneducated" too → "people with no formal education", "people with a low level of education", or exact: "people who did not finish primary school"
-
 ## take a road (not drive / choose)
 
 - **take** + road / route / way = use that way to get somewhere → take a different road, take the highway, take a shortcut, take the bus

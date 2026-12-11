@@ -69,3 +69,10 @@ No plural form → always singular verb (is / looks / has).
 - **lunchtime** = the time of day people eat (~12–1) → "I'm free at lunchtime." (not "during lunch" when you mean the break, not the eating)
 - **lunch** has no "a": have lunch (not "have a lunch"); **a lunch break** does → get a lunch break (company gives it), take a lunch break (you step away)
 - No "the" after "at" with these time words → at lunchtime, at bedtime, at noon, at night ("at the lunchtime meeting" is fine: there "lunchtime" describes "meeting")
+
+## Talking kindly about people's situation
+
+- "uneducated people" can sound insulting
+- Talk about the chance they didn't get, not about the people → "people who didn't have the chance to go to school"
+- e.g. "In the past, only fishermen lived here. Their kids didn't have the chance to go to school."
+- In reports / research, avoid "uneducated" too → "people with no formal education", "people with a low level of education", or exact: "people who did not finish primary school"
