@@ -61,3 +61,11 @@ No plural form → always singular verb (is / looks / has).
 - **See you there** = at the place we agreed
 - Time matters (meeting, client call)? Repeat it as a double-check → "See you at 1pm."
 - **See you soon** = we'll meet again before long, no exact plan
+
+## noon / lunch / lunchtime
+
+- **noon** = exactly 12:00 (a clock time) → "The meeting starts at noon."
+- **lunch** = the meal → "Let's have lunch together." / "What's for lunch?"
+- **lunchtime** = the time of day people eat (~12–1) → "I'm free at lunchtime." (not "during lunch" when you mean the break, not the eating)
+- **lunch** has no "a": have lunch (not "have a lunch"); **a lunch break** does → get a lunch break (company gives it), take a lunch break (you step away)
+- No "the" after "at" with these time words → at lunchtime, at bedtime, at noon, at night ("at the lunchtime meeting" is fine: there "lunchtime" describes "meeting")

@@ -41,14 +41,6 @@ Extra syllable:
 - **all the people** → a specific group: "All the people in the meeting agreed."
 - **all people** → people in general: "All people need sleep."
 
-## noon / lunch / lunchtime
-
-- **noon** = exactly 12:00 (a clock time) → "The meeting starts at noon."
-- **lunch** = the meal → "Let's have lunch together." / "What's for lunch?"
-- **lunchtime** = the time of day people eat (~12–1) → "I'm free at lunchtime." (not "during lunch" when you mean the break, not the eating)
-- **lunch** has no "a": have lunch (not "have a lunch"); **a lunch break** does → get a lunch break (company gives it), take a lunch break (you step away)
-- No "the" after "at" with these time words → at lunchtime, at bedtime, at noon, at night ("at the lunchtime meeting" is fine: there "lunchtime" describes "meeting")
-
 ## Talking kindly about people's situation
 
 - "uneducated people" can sound insulting
