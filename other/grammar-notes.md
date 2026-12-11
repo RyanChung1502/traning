@@ -188,3 +188,7 @@ Extra syllable:
 - **verb** → "The AI tends to over-engineer." (tend to + base verb)
 - **adjective** → "This solution is over-engineered."
 - **noun** → "Over-engineering wastes time."
+
+## Days of the week: habit, plan, past
+
+- Habit → "I play badminton on Tuesdays." · Plan → "I'm playing badminton this Tuesday." · Past → "I played badminton on Tuesday." (the most recent one) / "I played Tuesday last week."
