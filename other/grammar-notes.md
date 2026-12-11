@@ -41,14 +41,6 @@ Extra syllable:
 - **all the people** → a specific group: "All the people in the meeting agreed."
 - **all people** → people in general: "All people need sleep."
 
-## Who as subject vs object
-
-*Ryan played badminton with Viktor last night.*
-
-- Ask about **Viktor** (object) → use did: "Who **did** Ryan play with?"
-- Ask about **Ryan** (subject) → no did, verb keeps its tense: "Who **played** badminton with Viktor?"
-- Same rule as "Who approves the refund?" (no do/does/did when who is the subject)
-
 ## See you then / see you at 1pm
 
 - **See you then** = see you at the time we just agreed (casual) → "Lunch at 12? See you then!"

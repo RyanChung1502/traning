@@ -46,3 +46,11 @@ No plural form → always singular verb (is / looks / has).
 
 - **go for** + noun = go out to do something → go for lunch / a coffee / a drink / a walk / a run
 - **go to** + place → go **to** the café, but go **for** a coffee
+
+## Who as subject vs object
+
+*Ryan played badminton with Viktor last night.*
+
+- Ask about **Viktor** (object) → use did: "Who **did** Ryan play with?"
+- Ask about **Ryan** (subject) → no did, verb keeps its tense: "Who **played** badminton with Viktor?"
+- Same rule as "Who approves the refund?" (no do/does/did when who is the subject)
