@@ -41,3 +41,8 @@ No plural form → always singular verb (is / looks / has).
 - **would like** = neutral, polite → requests, formal situations: "I'd like to request a day off."
 - **would love** = warmer, excited → invitations, happy offers: "I'd love to take you out for lunch!"
 - Don't use "would love" in a formal request ("I'd love a day off" sounds too emotional).
+
+## go for + activity
+
+- **go for** + noun = go out to do something → go for lunch / a coffee / a drink / a walk / a run
+- **go to** + place → go **to** the café, but go **for** a coffee

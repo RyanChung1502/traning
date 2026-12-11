@@ -35,11 +35,6 @@ Extra syllable:
 - next / last / this / every / the next → next week, last Friday, this morning, the next day
 - home, here, there, abroad → "I'm going home." / "She works abroad." (staying → "I'm at home today.")
 
-## go for + activity
-
-- **go for** + noun = go out to do something → go for lunch / a coffee / a drink / a walk / a run
-- **go to** + place → go **to** the café, but go **for** a coffee
-
 ## both / all go before "the"
 
 - **on both sides** of the street
