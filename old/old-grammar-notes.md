@@ -100,3 +100,9 @@ No plural form → always singular verb (is / looks / has).
 - Add **s** for routines → "on Tuesdays and Thursdays" = every week
 - "Mon–Fri" in writing → say "Monday to Friday"
 - Habit → "I play badminton on Tuesdays." · Plan → "I'm playing badminton this Tuesday." · Past → "I played badminton on Tuesday." (the most recent one) / "I played Tuesday last week."
+
+## was helpful vs is helpful
+
+- **was** = it's finished → "Thanks, that was really helpful!" (after a call)
+- **is** = still true now → "This doc is really helpful."
+- After something just happened, use **that**: "that was helpful"

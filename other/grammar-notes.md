@@ -48,12 +48,6 @@ Extra syllable:
 - No preposition before the vehicle → drive a car; **to** for the place → drive to work; **by** for the way → go by car
 - **choose** is correct but stresses the decision → less natural for a habit
 
-## was helpful vs is helpful
-
-- **was** = it's finished → "Thanks, that was really helpful!" (after a call)
-- **is** = still true now → "This doc is really helpful."
-- After something just happened, use **that**: "that was helpful"
-
 ## need more time for / to
 
 - **for** + noun → a thing ("for the report") or an -ing activity ("for testing")
