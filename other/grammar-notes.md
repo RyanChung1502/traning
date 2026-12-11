@@ -231,10 +231,10 @@ Test: put a hand on your throat. Vibration before it → /z/ or /d/.
 
 ## start on / work on
 
-- **start on** something = begin working on something that already exists → "I start on another PHA." (same "on" as work on, progress on)
+- **start on** something = begin working on something that already exists → "I start on another PHI." (same "on" as work on, progress on)
 - **start** something = begin or create it → "We'll start a new project next month."
-- Singular → **another** PHA
-- **work on** a task or project → "I'm working on PHA." / "She's working on the login bug."
+- Singular → **another** PHI
+- **work on** a task or project → "I'm working on PHI." / "She's working on the login bug."
 - **work for** = your employer → "I work for a New Zealand company."
 - **work with** = people or tools → "I work with clients in New Zealand."
 - **work in / at** = a place → "I work in Da Nang."
