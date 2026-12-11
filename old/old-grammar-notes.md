@@ -92,3 +92,11 @@ No plural form → always singular verb (is / looks / has).
 
 - "I need to **get my bike fixed**." (the shop fixes it) · get my hair cut · get the car washed
 - ASAP goes at the end → "I have to get my bike fixed ASAP."
+
+## Days of the week
+
+- Short forms (Mon, Tue/Tues, Wed, Thu/Thurs, Fri) are for chat only; say the full word out loud
+- **on** + day → "See you on Tuesday." (casual: "See you Tuesday.")
+- Add **s** for routines → "on Tuesdays and Thursdays" = every week
+- "Mon–Fri" in writing → say "Monday to Friday"
+- Habit → "I play badminton on Tuesdays." · Plan → "I'm playing badminton this Tuesday." · Past → "I played badminton on Tuesday." (the most recent one) / "I played Tuesday last week."

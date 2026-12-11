@@ -48,14 +48,6 @@ Extra syllable:
 - No preposition before the vehicle → drive a car; **to** for the place → drive to work; **by** for the way → go by car
 - **choose** is correct but stresses the decision → less natural for a habit
 
-## Days of the week
-
-- Short forms (Mon, Tue/Tues, Wed, Thu/Thurs, Fri) are for chat only; say the full word out loud
-- **on** + day → "See you on Tuesday." (casual: "See you Tuesday.")
-- Add **s** for routines → "on Tuesdays and Thursdays" = every week
-- "Mon–Fri" in writing → say "Monday to Friday"
-- Habit → "I play badminton on Tuesdays." · Plan → "I'm playing badminton this Tuesday." · Past → "I played badminton on Tuesday." (the most recent one) / "I played Tuesday last week."
-
 ## was helpful vs is helpful
 
 - **was** = it's finished → "Thanks, that was really helpful!" (after a call)
