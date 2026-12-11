@@ -16,10 +16,10 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Muốn học thêm → lấy một chuyện từ [future-kids-story.md](../future/future-kids-story.md).
 
 ### Buổi sáng của em
-1. Em ngủ dậy | 🛏️
-2. Em đi đái | 🚽
-3. Sau đó, em đánh răng | 🪥
-4. Rồi em ăn sáng | 🍳
+1. Em ngủ dậy | img/sang-ngu-day.svg
+2. Em đi đái | img/sang-di-dai.svg
+3. Sau đó, em đánh răng | img/sang-danh-rang.svg
+4. Rồi em ăn sáng | img/sang-an-sang.svg
 
 ### Doremon
 - Doremon có nhiều bảo bối nhất | img/doremon.webp | Ai có nhiều bảo bối nhất?

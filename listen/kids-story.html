@@ -134,7 +134,7 @@ function kid(good){
 const PICS={kem:kid(false),gioi:kid(true)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const picOf=spec=>PICS[spec]||(/\.(webp|png|jpe?g|gif)$/i.test(spec)?`<img src="${esc(spec)}" alt="" draggable="false">`:esc(spec));
+const picOf=spec=>PICS[spec]||(/\.(webp|png|jpe?g|gif|svg)$/i.test(spec)?`<img src="${esc(spec)}" alt="" draggable="false">`:esc(spec));
 function parseStories(md){
   const stories=[];let cur=null;
   md.split('\n').forEach(line=>{
