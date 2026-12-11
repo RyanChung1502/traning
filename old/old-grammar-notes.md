@@ -82,3 +82,8 @@ No plural form → always singular verb (is / looks / has).
 - **think about** = spend time considering → "I'm thinking about the project." / "Would you ever think about moving to Da Nang?"
 - **think of** = (1) opinion → "What do you think of the traffic in Vietnam?" (2) an idea/memory comes to mind → "I can't think of his name." / "I thought of a good idea."
 - Plans: both work → "I'm thinking of / about changing jobs."
+
+## have to vs try to
+
+- **have to / must** + verb = you need the result → "I have to find a repair shop." (have to sounds more natural than must in speech)
+- **try to** + verb = you make the effort, it may not work → "I'll try to find a repair shop."
