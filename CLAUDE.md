@@ -101,6 +101,10 @@ When adding to [grammar-notes.md](other/grammar-notes.md), show only the correct
 forms. Don't write wrong examples (❌ lines, "the both sides") — Ryan wants his
 eyes to get used to the right version only.
 
+Focus on common, high-value grammar Ryan can use right away. Leave out edge cases
+and advanced points for now; he wants to grab as much useful grammar as possible,
+not master every detail.
+
 ## Logging corrections
 
 When Ryan says to log a correction (or "add that to my corrections"), append the

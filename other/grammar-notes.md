@@ -9,7 +9,6 @@
 
 Extra syllable:
 - -ed after t / d → /ɪd/ → wanted, needed
-- 's after s, sh, ch, x, z → /ɪz/ → boxes, the boss's
 
 ## in / on / at (big → small)
 
