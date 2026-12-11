@@ -38,3 +38,9 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Trời mưa, nên em mặc áo mưa | img/tt-mua.webp | Trời mưa thì em làm gì? | Em mặc áo mưa.
 - Trời nóng, nên em bật quạt | img/tt-nong.webp | Trời nóng thì em làm gì? | Em bật quạt.
 - Trời lạnh, nên em mặc áo ấm | img/tt-lanh.webp | Trời lạnh thì em làm gì? | Em mặc áo ấm.
+
+### Đi ăn kem
+1. Em đi bộ tới quán | 🚶
+2. Bố mua kem cho em | 🍦
+3. Sau đó, em ăn kem | 😋
+4. Rồi em đi bộ về nhà | 🏠
