@@ -48,11 +48,6 @@ Extra syllable:
 - No preposition before the vehicle → drive a car; **to** for the place → drive to work; **by** for the way → go by car
 - **choose** is correct but stresses the decision → less natural for a habit
 
-## get + something + V3 (someone else does it)
-
-- "I need to **get my bike fixed**." (the shop fixes it) · get my hair cut · get the car washed
-- ASAP goes at the end → "I have to get my bike fixed ASAP."
-
 ## Days of the week
 
 - Short forms (Mon, Tue/Tues, Wed, Thu/Thurs, Fri) are for chat only; say the full word out loud

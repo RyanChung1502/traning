@@ -87,3 +87,8 @@ No plural form → always singular verb (is / looks / has).
 
 - **have to / must** + verb = you need the result → "I have to find a repair shop." (have to sounds more natural than must in speech)
 - **try to** + verb = you make the effort, it may not work → "I'll try to find a repair shop."
+
+## get + something + V3 (someone else does it)
+
+- "I need to **get my bike fixed**." (the shop fixes it) · get my hair cut · get the car washed
+- ASAP goes at the end → "I have to get my bike fixed ASAP."
