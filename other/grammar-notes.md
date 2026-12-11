@@ -160,9 +160,9 @@ Extra syllable:
 
 ## Dates
 
-- Write → "15 Feb 2027"
-- Say → "the fifteenth of February, twenty twenty-seven"
-- With a weekday → "Monday 7 Dec"
+- Write → "Feb 15, 2027" or "15 Feb 2027" (both OK)
+- Say → "February fifteenth, twenty twenty-seven" or "the fifteenth of February, twenty twenty-seven"
+- With a weekday → "Monday, Dec 7"
 
 ## on vs about
 
