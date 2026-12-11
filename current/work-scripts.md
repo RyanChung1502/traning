@@ -32,3 +32,8 @@
 ### Daily: Any Blockers?
 - No blockers for me.
 - Yes, I'm blocked on the dependency check. I need repo admin access from Satish.
+
+### Meetings: Didn't Catch It
+- Sorry, I didn't catch that. Could you say it again?
+- Sorry, which part are you talking about?
+- Could you give me a bit more context on this?
