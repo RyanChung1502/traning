@@ -54,3 +54,10 @@ No plural form → always singular verb (is / looks / has).
 - Ask about **Viktor** (object) → use did: "Who **did** Ryan play with?"
 - Ask about **Ryan** (subject) → no did, verb keeps its tense: "Who **played** badminton with Viktor?"
 - Same rule as "Who approves the refund?" (no do/does/did when who is the subject)
+
+## See you then / see you at 1pm
+
+- **See you then** = see you at the time we just agreed (casual) → "Lunch at 12? See you then!"
+- **See you there** = at the place we agreed
+- Time matters (meeting, client call)? Repeat it as a double-check → "See you at 1pm."
+- **See you soon** = we'll meet again before long, no exact plan

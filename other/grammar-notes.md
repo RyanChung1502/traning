@@ -41,13 +41,6 @@ Extra syllable:
 - **all the people** → a specific group: "All the people in the meeting agreed."
 - **all people** → people in general: "All people need sleep."
 
-## See you then / see you at 1pm
-
-- **See you then** = see you at the time we just agreed (casual) → "Lunch at 12? See you then!"
-- **See you there** = at the place we agreed
-- Time matters (meeting, client call)? Repeat it as a double-check → "See you at 1pm."
-- **See you soon** = we'll meet again before long, no exact plan
-
 ## noon / lunch / lunchtime
 
 - **noon** = exactly 12:00 (a clock time) → "The meeting starts at noon."
