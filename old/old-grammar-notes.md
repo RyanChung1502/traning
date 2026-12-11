@@ -76,3 +76,9 @@ No plural form → always singular verb (is / looks / has).
 - Talk about the chance they didn't get, not about the people → "people who didn't have the chance to go to school"
 - e.g. "In the past, only fishermen lived here. Their kids didn't have the chance to go to school."
 - In reports / research, avoid "uneducated" too → "people with no formal education", "people with a low level of education", or exact: "people who did not finish primary school"
+
+## think of vs think about
+
+- **think about** = spend time considering → "I'm thinking about the project." / "Would you ever think about moving to Da Nang?"
+- **think of** = (1) opinion → "What do you think of the traffic in Vietnam?" (2) an idea/memory comes to mind → "I can't think of his name." / "I thought of a good idea."
+- Plans: both work → "I'm thinking of / about changing jobs."
