@@ -12,19 +12,28 @@ Extra syllable:
 
 ## in / on / at (big → small)
 
-| | **in** (big, general) | **on** (middle) | **at** (small, exact) |
-|---|---|---|---|
-| Time | in November, in 2026, in the morning | on Friday, on 20 November | at 1pm, at lunchtime, at night |
-| Place | in Da Nang, in Vietnam, in the room | on the street, on the 6th floor | at the office, at the airport, at home |
+**Time**
+- year → in → in 2026
+- month → in → in November
+- date → on → on 20 November
+- weekday → on → on Friday
+- part of the day → in → in the morning (but **at night**)
+- moment → at → at lunchtime
+- clock time → at → at 1pm
 
-**No in/on/at** before **next / last / this / every / the next** → next week, last Friday, this morning, every Monday, the next day
-- "**on** Friday" but "**last** Friday" · "**in** the morning" but "**this** morning"
-- Day + part of day takes **on** → "**on** Monday morning"
-- "on the next day" isn't wrong, just formal (stories, reports)
+**Map**
+- country → in → in Vietnam
+- city → in → in Da Nang
+- place → at → at the office, at the airport
 
-**No in/on/at (and no "to") before these place words** → home, here, there, abroad, overseas, upstairs, downstairs, inside, outside, somewhere, anywhere, everywhere
-- "I'm going **home**" (not "to home") · "Come **here**." · "She works **abroad**." · "The café is **downstairs**."
-- Exception: staying → "I'm **at home** today"; moving → "I'm going **home**"
+**Position**
+- street → on → on Bach Dang Street
+- floor → on → on the 6th floor
+- room → in → in the meeting room
+
+**No in / on / at**
+- next / last / this / every / the next → next week, last Friday, this morning, the next day
+- home, here, there, abroad → "I'm going home." / "She works abroad." (staying → "I'm at home today.")
 
 ## go for + activity
 
