@@ -160,11 +160,9 @@ Extra syllable:
 
 ## Dates
 
-- **NZ / UK (use this with NZ clients):** write "15 Feb 2027" / "15 February 2027" (no comma) · say "the fifteenth of February, twenty twenty-seven"
-- **American:** write "Feb 15, 2027" (comma before the year) · say "February fifteenth, twenty twenty-seven"
+- Write → "15 Feb 2027"
+- Say → "the fifteenth of February, twenty twenty-seven"
 - With a weekday → "Monday 7 Dec"
-- Years → "twenty twenty-seven" (most common) or "two thousand and twenty-seven"
-- Sounds → fifteenth = "fif-TEENTH" (land the th) · February = "FEB-roo-uh-ree"
 
 ## on vs about
 
