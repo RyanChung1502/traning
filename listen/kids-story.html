@@ -138,8 +138,9 @@ const picOf=spec=>PICS[spec]||(/\.(webp|png|jpe?g|gif)$/i.test(spec)?`<img src="
 function parseStories(md){
   const stories=[];let cur=null;
   md.split('\n').forEach(line=>{
-    const h=line.match(/^###\s+(.+?)\s*$/);
-    if(h){cur={name:h[1],id:slug(h[1]),t:stories.length%6+1,items:[],ordered:false};stories.push(cur);return}
+    // "### Story" or "### Story | picture": the picture after | is the story's tile on the home page (default: the first sentence's picture)
+    const h=line.match(/^###\s+([^|]+?)\s*(?:\|\s*(\S+)\s*)?$/);
+    if(h){cur={name:h[1],id:slug(h[1]),icon:h[2]?picOf(h[2]):'',t:stories.length%6+1,items:[],ordered:false};stories.push(cur);return}
     const m=line.match(/^(?:[-*]|(\d+)[.)])\s+([^|]+?)\s*\|\s*(\S+)\s*(?:\|\s*([^|]+?)\s*)?(?:\|\s*([^|]+?)\s*)?$/);
     if(!m||!cur)return;
     if(m[1])cur.ordered=true;
@@ -246,7 +247,7 @@ function bindBack(){view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>
 
 function showHome(){
   view.innerHTML=`<div class="head"><h1>Bé kể chuyện</h1><button class="reload" id="reload" aria-label="Tải lại trang">↻ Tải lại</button></div><p class="sub">Nhìn hình, con kể lại nhé.</p><div class="grid">`+
-    STORIES.map(s=>`<button class="tile t${s.t}" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pic">${s.items[0].pic}</span><span class="name">${esc(s.name)}</span></button>`).join('')+`</div>`;
+    STORIES.map(s=>`<button class="tile t${s.t}" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pic">${s.icon||s.items[0].pic}</span><span class="name">${esc(s.name)}</span></button>`).join('')+`</div>`;
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const s=BY_ID[b.dataset.id];popEl(b);speak(s.name);setTimeout(()=>go('ke/'+s.id),250)});
   document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
 }

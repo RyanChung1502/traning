@@ -6,7 +6,7 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Chuyện có thứ tự (việc nào trước, việc nào sau): đánh số `1. Câu | hình`. Trò chơi: bé xếp hình theo thứ tự.
 - Chuyện không có thứ tự (so sánh hai bạn, hai đồ vật): gạch đầu dòng `- Câu | hình`. Trò chơi: nghe câu rồi chọn hình.
 - Câu dài thì thêm dấu phẩy để giọng đọc ngắt.
-- Hình của câu đầu tiên là hình của chuyện ở trang chủ.
+- Hình của chuyện ở trang chủ là hình của câu đầu tiên. Muốn hình khác thì ghi sau tên chuyện: `### Đi ăn kem | img/kem-an.webp`.
 - Muốn trò chơi hỏi khác câu kể thì thêm câu hỏi sau dấu `|` thứ hai: `- Nobita học kém nhất | hình | Ai học kém nhất?`.
   Bé chọn đúng thì giọng đọc nói lại cả câu: "Đúng rồi, Nobita học kém nhất."
 - Muốn câu trả lời khác câu kể thì thêm sau dấu `|` thứ ba: `- ... | hình | Vì sao Nobita học dốt? | Vì Nobita không học bài.`
@@ -39,7 +39,7 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 - Trời nóng, nên em bật quạt | img/tt-nong.webp | Trời nóng thì em làm gì? | Em bật quạt.
 - Trời lạnh, nên em mặc áo ấm | img/tt-lanh.webp | Trời lạnh thì em làm gì? | Em mặc áo ấm.
 
-### Đi ăn kem
+### Đi ăn kem | img/kem-an.webp
 1. Em đi bộ tới quán | img/kem-di-toi.webp
 2. Bố mua kem cho em | img/kem-mua.webp
 3. Sau đó, em ăn kem | img/kem-an.webp
