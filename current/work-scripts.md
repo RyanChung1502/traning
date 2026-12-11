@@ -37,3 +37,7 @@
 - Sorry, I didn't catch that. Could you say it again?
 - Sorry, which part are you talking about?
 - Could you give me a bit more context on this?
+
+### Replying to My Lead
+- Got it, thanks!
+- That makes sense.
