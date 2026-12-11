@@ -28,3 +28,7 @@
 ### Asking About Christmas Time Off
 - Are you taking time off between Christmas and New Year?
 - Does your company close for that time, or do you use your own annual leave?
+
+### Daily: Any Blockers?
+- No blockers for me.
+- Yes, I'm blocked on the dependency check. I need repo admin access from Satish.
