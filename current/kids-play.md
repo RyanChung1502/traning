@@ -34,10 +34,10 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Quả lê | 🍐
 
 ### Màu sắc
-- Màu đỏ | o-to-do
-- Màu vàng | ao-vang
-- Màu xanh lá | la-cay
-- Màu xanh dương | bau-troi
+- Ô tô màu đỏ | o-to-do
+- Áo màu vàng | ao-vang
+- Lá cây màu xanh lá | la-cay
+- Bầu trời màu xanh dương | bau-troi
 
 ### Đồ ăn
 - Cơm | 🍚

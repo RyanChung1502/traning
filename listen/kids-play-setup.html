@@ -144,12 +144,14 @@ testBtn.onclick=()=>{
 const FAM_DEFAULT=[['Ông nội','ong'],['Bà nội','ba'],['Bố Chung','bo'],['Mẹ Hiền','me'],['Chị Anh Thư','chi-thu'],['Em Khôi','em-khoi']];
 const famList=document.getElementById('famList'),photoMsg=document.getElementById('photoMsg');
 const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// Photos already on the site (same list as PHOTOS in kids-play.html); a photo picked here wins
+const REPO_PHOTOS={bo:'img/fam-bo.webp'};
 let fam=FAM_DEFAULT;
 function drawFam(){
   famList.innerHTML=fam.map(([name,key])=>{
-    const ph=load('kp-photo-'+key,'');
+    const ph=load('kp-photo-'+key,''),shown=ph||REPO_PHOTOS[key]||'';
     return `<div class="fam" data-key="${escH(key)}">`+
-      (ph?`<img class="ph" src="${ph}" alt="">`:`<span class="ph">Hình vẽ</span>`)+
+      (shown?`<img class="ph" src="${shown}" alt="">`:`<span class="ph">Hình vẽ</span>`)+
       `<span class="who">${escH(name)}</span><span class="acts">`+
       `<label class="pick">${ph?'Đổi ảnh':'Chọn ảnh'}<input type="file" accept="image/*" aria-label="Chọn ảnh ${escH(name)}"></label>`+
       (ph?`<button class="del" aria-label="Xóa ảnh ${escH(name)}">Xóa</button>`:'')+`</span></div>`;

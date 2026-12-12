@@ -349,6 +349,8 @@ const PICS={
   'ao-vang':`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M42 16 Q60 30 78 16 L106 30 L96 54 L84 48 L84 104 L36 104 L36 48 L24 54 L14 30 Z" fill="#fdd835" stroke="#c9a800" stroke-width="3" stroke-linejoin="round"/><path d="M42 16 Q60 34 78 16" fill="none" stroke="#c9a800" stroke-width="3"/></svg>`,
   'o-to-do':`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M10 84 L10 66 Q10 58 20 56 L34 54 L46 36 Q49 32 55 32 L82 32 Q88 32 91 37 L101 54 Q112 56 112 66 L112 84 Z" fill="#e53935"/><path d="M50 54 L57 38 L71 38 L71 54 Z M76 54 L76 38 L84 38 Q86 38 87 40 L94 54 Z" fill="#eef3f7"/><rect x="6" y="80" width="110" height="8" rx="4" fill="#b71c1c"/><g><circle cx="34" cy="88" r="13" fill="#2b2b2b"/><circle cx="34" cy="88" r="5" fill="#bdbdbd"/><circle cx="88" cy="88" r="13" fill="#2b2b2b"/><circle cx="88" cy="88" r="5" fill="#bdbdbd"/></g><rect x="104" y="64" width="8" height="6" rx="2" fill="#ffe082"/></svg>`
 };
+// Real photos in listen/img (Ryan's own); a photo picked on the parent page wins over these
+const PHOTOS={bo:'img/fam-bo.webp'};
 // Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
 const STYLE={'Con vật':{icon:'meo',t:1},'Trái cây':{icon:'🍎',t:2},'Màu sắc':{icon:'🎨',t:3},'Số đếm':{icon:'🔢',t:4},'Đồ ăn':{icon:'🍚',t:4},
   'Vệ sinh':{icon:'danh-rang',t:7},'Ngủ':{icon:'di-ngu',t:8},'Đi lại':{icon:'chay',t:9},'Phương tiện đi lại':{icon:'🚗',t:3},'Vật dụng trong gia đình':{icon:'🪑',t:10},'Cơ thể':{icon:'✋',t:5},'Gia đình':{icon:'👨‍👩‍👧‍👦',t:6},'Họ hàng':{icon:'ba-ngoai',t:2}};
@@ -360,6 +362,7 @@ function picOf(spec){
   // A real photo added on the parent page (kids-play-setup.html); kept only on this phone, never uploaded
   const photo=load('kp-photo-'+spec,'');
   if(/^data:image\/(jpeg|png);base64,[a-z0-9+\/=]+$/i.test(photo))return `<img class="photo" src="${photo}" alt="">`;
+  if(PHOTOS[spec])return `<img class="photo" src="${PHOTOS[spec]}" alt="">`;  // photo Ryan gave, in listen/img
   if(PICS[spec])return PICS[spec];
   // A drawing name this copy of the page doesn't know: the phone kept an old page with a new word list.
   // Never show the name as text; the page reloads itself once to get the new drawings.
@@ -375,7 +378,9 @@ function parseTopics(md){
     if(!m||!cur)return;
     const label=m[1],spec=m[2];
     if(/^\d+$/.test(spec))cur.items.push({digit:spec,label:label.toLowerCase(),say:label,ask:'Số '+label.toLowerCase()+' đâu?'});
-    else cur.items.push({spec,pic:picOf(spec),label,say:label,ask:label+' đâu?'});
+    // "Ô tô màu đỏ" teaches the colour, so the quiz asks "Màu đỏ đâu?" (keeps questions short)
+    else{const c=label.match(/(?:^|\s)(màu\s.+)$/i);
+      cur.items.push({spec,pic:picOf(spec),label,say:label,ask:(c?'M'+c[1].slice(1):label)+' đâu?'})}
   });
   return topics.filter(t=>t.items.length).map(t=>{
     t.numbers=t.items.every(i=>i.digit);
