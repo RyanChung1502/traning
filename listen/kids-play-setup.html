@@ -145,7 +145,7 @@ const FAM_DEFAULT=[['Ông nội','ong'],['Bà nội','ba'],['Bố Chung','bo'],[
 const famList=document.getElementById('famList'),photoMsg=document.getElementById('photoMsg');
 const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 // Photos already on the site (same list as PHOTOS in kids-play.html); a photo picked here wins
-const REPO_PHOTOS={bo:'img/fam-bo.webp',me:'img/fam-me.webp',ong:'img/fam-ong.webp',ba:'img/fam-ba.webp','chi-thu':'img/fam-chi-thu.webp','em-khoi':'img/fam-em-khoi.webp','anh-binh':'img/fam-anh-binh.webp','chi-thao':'img/fam-chi-thao.webp'};
+const REPO_PHOTOS={bo:'img/fam-bo.webp',me:'img/fam-me.webp',ong:'img/fam-ong.webp',ba:'img/fam-ba.webp','chi-thu':'img/fam-chi-thu.webp','em-khoi':'img/fam-em-khoi.webp','anh-binh':'img/fam-anh-binh.webp','chi-thao':'img/fam-chi-thao.webp','chu-tam':'img/fam-chu-tam.webp','co-huong':'img/fam-co-huong.webp'};
 let fam=FAM_DEFAULT;
 function drawFam(){
   famList.innerHTML=fam.map(([name,key])=>{
