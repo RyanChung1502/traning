@@ -30,6 +30,15 @@ button:disabled{opacity:.45;cursor:default}
 a.btn{background:var(--accent);color:var(--accent-ink);border:0;width:100%}
 button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .muted{color:var(--muted);font-size:.95rem}
+.fam{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.fam:first-of-type{border-top:0}
+.fam .ph{width:56px;height:56px;flex:none;border-radius:12px;background:var(--bg);border:2px solid var(--line);object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--muted);text-align:center;line-height:1.1}
+.fam .who{flex:1;min-width:0;font-weight:700}
+.fam .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fam button,.fam label.pick{min-height:44px;padding:0 14px;font-size:1rem}
+label.pick{margin:0;display:inline-flex;align-items:center;justify-content:center;border-radius:999px;border:2px solid var(--line);background:var(--bg);font-weight:700;cursor:pointer}
+label.pick input{position:absolute;width:1px;height:1px;opacity:0}
+label.pick:focus-within{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -59,6 +68,13 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(
   <p>2. iPhone: tắt chế độ im lặng (công tắc / nút bên hông, hoặc Trung tâm điều khiển).</p>
   <p>3. Mở trang bằng Safari, không mở trong Zalo hay Facebook.</p>
   <p>4. Kiểm tra giọng Linh đã tải xong: Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Việt.</p>
+</div>
+
+<div class="box" id="photos">
+  <p><strong>Ảnh gia đình</strong></p>
+  <p class="muted">Ảnh chỉ lưu trên máy này, không tải lên mạng. Nên cắt ảnh gần mặt trước khi chọn. Chưa có ảnh thì trang chơi dùng hình vẽ.</p>
+  <div id="famList"></div>
+  <p class="muted" id="photoMsg" aria-live="polite"></p>
 </div>
 
 <a class="btn" href="kids-play.html">Mở trang chơi →</a>
@@ -123,6 +139,64 @@ testBtn.onclick=()=>{
   if(synth.paused)synth.resume();
   if(synth.speaking||synth.pending){synth.cancel();setTimeout(()=>synth.speak(u),120)}else synth.speak(u);
 };
+
+// ---- Family photos: resized here and kept in this phone's storage only (key kp-photo-<picture name>) ----
+const FAM_DEFAULT=[['Ông','ong'],['Bà','ba'],['Bố Chung','bo'],['Mẹ Hiền','me'],['Chị Anh Thư','chi-thu'],['Em Khôi','em-khoi']];
+const famList=document.getElementById('famList'),photoMsg=document.getElementById('photoMsg');
+const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let fam=FAM_DEFAULT;
+function drawFam(){
+  famList.innerHTML=fam.map(([name,key])=>{
+    const ph=load('kp-photo-'+key,'');
+    return `<div class="fam" data-key="${escH(key)}">`+
+      (ph?`<img class="ph" src="${ph}" alt="">`:`<span class="ph">Hình vẽ</span>`)+
+      `<span class="who">${escH(name)}</span><span class="acts">`+
+      `<label class="pick">${ph?'Đổi ảnh':'Chọn ảnh'}<input type="file" accept="image/*" aria-label="Chọn ảnh ${escH(name)}"></label>`+
+      (ph?`<button class="del" aria-label="Xóa ảnh ${escH(name)}">Xóa</button>`:'')+`</span></div>`;
+  }).join('');
+}
+// Take the family names from the word list (current + old), so a new person shows up here too
+Promise.all(['../current/kids-play.md','../old/old-kids-play.md'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.text():'').catch(()=>'')))
+  .then(mds=>{
+    const found=[];
+    mds.forEach(md=>{let on=false;md.split('\n').forEach(line=>{
+      const h=line.match(/^###\s+(.+?)\s*$/);if(h){on=h[1]==='Gia đình';return}
+      const m=on&&line.match(/^[-*]\s+(.+?)\s*\|\s*([a-z0-9-]+)\s*$/i);
+      if(m&&!found.some(f=>f[1]===m[2]))found.push([m[1],m[2]]);
+    })});
+    if(found.length){fam=found;drawFam()}
+  });
+drawFam();
+// Square crop around the upper middle (where faces usually are), 360 px, JPEG: about 30-50 KB each
+function toSquare(file){
+  return new Promise((ok,bad)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{
+      const w=img.naturalWidth,h=img.naturalHeight,side=Math.min(w,h),S=Math.min(360,side);
+      const sx=(w-side)/2,sy=(h-side)*0.25;
+      const c=document.createElement('canvas');c.width=c.height=S;
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,S,S);g.drawImage(img,sx,sy,side,side,0,0,S,S);
+      URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',0.82));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);bad()};
+    img.src=url;
+  });
+}
+famList.addEventListener('change',e=>{
+  const inp=e.target,row=inp.closest('.fam');if(!row||!inp.files||!inp.files[0])return;
+  const key=row.dataset.key,name=row.querySelector('.who').textContent;
+  photoMsg.textContent='Đang xử lý ảnh…';
+  toSquare(inp.files[0]).then(data=>{
+    try{localStorage.setItem('kp-photo-'+key,data)}catch(err){photoMsg.textContent='❌ Máy hết chỗ lưu ảnh. Hãy xóa bớt ảnh rồi thử lại.';return}
+    drawFam();photoMsg.textContent='✅ Đã lưu ảnh '+name+'.';
+  },()=>{photoMsg.textContent='❌ Không mở được ảnh này. Hãy chọn ảnh khác.'});
+});
+famList.addEventListener('click',e=>{
+  const b=e.target.closest('button.del');if(!b)return;
+  const row=b.closest('.fam'),name=row.querySelector('.who').textContent;
+  try{localStorage.removeItem('kp-photo-'+row.dataset.key)}catch(err){}
+  drawFam();photoMsg.textContent='Đã xóa ảnh '+name+', trang chơi dùng lại hình vẽ.';
+});
 </script>
 </body>
 </html>
