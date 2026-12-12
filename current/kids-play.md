@@ -6,7 +6,10 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Hình là emoji (🐓), mã màu (#e53935), con số (3), hoặc tên hình vẽ sẵn trong trang
   (meo, cho, mui, toc, ca-chien, canh, trung-op,
   danh-rang, rua-mat, di-dai, di-i, di-ngu, thuc-day, dap-chan, bat-quat, bat-den, tat-den,
-  len-cau-thang, xuong-cau-thang, len-xe, chay, nhay, ngoi-xuong, xe-choi, ban, tu, quat, man, ong, ba, bo, me, chi-thu, em-khoi).
+  len-cau-thang, xuong-cau-thang, len-xe, chay, nhay, ngoi-xuong, xe-choi, ban, tu, quat, man, ong, ba, bo, me, chi-thu, em-khoi,
+  ong-ngoai, ba-ngoai, bac-thuy, bac-khiem, anh-binh, chi-thao, anh-do, chi-linh, em-khang, chu-tam, co-huong,
+  o-to-do, ao-vang, la-cay, bau-troi).
+- Ảnh thật của gia đình, họ hàng: thêm ở [trang cài đặt](../listen/kids-play-setup.html), chỉ lưu trên điện thoại.
 - Bé thuộc rồi → chuyển dòng sang [old-kids-play.md](../old/old-kids-play.md).
 - Muốn học thêm → lấy dòng từ [future-kids-play.md](../future/future-kids-play.md).
 
@@ -31,10 +34,10 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Quả lê | 🍐
 
 ### Màu sắc
-- Màu đỏ | #e53935
-- Màu vàng | #fdd835
-- Màu xanh lá | #43a047
-- Màu xanh dương | #1e88e5
+- Màu đỏ | o-to-do
+- Màu vàng | ao-vang
+- Màu xanh lá | la-cay
+- Màu xanh dương | bau-troi
 
 ### Đồ ăn
 - Cơm | 🍚
@@ -55,12 +58,25 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Mái tóc | toc
 
 ### Gia đình
-- Ông | ong
-- Bà | ba
+- Ông nội | ong
+- Bà nội | ba
 - Bố Chung | bo
 - Mẹ Hiền | me
 - Chị Anh Thư | chi-thu
 - Em Khôi | em-khoi
+
+### Họ hàng
+- Ông ngoại | ong-ngoai
+- Bà ngoại | ba-ngoai
+- Bác Thủy | bac-thuy
+- Bác Khiêm | bac-khiem
+- Anh Bình | anh-binh
+- Chị Thảo | chi-thao
+- Anh Đô | anh-do
+- Chị Linh | chi-linh
+- Em Khang | em-khang
+- Chú Tâm | chu-tam
+- Cô Hương | co-huong
 
 ### Vệ sinh
 - Đánh răng | danh-rang

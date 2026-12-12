@@ -71,7 +71,7 @@ label.pick:focus-within{outline:3px solid var(--accent);outline-offset:3px}
 </div>
 
 <div class="box" id="photos">
-  <p><strong>Ảnh gia đình</strong></p>
+  <p><strong>Ảnh gia đình, họ hàng</strong></p>
   <p class="muted">Ảnh chỉ lưu trên máy này, không tải lên mạng. Nên cắt ảnh gần mặt trước khi chọn. Chưa có ảnh thì trang chơi dùng hình vẽ.</p>
   <div id="famList"></div>
   <p class="muted" id="photoMsg" aria-live="polite"></p>
@@ -141,7 +141,7 @@ testBtn.onclick=()=>{
 };
 
 // ---- Family photos: resized here and kept in this phone's storage only (key kp-photo-<picture name>) ----
-const FAM_DEFAULT=[['Ông','ong'],['Bà','ba'],['Bố Chung','bo'],['Mẹ Hiền','me'],['Chị Anh Thư','chi-thu'],['Em Khôi','em-khoi']];
+const FAM_DEFAULT=[['Ông nội','ong'],['Bà nội','ba'],['Bố Chung','bo'],['Mẹ Hiền','me'],['Chị Anh Thư','chi-thu'],['Em Khôi','em-khoi']];
 const famList=document.getElementById('famList'),photoMsg=document.getElementById('photoMsg');
 const escH=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let fam=FAM_DEFAULT;
@@ -160,7 +160,7 @@ Promise.all(['../current/kids-play.md','../old/old-kids-play.md'].map(u=>fetch(u
   .then(mds=>{
     const found=[];
     mds.forEach(md=>{let on=false;md.split('\n').forEach(line=>{
-      const h=line.match(/^###\s+(.+?)\s*$/);if(h){on=h[1]==='Gia đình';return}
+      const h=line.match(/^###\s+(.+?)\s*$/);if(h){on=h[1]==='Gia đình'||h[1]==='Họ hàng';return}
       const m=on&&line.match(/^[-*]\s+(.+?)\s*\|\s*([a-z0-9-]+)\s*$/i);
       if(m&&!found.some(f=>f[1]===m[2]))found.push([m[1],m[2]]);
     })});
