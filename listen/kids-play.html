@@ -57,6 +57,8 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .pic svg{display:block;width:clamp(84px,25vw,110px);height:auto}
 .pic svg.fig{width:clamp(80px,24vw,100px)}
 .pic img.photo{display:block;width:clamp(100px,30vw,132px);aspect-ratio:1;height:auto;object-fit:cover;border-radius:18px}
+.pic .collage{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:clamp(100px,30vw,132px);border-radius:18px;overflow:hidden}
+.pic .collage img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover}
 .name{font-weight:800;font-size:1.3rem;text-align:center;text-wrap:balance}
 .t1{--tc:var(--t1);--tb:var(--t1b)}.t2{--tc:var(--t2);--tb:var(--t2b)}.t3{--tc:var(--t3);--tb:var(--t3b)}
 .t4{--tc:var(--t4);--tb:var(--t4b)}.t5{--tc:var(--t5);--tb:var(--t5b)}.t6{--tc:var(--t6);--tb:var(--t6b)}
@@ -353,16 +355,25 @@ const PICS={
 const PHOTOS={bo:'img/fam-bo.webp',me:'img/fam-me.webp',ong:'img/fam-ong.webp',ba:'img/fam-ba.webp','chi-thu':'img/fam-chi-thu.webp','em-khoi':'img/fam-em-khoi.webp','anh-binh':'img/fam-anh-binh.webp','chi-thao':'img/fam-chi-thao.webp','chu-tam':'img/fam-chu-tam.webp','co-huong':'img/fam-co-huong.webp','bac-khiem':'img/fam-bac-khiem.webp','bac-thuy':'img/fam-bac-thuy.webp','em-khang':'img/fam-em-khang.webp'};
 // Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
 const STYLE={'Con vật':{icon:'meo',t:1},'Trái cây':{icon:'🍎',t:2},'Màu sắc':{icon:'🎨',t:3},'Số đếm':{icon:'🔢',t:4},'Đồ ăn':{icon:'🍚',t:4},
-  'Vệ sinh':{icon:'danh-rang',t:7},'Ngủ':{icon:'di-ngu',t:8},'Đi lại':{icon:'chay',t:9},'Phương tiện đi lại':{icon:'🚗',t:3},'Vật dụng trong gia đình':{icon:'🪑',t:10},'Cơ thể':{icon:'✋',t:5},'Gia đình':{icon:'👨‍👩‍👧‍👦',t:6},'Họ hàng':{icon:'ba-ngoai',t:2}};
+  'Vệ sinh':{icon:'danh-rang',t:7},'Ngủ':{icon:'di-ngu',t:8},'Đi lại':{icon:'chay',t:9},'Phương tiện đi lại':{icon:'🚗',t:3},'Vật dụng trong gia đình':{icon:'🪑',t:10},'Cơ thể':{icon:'✋',t:5},'Gia đình':{icon:'ca-nha',t:6},'Họ hàng':{icon:'ba-ngoai',t:2}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 let missingPic=false;
+// A photo picked on the parent page (kept only on this phone) wins over a photo in listen/img
+function photoSrc(k){
+  const photo=load('kp-photo-'+k,'');
+  if(/^data:image\/(jpeg|png);base64,[a-z0-9+\/=]+$/i.test(photo))return photo;
+  return PHOTOS[k]||'';
+}
 function picOf(spec){
   if(/^#[0-9a-f]{3,8}$/i.test(spec))return blob(spec);
   // A real photo added on the parent page (kids-play-setup.html); kept only on this phone, never uploaded
-  const photo=load('kp-photo-'+spec,'');
-  if(/^data:image\/(jpeg|png);base64,[a-z0-9+\/=]+$/i.test(photo))return `<img class="photo" src="${photo}" alt="">`;
-  if(PHOTOS[spec])return `<img class="photo" src="${PHOTOS[spec]}" alt="">`;  // photo Ryan gave, in listen/img
+  const src=photoSrc(spec);
+  if(src)return `<img class="photo" src="${src}" alt="">`;
+  // Gia đình tile: Bố, Mẹ, Thư, Khôi in a 2x2 square
+  if(spec==='ca-nha'){const ks=['bo','me','chi-thu','em-khoi'];
+    if(ks.every(photoSrc))return `<span class="collage">${ks.map(k=>`<img src="${photoSrc(k)}" alt="">`).join('')}</span>`;
+    return '👨‍👩‍👧‍👦'}
   if(PICS[spec])return PICS[spec];
   // A drawing name this copy of the page doesn't know: the phone kept an old page with a new word list.
   // Never show the name as text; the page reloads itself once to get the new drawings.
