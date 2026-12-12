@@ -41,3 +41,67 @@ No plural form → always singular verb (is / looks / has).
 - **would like** = neutral, polite → requests, formal situations: "I'd like to request a day off."
 - **would love** = warmer, excited → invitations, happy offers: "I'd love to take you out for lunch!"
 - Don't use "would love" in a formal request ("I'd love a day off" sounds too emotional).
+
+## go for + activity
+
+- **go for** + noun = go out to do something → go for lunch / a coffee / a drink / a walk / a run
+- **go to** + place → go **to** the café, but go **for** a coffee
+
+## Who as subject vs object
+
+*Ryan played badminton with Viktor last night.*
+
+- Ask about **Viktor** (object) → use did: "Who **did** Ryan play with?"
+- Ask about **Ryan** (subject) → no did, verb keeps its tense: "Who **played** badminton with Viktor?"
+- Same rule as "Who approves the refund?" (no do/does/did when who is the subject)
+
+## See you then / see you at 1pm
+
+- **See you then** = see you at the time we just agreed (casual) → "Lunch at 12? See you then!"
+- **See you there** = at the place we agreed
+- Time matters (meeting, client call)? Repeat it as a double-check → "See you at 1pm."
+- **See you soon** = we'll meet again before long, no exact plan
+
+## noon / lunch / lunchtime
+
+- **noon** = exactly 12:00 (a clock time) → "The meeting starts at noon."
+- **lunch** = the meal → "Let's have lunch together." / "What's for lunch?"
+- **lunchtime** = the time of day people eat (~12–1) → "I'm free at lunchtime." (not "during lunch" when you mean the break, not the eating)
+- **lunch** has no "a": have lunch (not "have a lunch"); **a lunch break** does → get a lunch break (company gives it), take a lunch break (you step away)
+- No "the" after "at" with these time words → at lunchtime, at bedtime, at noon, at night ("at the lunchtime meeting" is fine: there "lunchtime" describes "meeting")
+
+## Talking kindly about people's situation
+
+- "uneducated people" can sound insulting
+- Talk about the chance they didn't get, not about the people → "people who didn't have the chance to go to school"
+- e.g. "In the past, only fishermen lived here. Their kids didn't have the chance to go to school."
+- In reports / research, avoid "uneducated" too → "people with no formal education", "people with a low level of education", or exact: "people who did not finish primary school"
+
+## think of vs think about
+
+- **think about** = spend time considering → "I'm thinking about the project." / "Would you ever think about moving to Da Nang?"
+- **think of** = (1) opinion → "What do you think of the traffic in Vietnam?" (2) an idea/memory comes to mind → "I can't think of his name." / "I thought of a good idea."
+- Plans: both work → "I'm thinking of / about changing jobs."
+
+## have to vs try to
+
+- **have to / must** + verb = you need the result → "I have to find a repair shop." (have to sounds more natural than must in speech)
+- **try to** + verb = you make the effort, it may not work → "I'll try to find a repair shop."
+
+## get + something + V3 (someone else does it)
+
+- "I need to **get my bike fixed**." (the shop fixes it) · get my hair cut · get the car washed
+- ASAP goes at the end → "I have to get my bike fixed ASAP."
+
+## Days of the week
+
+- Short forms (Mon, Tue/Tues, Wed, Thu/Thurs, Fri) are for chat only; say the full word out loud
+- **on** + day → "See you on Tuesday." (casual: "See you Tuesday.")
+- Add **s** for routines → "on Tuesdays and Thursdays" = every week
+- "Mon–Fri" in writing → say "Monday to Friday"
+
+## was helpful vs is helpful
+
+- **was** = it's finished → "Thanks, that was really helpful!" (after a call)
+- **is** = still true now → "This doc is really helpful."
+- After something just happened, use **that**: "that was helpful"

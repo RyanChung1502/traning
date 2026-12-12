@@ -33,6 +33,7 @@ lives in the linked files, but these apply every message.
 - **Default to English.** Use Vietnamese only when Ryan asks (then use tôi/bạn).
 - Speak about **10% slower** than the default pace.
 - **No emojis** in messages or phrases I draft for Ryan. Show a joking tone with words ("Just joking", "Oh no") instead.
+- **Dates in American style** by default: "Feb 15, 2027", said "February fifteenth".
 
 ## Folders
 
@@ -100,6 +101,10 @@ a drawing. Then commit and push.
 When adding to [grammar-notes.md](other/grammar-notes.md), show only the correct
 forms. Don't write wrong examples (❌ lines, "the both sides") — Ryan wants his
 eyes to get used to the right version only.
+
+Focus on common, high-value grammar Ryan can use right away. Leave out edge cases
+and advanced points for now; he wants to grab as much useful grammar as possible,
+not master every detail.
 
 ## Logging corrections
 

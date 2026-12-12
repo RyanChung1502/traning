@@ -133,7 +133,7 @@ function playFrom(i,cont){
   };
   const go=k=>{
     if(my!==token)return;
-    if(k>=rows.length){mark(-1);if(cont)setResume(0);return}
+    if(k>=rows.length){if(cont&&rows.length){setResume(0);go(0);return}mark(-1);return}  // play all loops back to the start
     if(cont)setResume(k);
     mark(k);say(k,0);
   };

@@ -41,7 +41,8 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 /* Top bar on story + game screens */
 .top{display:flex;align-items:center;gap:10px;margin:0 0 14px}
 .top h2{font-size:1.4rem;margin:0;flex:1;min-width:0}
-.back{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:10px 18px;min-height:52px;font-weight:700;font-size:1.05rem}
+.back{flex:none;border:0;background:#1e88e5;color:#fff;border-radius:20px;padding:10px 20px;min-height:60px;font-weight:900;font-size:1.25rem;box-shadow:0 5px 0 #1565c0;transition:transform .08s,box-shadow .08s}
+.back:active{transform:translateY(4px);box-shadow:0 1px 0 #1565c0}
 .stars{font-weight:800;font-size:1.2rem;white-space:nowrap}
 
 /* Tiles (home + game) and sentence cards share one look */
@@ -60,8 +61,10 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 /* Story screen: one card per sentence, top to bottom, numbered when the order matters */
 .lines{display:flex;flex-direction:column;gap:14px}
 .line{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px 10px 10px;text-align:left}
-.line .pic{flex:none;width:86px;display:flex;justify-content:center;font-size:58px}
+.line .pic{flex:none;min-width:86px;display:flex;justify-content:center;font-size:58px}
 .line .pic svg{width:86px}
+.pic img{display:block;width:auto;height:clamp(96px,30vw,130px);max-width:100%;object-fit:contain;border-radius:14px;background:#fff}
+.line .pic img{height:auto;max-height:96px;max-width:130px}
 .line .say{flex:1;min-width:0;font-weight:800;font-size:1.35rem;line-height:1.3}
 .num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--card);border:3px solid var(--tb);font-weight:900;font-size:1.2rem}
 .line.on{--tc:var(--ok-bg);--tb:var(--ok);transform:scale(1.03)}
@@ -80,6 +83,7 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
   font-weight:900;font-size:1.3rem;color:var(--muted);font-family:var(--emoji)}
 .slot.full{border-style:solid;border-color:var(--ok);background:var(--ok-bg);font-size:clamp(28px,9vw,44px)}
 .slot svg{width:85%;height:auto}
+.slot img{max-width:85%;max-height:85%;border-radius:8px;background:#fff}
 .tile.right{--tc:var(--ok-bg);--tb:var(--ok)}
 .tile.done{opacity:.45}
 .tile .num{position:absolute;top:8px;left:8px}
@@ -125,20 +129,23 @@ function kid(good){
 // The stories come from current/kids-story.md: "### Story" headings, then one sentence per line.
 // "1. Sentence | picture" = a story in order (game: put the pictures in order).
 // "- Sentence | picture" = no order, e.g. two people side by side (game: hear a sentence, pick its picture).
-// Picture = emoji or a drawing name below. Stories moved to old/ or future/ keep their pictures, because every drawing stays here.
+// Picture = emoji, a drawing name below, or a picture file in listen/img/ (e.g. img/xuka.webp).
+// Stories moved to old/ or future/ keep their pictures, because every drawing stays here.
 const PICS={kem:kid(false),gioi:kid(true)};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-const picOf=spec=>PICS[spec]||esc(spec);
+const picOf=spec=>PICS[spec]||(/\.(webp|png|jpe?g|gif|svg)$/i.test(spec)?`<img src="${esc(spec)}" alt="" draggable="false">`:esc(spec));
 function parseStories(md){
   const stories=[];let cur=null;
   md.split('\n').forEach(line=>{
-    const h=line.match(/^###\s+(.+?)\s*$/);
-    if(h){cur={name:h[1],id:slug(h[1]),t:stories.length%6+1,items:[],ordered:false};stories.push(cur);return}
-    const m=line.match(/^(?:[-*]|(\d+)[.)])\s+(.+?)\s*\|\s*(\S+)\s*$/);
+    // "### Story" or "### Story | picture": the picture after | is the story's tile on the home page (default: the first sentence's picture)
+    const h=line.match(/^###\s+([^|]+?)\s*(?:\|\s*(\S+)\s*)?$/);
+    if(h){cur={name:h[1],id:slug(h[1]),icon:h[2]?picOf(h[2]):'',t:stories.length%6+1,items:[],ordered:false};stories.push(cur);return}
+    const m=line.match(/^(?:[-*]|(\d+)[.)])\s+([^|]+?)\s*\|\s*(\S+)\s*(?:\|\s*([^|]+?)\s*)?(?:\|\s*([^|]+?)\s*)?$/);
     if(!m||!cur)return;
     if(m[1])cur.ordered=true;
-    cur.items.push({say:m[2],spec:m[3],pic:picOf(m[3])});
+    // ask = the game's question ("Ai học kém nhất?"); answer = what shows and is said after a right tap ("Vì Nobita không học bài.")
+    cur.items.push({say:m[2],spec:m[3],pic:picOf(m[3]),ask:m[4]||m[2],answer:m[5]||(m[4]?m[2]:'')});
   });
   return stories.filter(s=>s.items.length);
 }
@@ -166,7 +173,8 @@ function save(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 // Voice and speed come from kids-play-setup.html (same phone). No voice → stay silent, never a foreign voice.
 const synth=window.speechSynthesis;
 let voices=[],voice=null,token=0;
-const rate=()=>parseFloat(load('kp-rate','0.75'))||0.75;
+// Stories are whole sentences, so they're read a bit slower than the word pages: 80% of the shared speed
+const rate=()=>(parseFloat(load('kp-rate','0.75'))||0.75)*0.8;
 function loadVoices(){
   if(!synth)return;
   voices=synth.getVoices().filter(v=>/^vi([-_]|$)/i.test(v.lang)||/vietnam|tiếng việt|linh/i.test(v.name));
@@ -239,7 +247,7 @@ function bindBack(){view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>
 
 function showHome(){
   view.innerHTML=`<div class="head"><h1>Bé kể chuyện</h1><button class="reload" id="reload" aria-label="Tải lại trang">↻ Tải lại</button></div><p class="sub">Nhìn hình, con kể lại nhé.</p><div class="grid">`+
-    STORIES.map(s=>`<button class="tile t${s.t}" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pic">${s.items[0].pic}</span><span class="name">${esc(s.name)}</span></button>`).join('')+`</div>`;
+    STORIES.map(s=>`<button class="tile t${s.t}" data-id="${s.id}" aria-label="${esc(s.name)}"><span class="pic">${s.icon||s.items[0].pic}</span><span class="name">${esc(s.name)}</span></button>`).join('')+`</div>`;
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const s=BY_ID[b.dataset.id];popEl(b);speak(s.name);setTimeout(()=>go('ke/'+s.id),250)});
   document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
 }
@@ -327,13 +335,13 @@ function showPick(s){
   view.innerHTML=topBar('Đố con',`ke/${s.id}`,starsHtml())+
     `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div><div class="grid" id="opts"></div>`;
   bindBack();
-  document.getElementById('again').onclick=()=>target&&speak(target.say);
+  document.getElementById('again').onclick=()=>target&&speak(target.ask);
   function next(first){
     if(my!==run)return;
     locked=false;
     let ti;do{ti=Math.floor(Math.random()*s.items.length)}while(ti===last&&s.items.length>1);last=ti;target=s.items[ti];
     const opts=shuffle([target,...shuffle(s.items.filter(x=>x!==target)).slice(0,3)]);
-    const q=document.getElementById('q');q.textContent=target.say;popEl(q);
+    const q=document.getElementById('q');q.textContent=target.ask;popEl(q);
     const box=document.getElementById('opts');popEl(box);
     box.innerHTML=opts.map((it,i)=>`<button class="tile t${s.t}" data-i="${i}" aria-label="Hình"><span class="pic">${it.pic}</span></button>`).join('');
     box.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
@@ -341,16 +349,18 @@ function showPick(s){
       const it=opts[b.dataset.i];
       if(it===target){
         locked=true;b.classList.add('right');popEl(b);burst(b);addStar();
-        await Promise.all([speak(RIGHT),wait(1200)]);
+        // with a question, the answer is said as a full sentence: "Đúng rồi, Nobita học kém nhất."
+        if(it.answer){q.textContent=it.answer;popEl(q)}
+        await Promise.all([speak(it.answer?RIGHT.replace(/\.$/,'')+', '+it.answer:RIGHT),wait(1600)]);
         await wait(400);next(false);
       }else{
         b.classList.add('wrong','gone');b.disabled=true;
         const asked=target;
-        if(await speak(WRONG)&&my===run&&target===asked&&!locked)speak(asked.say);
+        if(await speak(WRONG)&&my===run&&target===asked&&!locked)speak(asked.ask);
       }
     });
-    if(first)speak(target.say);
-    else{const asked=target;setTimeout(()=>{if(my===run&&target===asked&&!locked)speak(asked.say)},1000)}
+    if(first)speak(target.ask);
+    else{const asked=target;setTimeout(()=>{if(my===run&&target===asked&&!locked)speak(asked.ask)},1000)}
   }
   next(true);
 }
