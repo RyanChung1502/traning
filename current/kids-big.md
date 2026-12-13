@@ -3,23 +3,21 @@
 Trang [kids-big.html](../listen/kids-big.html) chỉ đọc file này.
 
 - Mỗi dòng: `- Tên | hình`. Tên là câu bé nghe (tối đa 4–5 chữ, câu dài thì thêm dấu phẩy để ngắt).
-- Hình là emoji (🐓), mã màu (#e53935), con số (3), hoặc tên hình vẽ sẵn trong trang
-  (trai, giua, phai: 3 quả bóng, quả được chọn to và đỏ; tren, duoi: 1 quả bóng đỏ trên bàn / dưới gầm bàn;
-  trong, ngoai: 1 quả bóng đỏ trong / ngoài hộp kính).
+- Có thể thêm phần thứ ba là câu đố: `- Tên | hình | câu đố` (không có thì đố "Tên đâu?").
+- Hình là emoji (🐓), mã màu (#e53935), con số (3), hoặc tên hình vẽ sẵn trong trang:
+  kb-giua, kb-tren, kb-duoi, kb-trong, kb-ngoai (5 hình Ryan đưa, file trong listen/img);
+  khoi-giua (Khôi đứng giữa bố và mẹ), sach-tren-ban, do-choi-duoi-giuong, vao-trong-nha, ra-ngoai-nha;
+  hình cũ: trai, giua, phai (3 quả bóng), tren, duoi (bóng trên / dưới bàn), trong, ngoai (bóng trong / ngoài hộp kính).
 - Trái, phải tính theo bé nhìn vào màn hình.
 - Bé thuộc rồi → chuyển dòng sang [old-kids-big.md](../old/old-kids-big.md).
 - Muốn học thêm → lấy dòng từ [future-kids-big.md](../future/future-kids-big.md).
 
-### Trái, phải, giữa
-- Bên trái | trai
-- Ở giữa | giua
-- Bên phải | phai
-
-### Trên, dưới, trong, ngoài
-- Ở trên | tren
-- Ở dưới | duoi
-- Ở trong | trong
-- Ở ngoài | ngoai
+### Giữa, trên, dưới, trong, ngoài
+- Đô Rê Mon ở giữa | kb-giua | Ở giữa đâu?
+- Đô Rê Mon, ở trên bàn | kb-tren | Ở trên đâu?
+- Nô Bi Ta, ở dưới giường | kb-duoi | Ở dưới đâu?
+- Nô Bi Ta, ở trong nhà | kb-trong | Ở trong đâu?
+- Đô Rê Mon, ở ngoài nhà | kb-ngoai | Ở ngoài đâu?
 
 ### Số đếm
 - Không | 0

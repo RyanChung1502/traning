@@ -62,6 +62,11 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .grid.wide{grid-template-columns:minmax(0,1fr)}
 .grid.wide .tile{min-height:0;padding:14px 10px}
 .grid.wide .pic.wide svg{max-width:330px}
+/* Scene pictures (people, table, bed, house): fill the card */
+.pic.full{width:100%;display:flex;justify-content:center}
+.pic.full svg{width:100%;max-width:220px}
+.pic.full img{display:block;width:auto;height:auto;max-width:100%;max-height:190px;border-radius:14px}
+.tile:has(.pic.full) .name{font-size:1.1rem;line-height:1.25}
 .quiz.wide .tile{min-height:0}
 .name{font-weight:800;font-size:1.3rem;text-align:center}
 .t1{--tc:var(--t1);--tb:var(--t1b)}.t2{--tc:var(--t2);--tb:var(--t2b)}.t3{--tc:var(--t3);--tb:var(--t3b)}
@@ -173,6 +178,113 @@ function inout(inside){
   return `<svg class="ud" viewBox="0 6 120 120" aria-hidden="true">${glow(x,y)}${FLOOR}${back}`+
     (inside?ball(x,y)+front:front+ball(x,y))+`</svg>`;
 }
+// ---------- People and scenes for "Giữa, trên, dưới, trong, ngoài" ----------
+// Full-body people (same drawing code and family as kids-play.html), drawn on one shared scale so size shows age.
+// o.h = height in the 120x120 box; o.kid = child proportions (bigger head); o.back = seen from behind.
+function fam(o){
+  const r=n=>Math.round(n*10)/10;
+  const skin=o.skin||'#f3c6a0',line='#2b2b2b',foot=116,H=o.h,top=foot-H,cx=60;
+  const hr=H*(o.kid?0.16:0.12);          // head radius
+  const hy=top+hr+(o.bun?hr*0.5:0);        // head centre (room for a bun on top)
+  const sh=hy+hr+H*0.02;                  // shoulders
+  const hip=top+H*(o.kid?0.66:0.62);
+  const tw=H*(o.kid?0.19:0.165);            // half torso width
+  const legW=tw*0.66,gap=tw*0.14,armW=tw*0.4;
+  const hc=o.hc,p=[];
+  // long hair / bun behind the head
+  if(o.hair==='long')p.push(`<path d="M${r(cx-hr*1.15)} ${r(hy)} C${r(cx-hr*1.3)} ${r(hy-hr*1.5)} ${r(cx+hr*1.3)} ${r(hy-hr*1.5)} ${r(cx+hr*1.15)} ${r(hy)} L${r(cx+hr*1.25)} ${r(sh+H*0.13)} Q${cx} ${r(sh+H*0.17)} ${r(cx-hr*1.25)} ${r(sh+H*0.13)} Z" fill="${hc}"/>`);
+  if(o.hair==='pigtails'){[-1,1].forEach(d=>p.push(`<ellipse cx="${r(cx+d*hr*1.15)}" cy="${r(hy+hr*0.55)}" rx="${r(hr*0.42)}" ry="${r(hr*0.8)}" fill="${hc}"/>`))}
+  if(o.bun)p.push(`<circle cx="${cx}" cy="${r(hy-hr*1.05)}" r="${r(hr*0.55)}" fill="${hc}"/>`);
+  // legs (trousers, or skin under a dress) and shoes
+  const legTop=o.dress?hip:hip-2, legFill=o.dress?skin:(o.pants||skin);
+  [-1,1].forEach(d=>{
+    const x=d<0?cx-gap/2-legW:cx+gap/2;
+    p.push(`<rect x="${r(x)}" y="${r(legTop)}" width="${r(legW)}" height="${r(foot-3-legTop)}" rx="${r(legW*0.35)}" fill="${legFill}"/>`);
+    if(o.shorts)p.push(`<rect x="${r(x-0.5)}" y="${r(legTop)}" width="${r(legW+1)}" height="${r((foot-legTop)*0.42)}" rx="2" fill="${o.shorts}"/>`);
+    p.push(`<ellipse cx="${r(x+legW/2+d*1.5)}" cy="${r(foot-2)}" rx="${r(legW*0.75)}" ry="${r(H*0.025+1)}" fill="${o.shoes||'#3a3a3a'}"/>`);
+  });
+  // arms with sleeves, hands
+  const armEnd=hip+H*0.07;
+  [-1,1].forEach(d=>{
+    const x=d<0?cx-tw-armW+1:cx+tw-1;
+    p.push(`<rect x="${r(x)}" y="${r(sh+1)}" width="${r(armW)}" height="${r(armEnd-sh)}" rx="${r(armW/2)}" fill="${skin}"/>`);
+    p.push(`<rect x="${r(x)}" y="${r(sh+1)}" width="${r(armW)}" height="${r((armEnd-sh)*(o.longSleeve?0.85:0.45))}" rx="${r(armW/2)}" fill="${o.top}"/>`);
+  });
+  // body: shirt, or a dress that flares out
+  if(o.dress)p.push(`<path d="M${r(cx-tw)} ${r(sh+3)} Q${r(cx-tw)} ${r(sh)} ${r(cx-tw+4)} ${r(sh)} L${r(cx+tw-4)} ${r(sh)} Q${r(cx+tw)} ${r(sh)} ${r(cx+tw)} ${r(sh+3)} L${r(cx+tw*1.45)} ${r(hip+H*0.17)} Q${cx} ${r(hip+H*0.21)} ${r(cx-tw*1.45)} ${r(hip+H*0.17)} Z" fill="${o.top}"/>`);
+  else p.push(`<path d="M${r(cx-tw)} ${r(sh+4)} Q${r(cx-tw)} ${r(sh)} ${r(cx-tw+5)} ${r(sh)} L${r(cx+tw-5)} ${r(sh)} Q${r(cx+tw)} ${r(sh)} ${r(cx+tw)} ${r(sh+4)} L${r(cx+tw)} ${r(hip+1)} L${r(cx-tw)} ${r(hip+1)} Z" fill="${o.top}"/>`);
+  // neck, ears, head
+  p.push(`<rect x="${r(cx-hr*0.32)}" y="${r(hy+hr*0.7)}" width="${r(hr*0.64)}" height="${r(sh-hy-hr*0.6)}" fill="${skin}"/>`);
+  if(o.hair!=='long')[-1,1].forEach(d=>p.push(`<circle cx="${r(cx+d*hr*0.98)}" cy="${r(hy+hr*0.1)}" r="${r(hr*0.22)}" fill="${skin}"/>`));
+  p.push(`<circle cx="${cx}" cy="${r(hy)}" r="${r(hr)}" fill="${skin}"/>`);
+  // back view: hair over the back of the head, and no face
+  if(o.back){p.push(`<path d="M${r(cx-hr*1.03)} ${r(hy+hr*0.4)} C${r(cx-hr*1.15)} ${r(hy-hr*1.42)} ${r(cx+hr*1.15)} ${r(hy-hr*1.42)} ${r(cx+hr*1.03)} ${r(hy+hr*0.4)} Q${cx} ${r(hy+hr*0.75)} ${r(cx-hr*1.03)} ${r(hy+hr*0.4)} Z" fill="${hc}"/>`);
+    return `<svg class="fig" viewBox="18 4 84 114" aria-hidden="true">${p.join('')}</svg>`}
+  // front hair
+  if(o.hair==='short'||o.hair==='boy')p.push(`<path d="M${r(cx-hr*1.02)} ${r(hy-hr*0.05)} C${r(cx-hr*1.1)} ${r(hy-hr*1.35)} ${r(cx+hr*1.1)} ${r(hy-hr*1.35)} ${r(cx+hr*1.02)} ${r(hy-hr*0.05)} C${r(cx+hr*0.6)} ${r(hy-hr*0.6)} ${r(cx-hr*0.6)} ${r(hy-hr*0.6)} ${r(cx-hr*1.02)} ${r(hy-hr*0.05)} Z" fill="${hc}"/>`);
+  if(o.hair==='boy')p.push(`<path d="M${r(cx-hr*0.1)} ${r(hy-hr*0.95)} q${r(hr*0.2)} ${r(-hr*0.6)} ${r(hr*0.7)} ${r(-hr*0.45)}" stroke="${hc}" stroke-width="${r(hr*0.22)}" fill="none" stroke-linecap="round"/>`);
+  if(o.hair==='long'||o.hair==='pigtails'||o.bun)p.push(`<path d="M${r(cx-hr*1.04)} ${r(hy+hr*0.1)} C${r(cx-hr*1.1)} ${r(hy-hr*1.35)} ${r(cx+hr*1.1)} ${r(hy-hr*1.35)} ${r(cx+hr*1.04)} ${r(hy+hr*0.1)} C${r(cx+hr*0.8)} ${r(hy-hr*0.45)} ${r(cx+hr*0.2)} ${r(hy-hr*0.6)} ${cx} ${r(hy-hr*0.4)} C${r(cx-hr*0.2)} ${r(hy-hr*0.6)} ${r(cx-hr*0.8)} ${r(hy-hr*0.45)} ${r(cx-hr*1.04)} ${r(hy+hr*0.1)} Z" fill="${hc}"/>`);
+  if(o.hair==='bald')[-1,1].forEach(d=>p.push(`<path d="M${r(cx+d*hr*0.95)} ${r(hy+hr*0.25)} Q${r(cx+d*hr*1.12)} ${r(hy-hr*0.45)} ${r(cx+d*hr*0.6)} ${r(hy-hr*0.78)}" stroke="${hc}" stroke-width="${r(hr*0.3)}" fill="none" stroke-linecap="round"/>`));
+  if(o.bow)p.push(`<path d="M${r(cx+hr*0.55)} ${r(hy-hr*0.85)} l${r(hr*0.5)} ${r(-hr*0.3)} v${r(hr*0.6)} z M${r(cx+hr*0.55)} ${r(hy-hr*0.85)} l${r(-hr*0.5)} ${r(-hr*0.3)} v${r(hr*0.6)} z" fill="#ff4f93"/>`);
+  // face
+  const ey=hy+hr*0.12,ex=hr*0.38,er=Math.max(1.1,hr*0.12);
+  [-1,1].forEach(d=>p.push(`<circle cx="${r(cx+d*ex)}" cy="${r(ey)}" r="${r(er)}" fill="${line}"/>`));
+  [-1,1].forEach(d=>p.push(`<circle cx="${r(cx+d*hr*0.6)}" cy="${r(hy+hr*0.45)}" r="${r(hr*0.17)}" fill="#ff8fa3" opacity=".45"/>`));
+  if(o.mustache)p.push(`<path d="M${r(cx-hr*0.42)} ${r(hy+hr*0.5)} Q${cx} ${r(hy+hr*0.28)} ${r(cx+hr*0.42)} ${r(hy+hr*0.5)} Q${cx} ${r(hy+hr*0.42)} ${r(cx-hr*0.42)} ${r(hy+hr*0.5)} Z" fill="${o.mustache}" stroke="${o.mustache}" stroke-width="${r(hr*0.12)}" stroke-linejoin="round"/>`);
+  p.push(`<path d="M${r(cx-hr*0.28)} ${r(hy+hr*0.55)} Q${cx} ${r(hy+hr*0.8)} ${r(cx+hr*0.28)} ${r(hy+hr*0.55)}" stroke="${line}" stroke-width="${r(Math.max(1,hr*0.09))}" fill="none" stroke-linecap="round"/>`);
+  if(o.wrinkles)p.push(`<path d="M${r(cx-hr*0.4)} ${r(hy-hr*0.45)} h${r(hr*0.8)} M${r(cx-hr*0.3)} ${r(hy-hr*0.3)} h${r(hr*0.6)}" stroke="#c9906a" stroke-width="${r(hr*0.07)}" stroke-linecap="round"/>`);
+  if(o.glasses)p.push(`<g fill="none" stroke="${line}" stroke-width="${r(hr*0.08)}"><circle cx="${r(cx-ex)}" cy="${r(ey)}" r="${r(hr*0.27)}"/><circle cx="${r(cx+ex)}" cy="${r(ey)}" r="${r(hr*0.27)}"/><path d="M${r(cx-ex+hr*0.27)} ${r(ey)} H${r(cx+ex-hr*0.27)}"/></g>`);
+  // walking stick
+  if(o.cane){const hx=cx+tw+armW/2,hyy=armEnd;p.push(`<path d="M${r(hx+3)} ${r(foot-1)} L${r(hx+1)} ${r(hyy-2)} q0 -5 -5 -4" stroke="#8a5a2b" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="${r(hx-0.5)}" cy="${r(hyy-0.5)}" r="${r(armW*0.55)}" fill="${skin}"/>`)}
+  return `<svg class="fig" viewBox="18 4 84 114" aria-hidden="true">${p.join('')}</svg>`;
+}
+const FAM={
+  bo:{h:108,hair:'short',hc:'#2b1d14',top:'#3f7fd9',pants:'#2f3e5c'},
+  me:{h:102,hair:'long',hc:'#2b1d14',top:'#ef6fa0',dress:true,shoes:'#b0406a'},
+  khoi:{h:60,kid:true,hair:'boy',hc:'#2b1d14',top:'#43b05c',shorts:'#2f6fb0',shoes:'#3a3a3a'}
+};
+// Put a person inside a scene: centre x, feet at footY, s = scene pixels per unit of the 120 box
+function place(svg,cx,footY,s){
+  const r=n=>Math.round(n*10)/10;
+  return svg.replace('<svg class="fig" viewBox="18 4 84 114" aria-hidden="true">',
+    `<svg x="${r(cx-42*s)}" y="${r(footY-112*s)}" width="${r(84*s)}" height="${r(114*s)}" viewBox="18 4 84 114">`);
+}
+const SCN=b=>`<svg class="scene" viewBox="0 0 160 120" aria-hidden="true">${b}</svg>`;
+const halo=(cx,cy,rx,ry)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry||rx}" fill="#ffd54f" opacity=".55"/>`;
+const GROUND=`<rect x="2" y="113" width="156" height="5" rx="2.5" fill="#8f899c" opacity=".45"/>`;
+// Giữa: Khôi stands between Bố and Mẹ
+const S_GIUA=SCN(halo(80,86,27,33)+GROUND+
+  place(fam(FAM.bo),30,114,.965)+place(fam(FAM.me),130,114,.965)+place(fam(FAM.khoi),80,114,.965));
+// Trên: a book lying on a table
+const TABLE=`<rect x="26" y="66" width="7" height="47" rx="2.5" fill="#8a5a2b"/><rect x="127" y="66" width="7" height="47" rx="2.5" fill="#8a5a2b"/>`+
+  `<rect x="24" y="66" width="112" height="7" fill="#9c6a37"/><rect x="16" y="58" width="128" height="9" rx="3" fill="#b98a5a"/><rect x="16" y="58" width="128" height="3" rx="1.5" fill="#d9ad7c"/>`;
+const BOOK=`<rect x="50" y="54" width="60" height="4" rx="1" fill="#155a9c"/>`+
+  `<rect x="52" y="47" width="56" height="8" fill="#fbfaf4"/><path d="M53 49.5 H107 M53 52.5 H107" stroke="#d6d2c4" stroke-width="1"/>`+
+  `<path d="M50 48 L110 48 L102 37 L58 37 Z" fill="#1e88e5" stroke="#155a9c" stroke-width="1.5" stroke-linejoin="round"/>`+
+  `<path d="M68 40.5 L92 40.5 L94 44.5 L66 44.5 Z" fill="#fff" opacity=".75"/><path d="M50 48 L58 37" stroke="#0f4a85" stroke-width="3" stroke-linecap="round"/>`;
+const S_TREN=SCN(halo(80,44,40,20)+GROUND+TABLE+BOOK);
+// Dưới: a toy car under the bed
+const BED=`<rect x="10" y="30" width="11" height="83" rx="4" fill="#9c6a37"/><rect x="139" y="52" width="11" height="61" rx="4" fill="#9c6a37"/>`+
+  `<rect x="20" y="64" width="120" height="9" fill="#b98a5a"/>`+
+  `<rect x="20" y="51" width="120" height="14" rx="4" fill="#f4f1ea"/>`+
+  `<ellipse cx="38" cy="49" rx="15" ry="7" fill="#ffffff" stroke="#d8d3c8" stroke-width="1.5"/>`+
+  `<path d="M58 44 Q100 40 140 46 L140 66 Q100 70 56 66 Q52 56 58 44 Z" fill="#7e57c2"/><path d="M70 50 h8 M90 48 h8 M110 49 h8 M80 58 h8 M100 57 h8 M120 58 h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".55"/>`+
+  `<rect x="21" y="73" width="118" height="40" fill="#000" opacity=".12"/>`;
+const CAR=`<path d="M60 104 V95 Q60 92 63 92 H70 L75 83 Q76 81 79 81 H89 Q92 81 93 83 L98 92 H99 Q102 92 102 95 V104 Z" fill="#e53935" stroke="#a61f1c" stroke-width="1.5" stroke-linejoin="round"/>`+
+  `<path d="M73 92 L77 85 H83 V92 Z M86 92 V85 H90 L95 92 Z" fill="#bfe3f7"/><rect x="62" y="96" width="5" height="3" rx="1" fill="#ffd54f"/>`+
+  `<circle cx="70" cy="105" r="6" fill="#2b2b2b"/><circle cx="70" cy="105" r="2.4" fill="#bbb"/><circle cx="93" cy="105" r="6" fill="#2b2b2b"/><circle cx="93" cy="105" r="2.4" fill="#bbb"/>`;
+const S_DUOI=SCN(GROUND+BED+halo(81,96,28,19)+CAR);
+// Vào / ra: the same house with an open door; Khôi walks in (seen from behind) or walks out (facing us)
+const HOUSE=`<rect x="14" y="52" width="88" height="62" fill="#ffe7bd" stroke="#d9b98a" stroke-width="1.5"/>`+
+  `<path d="M5 56 L58 15 L111 56 Z" fill="#d84b3a" stroke="#a8352a" stroke-width="2" stroke-linejoin="round"/>`+
+  `<rect x="74" y="64" width="20" height="18" fill="#bfe3f7" stroke="#8a5a2b" stroke-width="2"/><path d="M84 64 V82 M74 73 H94" stroke="#8a5a2b" stroke-width="1.5"/>`+
+  `<rect x="30" y="64" width="30" height="50" fill="#4a3424"/><rect x="30" y="64" width="30" height="50" fill="none" stroke="#8a5a2b" stroke-width="2.5"/>`+
+  `<path d="M30 64 L19 60 L19 117 L30 114 Z" fill="#a8743f" stroke="#7a4f26" stroke-width="1.5" stroke-linejoin="round"/><circle cx="22" cy="90" r="1.6" fill="#ffd54f"/>`;
+const ARROW=(x1,x2,y)=>{const d=x2>x1?1:-1;
+  return `<path d="M${x1} ${y} H${x2-d*7}" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M${x2} ${y} l${-d*11} -8 v16 z" fill="#fff" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`+
+    `<path d="M${x1} ${y} H${x2-d*7}" stroke="#2e9d4f" stroke-width="5" stroke-linecap="round"/><path d="M${x2} ${y} l${-d*11} -8 v16 z" fill="#2e9d4f"/>`};
+const S_VAO=SCN(`<rect x="2" y="113" width="156" height="6" rx="3" fill="#7cb342"/>`+HOUSE+halo(45,92,16,22)+place(fam({...FAM.khoi,back:true}),45,113,.667)+ARROW(98,64,94));
+const S_RA=SCN(`<rect x="2" y="113" width="156" height="6" rx="3" fill="#7cb342"/>`+HOUSE+halo(128,88,22,28)+place(fam(FAM.khoi),128,114,.8)+ARROW(64,104,96));
 // A paint blob for a colors topic; the outline follows the text color so white and black still show
 function blob(c){
   return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 C88 8 110 28 108 56 C106 84 92 110 62 108 C32 106 10 90 12 60 C14 32 32 12 60 10 Z" fill="${c}" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/>`+
@@ -182,15 +294,22 @@ function blob(c){
 // The words come from current/kids-big.md: "### Topic" headings, then "- Name | picture" lines.
 // Name = what the voice says (max 4-5 words). Picture = emoji, colour code, a number, or a drawing name below.
 // Lines moved to old/ or future/ keep their picture, because every drawing stays here.
-const PICS={trai:row(0),giua:row(1),phai:row(2),tren:updown(true),duoi:updown(false),trong:inout(true),ngoai:inout(false)};
+const PICS={trai:row(0),giua:row(1),phai:row(2),tren:updown(true),duoi:updown(false),trong:inout(true),ngoai:inout(false),
+  'khoi-giua':S_GIUA,'sach-tren-ban':S_TREN,'do-choi-duoi-giuong':S_DUOI,'vao-trong-nha':S_VAO,'ra-ngoai-nha':S_RA};
+// Scene pictures: fill the card
 // Wide pictures (a row of things): one card per line, full width
 const WIDE=new Set(['trai','giua','phai']);
+// Ryan's own pictures, cut from his 5-panel image (files in listen/img; no word labels, so the quiz gives nothing away)
+const PHOTOS={'kb-giua':'img/kb-giua.webp','kb-tren':'img/kb-tren.webp','kb-duoi':'img/kb-duoi.webp','kb-trong':'img/kb-trong.webp','kb-ngoai':'img/kb-ngoai.webp'};
+const SCENE=new Set(['khoi-giua','sach-tren-ban','do-choi-duoi-giuong','vao-trong-nha','ra-ngoai-nha',...Object.keys(PHOTOS)]);
 // Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
-const STYLE={'Trái, phải, giữa':{icon:'giua',t:4},'Trên, dưới, trong, ngoài':{icon:'trong',t:5},'Số đếm':{icon:'🔢',t:3}};
+const STYLE={'Trái, phải, giữa':{icon:'giua',t:4},'Trên, dưới, trong, ngoài':{icon:'trong',t:5},'Số đếm':{icon:'🔢',t:3},
+  'Giữa, trên, dưới, trong, ngoài':{icon:'kb-giua',t:5}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function picOf(spec){
   if(/^#[0-9a-f]{3,8}$/i.test(spec))return blob(spec);
+  if(PHOTOS[spec])return `<img src="${PHOTOS[spec]}" alt="">`;
   if(PICS[spec])return PICS[spec];
   return esc(spec);  // emoji
 }
@@ -199,11 +318,12 @@ function parseTopics(md){
   md.split('\n').forEach(line=>{
     const h=line.match(/^###\s+(.+?)\s*$/);
     if(h){const st=STYLE[h[1]]||{};cur={name:h[1],id:slug(h[1]),icon:st.icon,t:st.t||topics.length%6+1,items:[]};topics.push(cur);return}
-    const m=line.match(/^[-*]\s+(.+?)\s*\|\s*(\S+)\s*$/);
+    // optional third part = the quiz question, e.g. "- Đi vào trong nhà | vao-trong-nha | Ở trong đâu?"
+    const m=line.match(/^[-*]\s+(.+?)\s*\|\s*(\S+)\s*(?:\|\s*(.+?)\s*)?$/);
     if(!m||!cur)return;
-    const label=m[1],spec=m[2];
-    if(/^\d+$/.test(spec))cur.items.push({digit:spec,label:label.toLowerCase(),say:label,ask:'Số '+label.toLowerCase()+' đâu?'});
-    else cur.items.push({spec,pic:picOf(spec),wide:WIDE.has(spec),label,say:label,ask:label+' đâu?'});
+    const label=m[1],spec=m[2],q=m[3];
+    if(/^\d+$/.test(spec))cur.items.push({digit:spec,label:label.toLowerCase(),say:label,ask:q||'Số '+label.toLowerCase()+' đâu?'});
+    else cur.items.push({spec,pic:picOf(spec),wide:WIDE.has(spec),full:SCENE.has(spec),label,say:label,ask:q||label+' đâu?'});
   });
   return topics.filter(t=>t.items.length).map(t=>{
     t.numbers=t.items.every(i=>i.digit);
@@ -302,7 +422,7 @@ function burst(el){
 
 // ---------- Screens ----------
 const view=document.getElementById('view');
-const picHtml=it=>it.digit?`<span class="digit">${it.digit}</span>`:`<span class="pic${it.wide?' wide':''}">${it.pic}</span>`;
+const picHtml=it=>it.digit?`<span class="digit">${it.digit}</span>`:`<span class="pic${it.wide?' wide':''}${it.full?' full':''}">${it.pic}</span>`;
 let quizRun=0;
 function topBar(title,backHash,extra){
   return `<div class="top"><button class="back" data-go="${backHash}">← Về</button><h2>${esc(title)}</h2>${extra||''}</div>`;
@@ -317,7 +437,7 @@ function bindBack(){view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>
 
 function showHome(){
   view.innerHTML=`<div class="head"><h1>Bé học giỏi</h1><button class="reload" id="reload" aria-label="Tải lại trang">↻ Tải lại</button></div><p class="sub">Chạm vào hình để nghe.</p><div class="grid">`+
-    TOPICS.map(t=>`<button class="tile t${t.t}" data-id="${t.id}" aria-label="${esc(t.name)}"><span class="pic${WIDE.has(t.icon)?' wide':''}">${picOf(t.icon)}</span><span class="name">${esc(t.name)}</span></button>`).join('')+`</div>`;
+    TOPICS.map(t=>`<button class="tile t${t.t}" data-id="${t.id}" aria-label="${esc(t.name)}"><span class="pic${WIDE.has(t.icon)?' wide':''}${SCENE.has(t.icon)?' full':''}">${picOf(t.icon)}</span><span class="name">${esc(t.name)}</span></button>`).join('')+`</div>`;
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=BY_ID[b.dataset.id];popEl(b);speak(t.name);setTimeout(()=>go('hoc/'+t.id),250)});
   // Load the newest version: a fresh address makes the phone skip its cached copy
   document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
