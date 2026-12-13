@@ -201,3 +201,11 @@ Extra syllable:
 
 - **Something + get + V3** → it was done, no one named → "My PR got merged." / "The PHI gets finished." / "He got promoted."
 - **Person + get + something + V3** → it was done, and this person arranged it → "I got my PR merged." / "I'll get it merged before lunch."
+
+## for: five common uses
+
+- **Who it affects** → "That's a blocker for me." / "It's hard for me." (not a benefit, just who it touches)
+- **Who gets it** → "I have a message for the team."
+- **Purpose** → "Let's go for lunch." / "We use this tool for testing."
+- **How long** → "I'll be away for two weeks."
+- **The reason, after thanks / sorry** → "Thanks for your help." / "Sorry for the delay."
