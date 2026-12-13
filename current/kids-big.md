@@ -12,7 +12,7 @@ Trang [kids-big.html](../listen/kids-big.html) chỉ đọc file này.
 - Bé thuộc rồi → chuyển dòng sang [old-kids-big.md](../old/old-kids-big.md).
 - Muốn học thêm → lấy dòng từ [future-kids-big.md](../future/future-kids-big.md).
 
-### Giữa, trên, dưới, trong, ngoài
+### Vị trí
 - Đô Rê Mon ở giữa | kb-giua | Ở giữa đâu?
 - Đô Rê Mon, ở trên bàn | kb-tren | Ở trên đâu?
 - Nô Bi Ta, ở dưới giường | kb-duoi | Ở dưới đâu?

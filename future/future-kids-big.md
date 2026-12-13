@@ -17,7 +17,7 @@ Cách ghi giống file đang học: `- Tên | hình`.
 
 ### Số đếm
 
-### Giữa, trên, dưới, trong, ngoài
+### Vị trí
 - Em Khôi ở giữa | khoi-giua | Ở giữa đâu?
 - Quyển sách ở trên bàn | sach-tren-ban | Ở trên đâu?
 - Đồ chơi dưới gầm giường | do-choi-duoi-giuong | Ở dưới đâu?
