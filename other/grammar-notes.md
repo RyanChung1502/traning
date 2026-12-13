@@ -197,7 +197,7 @@ Extra syllable:
 - "Please book your speaking test. If you don't book by 6pm, ..." (everyone knows what to book)
 - Same in everyday talk → "Did you book?" / "I'll call later." / "Don't forget!"
 
-## get + V3: it happened vs I made it happen
+## get + V3 (both are passive: someone else does the action)
 
-- **Something + get + V3** = it happened to the thing (like be + V3, more casual) → "My PR got merged." / "The PHI gets finished." / "He got promoted."
-- **Person + get + something + V3** = the person made it happen → "I got my PR merged." / "I'll get it merged before lunch."
+- **Something + get + V3** → it was done, no one named → "My PR got merged." / "The PHI gets finished." / "He got promoted."
+- **Person + get + something + V3** → it was done, and this person arranged it → "I got my PR merged." / "I'll get it merged before lunch."
