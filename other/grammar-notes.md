@@ -190,3 +190,9 @@ Extra syllable:
 ## Days of the week: habit, plan, past
 
 - Habit → "I play badminton on Tuesdays." · Plan → "I'm playing badminton this Tuesday." · Past → "I played badminton on Tuesday." (the most recent one) / "I played Tuesday last week."
+
+## Drop what everyone already understands
+
+- "Can you get this PR merged in?" → "I'll get it merged." (everyone knows it goes into the main branch)
+- "Please book your speaking test. If you don't book by 6pm, ..." (everyone knows what to book)
+- Same in everyday talk → "Did you book?" / "I'll call later." / "Don't forget!"
