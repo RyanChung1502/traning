@@ -196,3 +196,8 @@ Extra syllable:
 - "Can you get this PR merged in?" → "I'll get it merged." (everyone knows it goes into the main branch)
 - "Please book your speaking test. If you don't book by 6pm, ..." (everyone knows what to book)
 - Same in everyday talk → "Did you book?" / "I'll call later." / "Don't forget!"
+
+## get + V3: it happened vs I made it happen
+
+- **Something + get + V3** = it happened to the thing (like be + V3, more casual) → "My PR got merged." / "The PHI gets finished." / "He got promoted."
+- **Person + get + something + V3** = the person made it happen → "I got my PR merged." / "I'll get it merged before lunch."
