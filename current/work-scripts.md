@@ -7,7 +7,7 @@
 - I've also changed how I plan. Instead of spending all of Monday on planning, now I plan a little every day, whenever I have time. What do you think? Is there anything I should improve?
 - When I work on PHI, I use AI to explain the parts I don't understand. It helps me learn the architecture much faster. Do you think this is a good way to learn the product?
 - One lesson I've learnt is, the AI tends to over-engineer, so I need to stop it sooner. Now I set a clear target myself before I accept any improvement it suggests. For minor edge cases and extra findings, I either ignore them or create tickets for a later version. Do you think that would work?
-- I'm also taking an English class to improve my spoken English. Thank you for being patient with me. My goal is to go up one or two levels before you visit next year.
+- I'm also taking an English class to improve my spoken English. Thank you for being patient with me. My goal is to go up one level before you visit next year.
 - Thanks, that's really helpful. I'll try this and let you know how it goes.
 
 ### Speaking Test: Questions for the Examiner
