@@ -42,3 +42,4 @@
 - Them: "Can you get this PR merged in before lunch your time?" → Me: "Sure, I'll get it merged before lunch." → Or: "Sure, will do!"
 - "Thanks, work topics sound great! I just hope the next test won't be about astronomy again."
 - Them: "Guess who's back?" → Me: "He must have heard about our all-night team-building drinks and wants to join again!"
+- "Thanks, the new topics are much better! But today's audio was a bit harder to hear than before."
