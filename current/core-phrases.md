@@ -41,3 +41,4 @@
 - Them: "This task needs to be done by Friday." → Me: "That's a hard one, but we'll do our best." → Or: "That's a hard one. Good luck to whoever picks it up!"
 - Them: "Can you get this PR merged in before lunch your time?" → Me: "Sure, I'll get it merged before lunch." → Or: "Sure, will do!"
 - "Thanks, work topics sound great! I just hope the next test won't be about astronomy again."
+- Them: "Guess who's back?" → Me: "He must have heard about our all-night team-building drinks and wants to join again!"
