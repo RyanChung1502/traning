@@ -30,7 +30,7 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 - Quả nho | 🍇
 - Dưa hấu | 🍉
 - Quả dâu | 🍓
-- Quả xoài | xoai
+- Quả xoài | 🥭
 - Quả lê | 🍐
 
 ### Màu sắc

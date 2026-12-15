@@ -56,6 +56,7 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .pic{font-size:clamp(56px,17vw,78px);line-height:1;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .pic svg{display:block;width:clamp(84px,25vw,110px);height:auto}
 .pic svg.fig{width:clamp(80px,24vw,100px)}
+.pic img.emo{display:block;width:1.15em;height:1.15em}
 .pic img.photo{display:block;width:clamp(100px,30vw,132px);aspect-ratio:1;height:auto;object-fit:cover;border-radius:18px}
 .pic .collage{display:grid;grid-template-columns:1fr 1fr;gap:3px;width:clamp(100px,30vw,132px);border-radius:18px;overflow:hidden}
 .pic .collage img{display:block;width:100%;aspect-ratio:1;height:auto;object-fit:cover}
@@ -369,6 +370,23 @@ function photoSrc(k){
   return PHOTOS[k]||'';
 }
 const COLLAGES={'ca-nha':{keys:['bo','me','chi-thu','em-khoi'],fallback:'👨‍👩‍👧‍👦'},'anh-chi':{keys:['anh-binh','chi-thao'],fallback:'ba-ngoai'}};
+// Emoji shown in another color: the phone's own picture, with its red and orange parts made yellow
+// (green leaves stay green). 🥭 is red-green on most phones; the kids know mangoes as yellow.
+const RECOLOR={'🥭':'yellow'};
+const recolored={};
+function recolorEmoji(e){
+  if(recolored[e])return recolored[e];
+  try{
+    const n=160,c=document.createElement('canvas');c.width=c.height=n;
+    const g=c.getContext('2d');
+    g.font=`${n*.8}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    g.textAlign='center';g.textBaseline='middle';g.fillText(e,n/2,n*.55);
+    const im=g.getImageData(0,0,n,n),d=im.data;
+    for(let i=0;i<d.length;i+=4){const r=d[i],gr=d[i+1];if(r>gr)d[i+1]=Math.min(255,gr+(r-gr)*.85)}
+    g.putImageData(im,0,0);
+    return recolored[e]=`<img class="emo" src="${c.toDataURL()}" alt="">`;
+  }catch(err){return esc(e)}  // no canvas: the plain emoji is better than nothing
+}
 function picOf(spec){
   if(/^#[0-9a-f]{3,8}$/i.test(spec))return blob(spec);
   // A real photo added on the parent page (kids-play-setup.html); kept only on this phone, never uploaded
@@ -383,6 +401,7 @@ function picOf(spec){
   // A drawing name this copy of the page doesn't know: the phone kept an old page with a new word list.
   // Never show the name as text; the page reloads itself once to get the new drawings.
   if(/^[a-z0-9-]+$/i.test(spec)){missingPic=true;return ''}
+  if(RECOLOR[spec])return recolorEmoji(spec);
   return esc(spec);  // emoji
 }
 function parseTopics(md){
