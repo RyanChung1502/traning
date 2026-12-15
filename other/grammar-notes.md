@@ -7,6 +7,7 @@
 | Voiceless: p, k, f, th, s, sh, ch, x, t | /s/ → that's, it's, what's | /t/ → worked, asked, fixed |
 | Voiced: vowels, b, g, l, m, n, v, z, d | /z/ → how's, he's, there's | /d/ → played, called, planned |
 
+Voiceless, easy to remember: **P**é **K**hôi **Ph**ải **Th**ế, **S**, **Sh** **Ch**o **X**ong **T**hôi (p, k, f, th, s, sh, ch, x, t)
 Voiced, easy to remember: **B**à **G**ià **L**ái **M**áy **N**ổ **V**ề **Z**ồi **Đ**ây (b, g, l, m, n, v, z, d)
 
 Extra syllable:
