@@ -8,7 +8,7 @@
 | Voiced: vowels, b, g, l, m, n, v, z, d | /z/ → how's, he's, there's | /d/ → played, called, planned |
 
 Easy to remember:
-- Voiceless: **P**é **K**hôi **Ph**ải **Th**ế, **S** **Sh** **Ch**o **X**ong **T**hôi (p, k, f, th, s, sh, ch, x, t)
+- Voiceless: **P**é **K**hôi **F**ải **Th**ế, **S**ì **Sh**ì **Ch**út **X**ong **T**hôi (p, k, f, th, s, sh, ch, x, t)
 - Voiced: **B**à **G**ià **L**ái **M**áy **N**ổ **V**ề **Z**ồi **Đ**ây (b, g, l, m, n, v, z, d)
 
 Extra syllable:
