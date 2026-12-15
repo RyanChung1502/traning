@@ -35,12 +35,6 @@ Extra syllable:
 - next / last / this / every / the next → next week, last Friday, this morning, the next day
 - home, here, there, abroad → "I'm going home." / "She works abroad." (staying → "I'm at home today.")
 
-## both / all go before "the"
-
-- **on both sides** of the street
-- **all the people** → a specific group: "All the people in the meeting agreed."
-- **all people** → people in general: "All people need sleep."
-
 ## take a road (not drive / choose)
 
 - **take** + road / route / way = use that way to get somewhere → take a different road, take the highway, take a shortcut, take the bus
@@ -68,12 +62,6 @@ Extra syllable:
 - Three things → "One is design and planning. Another is my spoken English. And the third is leadership."
 - More than three → keep using "another", then finish with "and the last one is..."
 - "The other" = the only one left → use it when there are exactly two
-
-## It takes (someone) + time + to + verb
-
-- Full form → "It takes me 45 minutes to get to work."
-- When the person and the action are clear, keep it short → "It takes about 45 minutes."
-- "It" is the subject; "me" is the person who spends the time
 
 ## X, not Y (contrast with matching parts)
 
@@ -116,11 +104,6 @@ Extra syllable:
 - **Now** → these days / nowadays + present: "These days, we just send a message in seconds."
 - **Comparing** → much / a lot + comparative: "much easier", "a lot faster"
 
-## Calling people by name
-
-- In English, call your teacher, lead, or colleague by their name → "See you next week, Sarah!" / "Thanks, Mark!"
-- Don't know the name, or it feels too direct? Just leave it out → "See you next week!"
-
 ## talk to / talk with / talk about
 
 - **to** → the person you're talking to (the default) → "I'll talk to my lead."
@@ -151,12 +134,6 @@ Extra syllable:
 - **for your reference** = something to look at or use later, usually a file or link → "I've attached the design doc for your reference."
 - **as far as I know** = true based on what I know, but not 100% sure → "As far as I know, the client is happy with the demo."
 - No need to repeat the verb just mentioned → "Just so you know, we've already done that." / "Just so you know, we already did."
-
-## but vs however
-
-- **but** = everyday, for speech and chat; joins two parts of one sentence → "I was busy, but I'm sure you had fun."
-- **however** = more formal, for emails, reports, presentations; starts a new sentence + comma → "The demo went well. However, we still need to fix a few bugs."
-- In conversation and chat → but
 
 ## Dates
 

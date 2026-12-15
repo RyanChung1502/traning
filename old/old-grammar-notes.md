@@ -105,3 +105,26 @@ No plural form → always singular verb (is / looks / has).
 - **was** = it's finished → "Thanks, that was really helpful!" (after a call)
 - **is** = still true now → "This doc is really helpful."
 - After something just happened, use **that**: "that was helpful"
+
+## Calling people by name
+
+- In English, call your teacher, lead, or colleague by their name → "See you next week, Sarah!" / "Thanks, Mark!"
+- Don't know the name, or it feels too direct? Just leave it out → "See you next week!"
+
+## It takes (someone) + time + to + verb
+
+- Full form → "It takes me 45 minutes to get to work."
+- When the person and the action are clear, keep it short → "It takes about 45 minutes."
+- "It" is the subject; "me" is the person who spends the time
+
+## both / all go before "the"
+
+- **on both sides** of the street
+- **all the people** → a specific group: "All the people in the meeting agreed."
+- **all people** → people in general: "All people need sleep."
+
+## but vs however
+
+- **but** = everyday, for speech and chat; joins two parts of one sentence → "I was busy, but I'm sure you had fun."
+- **however** = more formal, for emails, reports, presentations; starts a new sentence + comma → "The demo went well. However, we still need to fix a few bugs."
+- In conversation and chat → but
