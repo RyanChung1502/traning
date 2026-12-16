@@ -41,3 +41,6 @@
 ### Replying to My Lead
 - Got it, thanks!
 - That makes sense.
+
+### Leave Reminder
+- Just a reminder, I'm on leave tomorrow.
