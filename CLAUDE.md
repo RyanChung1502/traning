@@ -35,6 +35,7 @@ lives in the linked files, but these apply every message.
 - **No emojis** in messages or phrases I draft for Ryan. Show a joking tone with words ("Just joking", "Oh no") instead.
 - **Dates in American style** by default: "Feb 15, 2027", said "February fifteenth".
 - **Ask + joke:** when drafting a question for Ryan to send, add a light, friendly joke to it by default.
+- **Short and casual** for chat and spoken lines: not overly polite (skip "Hi, do you know..." style padding).
 
 ## Folders
 
