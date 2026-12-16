@@ -4,6 +4,8 @@ Trang [kids-big.html](../listen/kids-big.html) chỉ đọc file này.
 
 - Mỗi dòng: `- Tên | hình`. Tên là câu bé nghe (tối đa 4–5 chữ, câu dài thì thêm dấu phẩy để ngắt).
 - Có thể thêm phần thứ ba là câu đố: `- Tên | hình | câu đố` (không có thì đố "Tên đâu?").
+- Có thể thêm phần thứ tư là các hình để chọn, hình đúng đứng đầu: `- Tên | hình | câu đố | doremon xuka nobita chaien`.
+  Khi đố, hình của dòng hiện ở trên, bé chọn một trong các hình này (hình mặt: doremon, nobita, xuka, chaien, xeko).
 - Hình là emoji (🐓), mã màu (#e53935), con số (3), hoặc tên hình vẽ sẵn trong trang:
   kb-giua, kb-tren, kb-duoi, kb-trong, kb-ngoai (5 hình Ryan đưa, file trong listen/img);
   khoi-giua (Khôi đứng giữa bố và mẹ), sach-tren-ban, do-choi-duoi-giuong, vao-trong-nha, ra-ngoai-nha;
@@ -13,7 +15,7 @@ Trang [kids-big.html](../listen/kids-big.html) chỉ đọc file này.
 - Muốn học thêm → lấy dòng từ [future-kids-big.md](../future/future-kids-big.md).
 
 ### Vị trí
-- Đô Rê Mon ở giữa | kb-giua | Ở giữa đâu?
+- Đô Rê Mon ở giữa | kb-giua | Ai ở giữa? | doremon xuka nobita chaien
 - Đô Rê Mon, ở trên bàn | kb-tren | Ở trên đâu?
 - Nô Bi Ta, ở dưới giường | kb-duoi | Ở dưới đâu?
 - Nô Bi Ta, ở trong nhà | kb-trong | Ở trong đâu?

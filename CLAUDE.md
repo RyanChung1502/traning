@@ -84,7 +84,8 @@ follows the same rules as the kids play page, with
 [old/old-kids-big.md](old/old-kids-big.md) and
 [future/future-kids-big.md](future/future-kids-big.md). Left/right are from the
 child's point of view, looking at the screen. A line can have a third part, the
-quiz question (`- Name | picture | question`). It reuses the speed and voice saved
+quiz question (`- Name | picture | question`), and a fourth, the answer
+pictures with the right one first (`- Name | picture | question | doremon xuka nobita chaien`). It reuses the speed and voice saved
 by kids-play-setup.html. Never delete a line or a drawing. Then commit and push.
 
 ## Kids story page (Bé kể chuyện)

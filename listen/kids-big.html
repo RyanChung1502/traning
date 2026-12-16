@@ -93,6 +93,12 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .again{flex:none;border:2px solid var(--line);background:var(--bg);border-radius:999px;min-height:52px;padding:0 16px;font-weight:700}
 .quiz .tile{min-height:160px}
 .quiz .digit{font-size:4rem;font-weight:900;line-height:1}
+/* "Ai ở giữa?": the scene on top, faces to pick from below */
+.stage.one{padding:6px;margin-bottom:14px}
+.stage.one .pic.full img{max-height:min(30vh,200px)}
+.grid.quiz.who{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.quiz.who .tile{min-height:0;padding:6px 4px;border-radius:18px}
+.quiz.who .pic.full img{max-height:min(20vh,130px);border-radius:10px}
 /* Numbers quiz: 4 numbers in one row; a counting question shows its things above them */
 .grid.quiz.cnt{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .quiz.cnt .tile{min-height:100px;border-radius:20px;padding:6px 2px}
@@ -300,7 +306,9 @@ const PICS={trai:row(0),giua:row(1),phai:row(2),tren:updown(true),duoi:updown(fa
 // Wide pictures (a row of things): one card per line, full width
 const WIDE=new Set(['trai','giua','phai']);
 // Ryan's own pictures, cut from his 5-panel image (files in listen/img; no word labels, so the quiz gives nothing away)
-const PHOTOS={'kb-giua':'img/kb-giua.webp','kb-tren':'img/kb-tren.webp','kb-duoi':'img/kb-duoi.webp','kb-trong':'img/kb-trong.webp','kb-ngoai':'img/kb-ngoai.webp'};
+const PHOTOS={'kb-giua':'img/kb-giua.webp','kb-tren':'img/kb-tren.webp','kb-duoi':'img/kb-duoi.webp','kb-trong':'img/kb-trong.webp','kb-ngoai':'img/kb-ngoai.webp',
+  // Faces for "Ai ...?" questions (same pictures as Bé kể chuyện)
+  doremon:'img/doremon.webp',nobita:'img/nobita.webp',xuka:'img/xuka.webp',chaien:'img/chaien.webp',xeko:'img/xeko.webp'};
 const SCENE=new Set(['khoi-giua','sach-tren-ban','do-choi-duoi-giuong','vao-trong-nha','ra-ngoai-nha',...Object.keys(PHOTOS)]);
 // Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
 const STYLE={'Trái, phải, giữa':{icon:'giua',t:4},'Trên, dưới, trong, ngoài':{icon:'trong',t:5},'Số đếm':{icon:'🔢',t:3},
@@ -319,11 +327,14 @@ function parseTopics(md){
     const h=line.match(/^###\s+(.+?)\s*$/);
     if(h){const st=STYLE[h[1]]||{};cur={name:h[1],id:slug(h[1]),icon:st.icon,t:st.t||topics.length%6+1,items:[]};topics.push(cur);return}
     // optional third part = the quiz question, e.g. "- Đi vào trong nhà | vao-trong-nha | Ở trong đâu?"
-    const m=line.match(/^[-*]\s+(.+?)\s*\|\s*(\S+)\s*(?:\|\s*(.+?)\s*)?$/);
+    // optional fourth part = answer pictures, right one first: "- Đô Rê Mon ở giữa | kb-giua | Ai ở giữa? | doremon xuka nobita chaien"
+    // (the quiz then shows the line's picture on top and these pictures to pick from)
+    const m=line.match(/^[-*]\s+(.+?)\s*\|\s*(\S+)\s*(?:\|\s*([^|]+?)\s*)?(?:\|\s*([^|]+?)\s*)?$/);
     if(!m||!cur)return;
-    const label=m[1],spec=m[2],q=m[3];
+    const label=m[1],spec=m[2],q=m[3],choices=m[4]?m[4].split(/\s+/):null;
     if(/^\d+$/.test(spec))cur.items.push({digit:spec,label:label.toLowerCase(),say:label,ask:q||'Số '+label.toLowerCase()+' đâu?'});
-    else cur.items.push({spec,pic:picOf(spec),wide:WIDE.has(spec),full:SCENE.has(spec),label,say:label,ask:q||label+' đâu?'});
+    else cur.items.push({spec,pic:picOf(spec),wide:WIDE.has(spec),full:SCENE.has(spec),label,say:label,ask:q||label+' đâu?',
+      choices:choices&&choices.length>1?choices:null});
   });
   return topics.filter(t=>t.items.length).map(t=>{
     t.numbers=t.items.every(i=>i.digit);
@@ -470,7 +481,8 @@ function showQuiz(t){
   const run=++quizRun;let last=null,target=null,ask='',qn=0,locked=false,askTimer=0;
   let stars=parseInt(load('kb-stars','0'),10)||0;
   view.innerHTML=topBar('Đố con',`hoc/${t.id}`,`<span class="stars" id="stars">⭐ ${stars}</span>`)+
-    `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div>`+(t.numbers?`<div class="stage count" id="cstage" hidden><div class="objs" id="cobjs"></div></div>`:'')+
+    `<div class="ask"><span class="q" id="q" aria-live="polite"></span><button class="again" id="again">🔊 Nghe lại</button></div>`+
+    `<div class="stage one" id="one" hidden></div>`+(t.numbers?`<div class="stage count" id="cstage" hidden><div class="objs" id="cobjs"></div></div>`:'')+
     `<div class="grid quiz${t.wide?' wide':''}${t.numbers?' cnt':''}" id="opts"></div>`;
   bindBack();
   document.getElementById('again').onclick=()=>ask&&speak(ask);
@@ -504,8 +516,17 @@ function showQuiz(t){
         });
       }else ask=target.ask;
     }else ask=target.ask;
-    const others=shuffle(t.items.filter(x=>x!==target)).slice(0,3);
-    const opts=shuffle([target,...others]);
+    // A line with its own answer pictures: show its picture on top, pick from those pictures (first = right)
+    const one=document.getElementById('one');one.hidden=!target.choices;one.innerHTML='';
+    let opts,right;
+    if(target.choices){
+      one.innerHTML=picHtml(target);popEl(one);
+      opts=shuffle(target.choices.slice(0,4).map(sp=>({spec:sp,pic:picOf(sp),full:true,label:sp})));
+      right=opts.find(o=>o.spec===target.choices[0]);
+    }else{
+      opts=shuffle([target,...shuffle(t.items.filter(x=>x!==target)).slice(0,3)]);right=target;
+    }
+    document.getElementById('opts').classList.toggle('who',!!target.choices);
     const q=document.getElementById('q');q.textContent=ask;popEl(q);
     const box=document.getElementById('opts');popEl(box);box.classList.toggle('wait',toCount>0);
     box.innerHTML=opts.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.label)}">${picHtml(it)}</button>`).join('');
@@ -517,10 +538,12 @@ function showQuiz(t){
       }
       clearTimeout(askTimer);  // a tap during the wait: don't ask on top of the answer
       const it=opts[b.dataset.i];
-      if(it===target){
+      if(it===right){
         locked=true;b.classList.add('right');popEl(b);burst(b);
         stars++;save('kb-stars',String(stars));const s=document.getElementById('stars');s.textContent='⭐ '+stars;popEl(s);
-        await Promise.all([speak(RIGHT),wait(1200)]);
+        // with its own pictures, say the whole sentence: "Đúng rồi, Đô Rê Mon ở giữa."
+        if(target.choices){q.textContent=target.label;popEl(q)}
+        await Promise.all([speak(target.choices?RIGHT.replace(/\.$/,'')+', '+target.say:RIGHT),wait(target.choices?1600:1200)]);
         await wait(400);next(false);
       }else{
         b.classList.add('wrong');b.disabled=true;
