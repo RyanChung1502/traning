@@ -4,3 +4,4 @@ Work scripts I can now say without thinking.
 
 ### Lead Catch-up: Agentic AI Progress
 - Over the past few weeks, I've got more familiar with agentic AI, and I've improved my workflow. Now I run several sessions in parallel. Two or three sessions implement tasks, two help me plan and explain things, and one fixes small bugs or monitors the system.
+- One lesson I've learnt is, the AI tends to over-engineer, so I need to stop it sooner. Now I set a clear target myself before I accept any improvement it suggests. For minor edge cases and extra findings, I either ignore them or create tickets for a later version. Do you think that would work?
