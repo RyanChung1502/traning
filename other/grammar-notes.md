@@ -190,3 +190,10 @@ Extra syllable:
 - **Purpose** → "Let's go for lunch." / "We use this tool for testing."
 - **How long** → "I'll be away for two weeks."
 - **The reason, after thanks / sorry** → "Thanks for your help." / "Sorry for the delay."
+
+## would + this / that
+
+- Already happening → "Do you think that works?" / "Do you think this is a good way?"
+- Not tried yet → "Do you think that would work?" / "Do you think this would be a good way?"
+- **this** = what I'm doing now → "Do you think this is a good way to learn the product?"
+- **that** = the idea I just said → "Do you think that would work?"
