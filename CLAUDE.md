@@ -61,6 +61,7 @@ lives in the linked files, but these apply every message.
 - [old-pronunciation-watchlist.md](old/old-pronunciation-watchlist.md) — sounds I've fixed
 - [old-corrections.md](old/old-corrections.md) — corrections that now come out naturally
 - [old-grammar-notes.md](old/old-grammar-notes.md) — grammar rules I now use without thinking
+- [old-work-scripts.md](old/old-work-scripts.md) — work scripts I can now say without thinking
 
 ## Kids play page (Bé học vui)
 

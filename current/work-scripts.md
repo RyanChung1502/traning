@@ -2,7 +2,7 @@
 
 ### Lead Catch-up: Agentic AI Progress
 - Thanks for making time today. I'd like to give you a quick update on my progress, and share a few lessons I've learnt.
-- Over the past few weeks, I've got more familiar with agentic AI, and I've improved my workflow. Now I run several sessions in parallel. Two or three sessions implement tasks, two help me plan and explain things, and one fixes small bugs or monitors the system.
+- Over the past few weeks, I've got more familiar with agentic AI.
 - When I work on a PHI, I try to run as many of its tickets in parallel as I can. If the tickets depend on each other too much, I start on another PHI at the same time. That way, the high-priority PHI always gets finished as soon as possible.
 - I've also changed how I plan. Instead of spending all of Monday on planning, now I plan a little every day, whenever I have time. What do you think? Is there anything I should improve?
 - When I work on PHI, I use AI to explain the parts I don't understand. It helps me learn the architecture much faster. Do you think this is a good way to learn the product?
