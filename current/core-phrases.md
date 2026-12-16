@@ -2,9 +2,6 @@
 
 ### 1. Small talk & checking in
 
-- "To keep it fun for you, you can pick any topic today, like daily life. What would you like to talk about?"
-- Them: "How was your weekend?" → Me: "It was nice and relaxing. I spent most of it with my kids, and we went out for some local food. How was yours?" → Or: "It was great. On Saturday, I played badminton with my friends. On Sunday, we visited my relatives and had a big meal together. How was yours?"
-- After they tell you about their weekend → Me: "That sounds fun! Where did you go?"
 - "How was your day?" → Me: "It was pretty busy, but good. I got a lot done today!"
 - "Honestly, I don't know much about that. What makes you think so?"
 - "No, I haven't heard about that. What happened?"
@@ -23,12 +20,6 @@
 
 ### 7. Hosting a visitor
 
-- "Happy Teachers' Day! To celebrate, I'd love to take you out for lunch. Which day works for you?"
-- Them: "Sorry, I have a Teams meeting at lunchtime, so I can't go for lunch today." → Me: "I should have booked you before Teams did 😄 Just to confirm, you're not calling it off, just pushing it back, right?"
-- "Sounds good! Just let me know which day works for you."
-- Them: "Tues or Thurs is ok for me." → Me: "Great! Let's go with Thursday. See you then!"
-- "How many people are coming to the party tonight?"
-- "What do you like to do when you're not working?"
 - "What do you usually do at lunchtime?" → Me: "In Vietnam, we usually get a one-hour lunch break, and some companies even give an hour and a half." → Follow-up: "So what time do people usually finish work in New Zealand?"
 - "Have you ever thought about moving to Da Nang?"
 - Them: "Please book your speaking test. If you don't book by 6pm today, the team will choose a time for you." → Me: "Oh no, you should have told me sooner! What happens if they book a time that conflicts with my client meeting, and I can't join?" → Follow-up: "Just joking, I already booked it an hour ago. If I pass, we'll celebrate together for sure!"

@@ -132,3 +132,12 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "You look younger in person than on camera!" | compliment when meeting in person |
 | "You look just like your photos!" | compliment when meeting in person |
 | "I heard your flight was delayed. I hope you're not too tired! Are you still planning to come to the office today, or would you like to rest first?" | visitor with a delayed flight |
+| "To keep it fun for you, you can pick any topic today, like daily life. What would you like to talk about?" | letting a teacher pick the topic |
+| Them: "How was your weekend?" → Me: "It was nice and relaxing. I spent most of it with my kids, and we went out for some local food. How was yours?" → Or: "It was great. On Saturday, I played badminton with my friends. On Sunday, we visited my relatives and had a big meal together. How was yours?" | answering about my weekend |
+| After they tell you about their weekend → Me: "That sounds fun! Where did you go?" | reacting to their weekend story |
+| "Happy Teachers' Day! To celebrate, I'd love to take you out for lunch. Which day works for you?" | inviting a teacher to lunch |
+| Them: "Sorry, I have a Teams meeting at lunchtime, so I can't go for lunch today." → Me: "I should have booked you before Teams did 😄 Just to confirm, you're not calling it off, just pushing it back, right?" | lunch postponed joke |
+| "Sounds good! Just let me know which day works for you." | waiting for them to pick a day |
+| Them: "Tues or Thurs is ok for me." → Me: "Great! Let's go with Thursday. See you then!" | picking a day |
+| "How many people are coming to the party tonight?" | asking about party numbers |
+| "What do you like to do when you're not working?" | asking about hobbies |
