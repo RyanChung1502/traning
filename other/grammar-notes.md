@@ -197,3 +197,8 @@ Extra syllable:
 - Not tried yet → "Do you think that would work?" / "Do you think this would be a good way?"
 - **this** = what I'm doing now → "Do you think this is a good way to learn the product?"
 - **that** = the idea I just said → "Do you think that would work?"
+
+## Present for fixed plans
+
+- Already fixed (approved, scheduled) → present → "I'm on leave tomorrow." / "The meeting is at 3pm tomorrow." / "My flight leaves at 9am."
+- "I'll be on leave tomorrow." is also fine.
