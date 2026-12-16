@@ -39,20 +39,6 @@ Extra syllable:
 - next / last / this / every / the next → next week, last Friday, this morning, the next day
 - home, here, there, abroad → "I'm going home." / "She works abroad." (staying → "I'm at home today.")
 
-## take a road (not drive / choose)
-
-- **take** + road / route / way = use that way to get somewhere → take a different road, take the highway, take a shortcut, take the bus
-- **drive** needs a preposition → drive **on / along** a road
-- No preposition before the vehicle → drive a car; **to** for the place → drive to work; **by** for the way → go by car
-- **choose** is correct but stresses the decision → less natural for a habit
-
-## need more time for / to
-
-- **for** + noun → a thing ("for the report") or an -ing activity ("for testing")
-- **to** + base verb → "I need more time to finish testing."
-- An -ing activity needs no article → for testing, for reporting, for coding
-- A single countable thing needs "the" / "a" → for the report
-
 ## On the one hand / On the other hand
 
 - Shows two sides, then you give your opinion at the end

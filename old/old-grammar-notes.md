@@ -128,3 +128,17 @@ No plural form → always singular verb (is / looks / has).
 - **but** = everyday, for speech and chat; joins two parts of one sentence → "I was busy, but I'm sure you had fun."
 - **however** = more formal, for emails, reports, presentations; starts a new sentence + comma → "The demo went well. However, we still need to fix a few bugs."
 - In conversation and chat → but
+
+## need more time for / to
+
+- **for** + noun → a thing ("for the report") or an -ing activity ("for testing")
+- **to** + base verb → "I need more time to finish testing."
+- An -ing activity needs no article → for testing, for reporting, for coding
+- A single countable thing needs "the" / "a" → for the report
+
+## take a road (not drive / choose)
+
+- **take** + road / route / way = use that way to get somewhere → take a different road, take the highway, take a shortcut, take the bus
+- **drive** needs a preposition → drive **on / along** a road
+- No preposition before the vehicle → drive a car; **to** for the place → drive to work; **by** for the way → go by car
+- **choose** is correct but stresses the decision → less natural for a habit
