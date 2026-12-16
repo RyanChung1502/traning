@@ -63,8 +63,12 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .line{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px 10px 10px;text-align:left}
 .line .pic{flex:none;min-width:86px;display:flex;justify-content:center;font-size:58px}
 .line .pic svg{width:86px}
-.pic img{display:block;width:auto;height:clamp(96px,30vw,130px);max-width:100%;object-fit:contain;border-radius:14px;background:#fff}
-.line .pic img{height:auto;max-height:96px;max-width:130px}
+.pic img{display:block;width:auto;height:auto;max-height:clamp(96px,30vw,130px);max-width:100%;object-fit:contain;border-radius:14px;background:#fff}  /* wide pictures keep their shape, no white bands */
+.pic img[src$=".svg"]{height:clamp(96px,30vw,130px);max-height:none}  /* drawings have no size of their own */
+/* Ordering game with more than 4 pictures: shorter tiles so all fit on one screen */
+.grid.many{gap:10px}
+.grid.many .tile{min-height:0;padding:6px}
+.line .pic img,.line .pic img[src$=".svg"]{height:auto;max-height:96px;max-width:130px}
 .line .say{flex:1;min-width:0;font-weight:800;font-size:1.35rem;line-height:1.3}
 .num{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--card);border:3px solid var(--tb);font-weight:900;font-size:1.2rem}
 .line.on{--tc:var(--ok-bg);--tb:var(--ok);transform:scale(1.03)}
@@ -291,7 +295,7 @@ function showOrder(s){
   view.innerHTML=topBar('Xếp theo thứ tự',`ke/${s.id}`,starsHtml())+
     `<div class="ask"><span class="q" id="q" aria-live="polite">${FIRST_Q}</span><button class="again" id="again">🔊 Nghe lại</button></div>`+
     `<div class="slots">`+s.items.map((_,i)=>`<div class="slot" id="slot${i}">${i+1}</div>`).join('')+`</div>`+
-    `<div class="grid" id="opts">`+order.map(i=>`<button class="tile t${s.t}" data-i="${i}" aria-label="Hình"><span class="pic">${s.items[i].pic}</span></button>`).join('')+`</div>`;
+    `<div class="grid${s.items.length>4?' many':''}" id="opts">`+order.map(i=>`<button class="tile t${s.t}" data-i="${i}" aria-label="Hình"><span class="pic">${s.items[i].pic}</span></button>`).join('')+`</div>`;
   bindBack();
   const q=document.getElementById('q');
   const askNow=()=>speak(step===0?FIRST_Q:NEXT_Q);
