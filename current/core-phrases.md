@@ -36,3 +36,7 @@
 - "Thanks, the new topics are much better! But today's audio was a bit harder to hear than before."
 - Them: "The integration tests are taking 40 minutes. Can you please park all ongoing work and prioritize this?" → Me: "Will start on it now, and I'll do whatever's needed to reduce the CI runtime."
 - Them: "I've started using a smaller model for monitoring jobs to save tokens." → Me: "Thanks for the tip! I usually have about 10% of my weekly limit left, so feel free to share any independent tickets with us."
+- "Don't worry, guys, I'll use AI to add your faces to today's recording, so the manager won't know!"
+- "Today's session was easy. I could answer most of the questions before the audio even started."
+- "The topic was the history of Agile. It was really popular when I started my career, so I already knew most of it."
+- "Before next year's listening test, I'll read some books on astronomy and science, so I can answer the questions without even listening!"
