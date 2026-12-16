@@ -45,10 +45,10 @@ Trang [kids-story.html](../listen/kids-story.html) chỉ đọc file này.
 3. Sau đó, em ăn kem | img/kem-an.webp
 4. Rồi em đi bộ về nhà | img/kem-ve-nha.webp
 
-### Bé dọn nhà | img/don-quet.webp
-1. Đầu tiên, bé thấy nhà bẩn quá | img/don-ban.webp
-2. Tiếp theo, bé đi lấy chổi | img/don-lay-choi.webp
-3. Tiếp theo, bé quét nhà | img/don-quet.webp
-4. Tiếp theo, bé hót rác | img/don-hot-rac.webp
-5. Tiếp theo, bé đổ rác vào thùng rác | img/don-do-rac.webp
+### Em dọn nhà | img/don-quet.webp
+1. Đầu tiên, em thấy nhà bẩn quá | img/don-ban.webp
+2. Tiếp theo, em đi lấy chổi | img/don-lay-choi.webp
+3. Tiếp theo, em quét nhà | img/don-quet.webp
+4. Tiếp theo, em hót rác | img/don-hot-rac.webp
+5. Tiếp theo, em đổ rác vào thùng rác | img/don-do-rac.webp
 6. Cuối cùng, nhà sạch rồi | img/don-sach.webp
