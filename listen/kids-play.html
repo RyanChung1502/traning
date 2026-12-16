@@ -91,8 +91,8 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .stage.one .pic{display:flex;justify-content:center}
 .stage.one .pic svg{width:clamp(96px,28vw,124px)}
 .quiz.colors{gap:12px}
-.quiz.colors .tile{min-height:0;padding:8px 4px;gap:2px}
-.quiz.colors .tile svg{width:clamp(48px,14vw,64px);height:auto;display:block}
+.quiz.colors .tile{min-height:0;padding:12px 4px}
+.quiz.colors .tile svg{width:clamp(64px,19vw,84px);height:auto;display:block}
 .quiz.colors .name{font-size:1.2rem;font-weight:800}
 .quiz .digit{font-size:4rem;font-weight:900;line-height:1}
 .tile.right{--tc:var(--ok-bg);--tb:var(--ok)}
@@ -604,7 +604,7 @@ function showQuiz(t){
 }
 
 // Colour quiz: each picture in turn (all of them, in a new order each round), "Ô tô màu gì?",
-// then four colours to pick from. A right tap says the whole sentence: "Đúng rồi, ô tô màu đỏ."
+// then four colour dots to pick from (no names: the child answers by colour). A right tap says the whole sentence: "Đúng rồi, ô tô màu đỏ."
 function showColorQuiz(t){
   const run=++quizRun;let target=null,locked=false,askTimer=0,order=[];
   let stars=parseInt(load('kp-stars','0'),10)||0;
@@ -615,7 +615,6 @@ function showColorQuiz(t){
   document.getElementById('again').onclick=()=>target&&speak(target.colorAsk);
   const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const allColors=[...new Set(t.items.map(i=>i.color))];
-  const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
   function next(first){
     if(run!==quizRun)return;
     locked=false;
@@ -625,7 +624,7 @@ function showColorQuiz(t){
     const q=document.getElementById('q');q.textContent=target.colorAsk;popEl(q);
     const one=document.getElementById('one');one.innerHTML=target.pic;popEl(one);
     const box=document.getElementById('opts');popEl(box);
-    box.innerHTML=opts.map((c,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="Màu ${esc(c)}">${blob(COLORS[c])}<span class="name">${esc(cap(c))}</span></button>`).join('');
+    box.innerHTML=opts.map((c,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="Màu ${esc(c)}">${blob(COLORS[c])}</button>`).join('');
     box.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
       if(locked||b.disabled)return;
       clearTimeout(askTimer);
