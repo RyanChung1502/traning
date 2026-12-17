@@ -45,3 +45,4 @@
 - "So I think it really depends on what you prefer."
 - Them: "Where is everyone?" → Me: "Maybe they didn't finish their homework, and they're scared of losing money. Looks like you've got just me today!"
 - "Looks like you've got just the two of us today!"
+- Them: "Holiday?" → Me: "I wish! Just some family stuff to take care of."
