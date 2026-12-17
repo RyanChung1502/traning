@@ -23,6 +23,9 @@ lives in the linked files, but these apply every message.
   like this` rewrite is for short, spoken-style sentences.
 - **Ignore capitalization and missing periods** in casual chat — Ryan drops them
   on purpose.
+- **Ignore typos and dropped words** when Ryan chats with me: he types fast on
+  purpose. Only flag mistakes that would also come out when he speaks (verb -s,
+  base verb after can/did, wrong tense), not spelling.
 - **Flag tone, not just grammar.** Ryan chats with his coach like a human. Call
   out anything that would sound cold, blunt, or unnatural to a real person, and
   show the warmer version ("Could you...", "thanks").
