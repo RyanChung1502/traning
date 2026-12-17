@@ -40,4 +40,4 @@
 - "Today's session was easy. I could answer most of the questions before the audio even started."
 - "The topic was the history of Agile. It was really popular when I started my career, so I already knew most of it."
 - "Before next year's listening test, I'll read some books on astronomy and science, so I can answer the questions without even listening!"
-- Them: "No news yet. It seems we'll have to wait a long time." → Me: "Oh no, if it takes too long, my English will sound so native you won't recognize me!" → Or: "Take your time. By then, my English will be so native you won't recognize me!"
+- Them: "No news yet. It seems we'll have to wait a long time." → Me: "Oh no, if it takes too long, my English will sound so native you won't recognize me!" → Or: "Take your time. By then, my English will sound so native you won't recognize me!"

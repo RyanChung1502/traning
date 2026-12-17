@@ -191,7 +191,7 @@ Extra syllable:
 
 ## by / before / until then, after that
 
-- **by then** = done or true at that time → "Take your time. By then, my English will be so native you won't recognize me!"
+- **by then** = done or true at that time → "Take your time. By then, my English will sound so native you won't recognize me!"
 - **before then** = strictly earlier → "The meeting is at 3pm. I'll send the report before then." (before 3pm)
 - **by then** for deadlines = at that time at the latest → "The meeting is at 3pm. I'll send the report by then." (3pm or earlier)
 - **until then** = keeps going up to that time → "The results come out next week. Until then, we just wait."
