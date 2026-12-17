@@ -188,3 +188,10 @@ Extra syllable:
 
 - Already fixed (approved, scheduled) → present → "I'm on leave tomorrow." / "The meeting is at 3pm tomorrow." / "My flight leaves at 9am."
 - "I'll be on leave tomorrow." is also fine.
+
+## by / before / until then, after that
+
+- **by then** = done or true at that time → "Take your time. By then, my English will be so native you won't recognize me!"
+- **before then** → "The meeting is at 3pm. I'll send the report before then."
+- **until then** = keeps going up to that time → "The results come out next week. Until then, we just wait."
+- For "after", use **after that** → "The meeting ends at 3pm. After that, I'm free."
