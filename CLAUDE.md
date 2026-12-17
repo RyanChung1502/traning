@@ -36,6 +36,7 @@ lives in the linked files, but these apply every message.
 - **Dates in American style** by default: "Feb 15, 2027", said "February fifteenth".
 - **Ask + joke:** when drafting a question for Ryan to send, add a light, friendly joke to it by default.
 - **Short and casual** for chat and spoken lines: not overly polite (skip "Hi, do you know..." style padding).
+- **Commas at breath points** in phrases I save: before "and" / "but" joining two longer parts, and after "is" / "was" before the main point ("One memorable experience was, ..."). Ryan practises speaking, and the listening pages pause at commas.
 
 ## Folders
 
