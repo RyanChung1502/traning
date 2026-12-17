@@ -44,3 +44,4 @@
 - "It's like street basketball vs the NBA: IELTS words for showing off, 'then' for the pros. I just pick based on my mood!"
 - "So I think it really depends on what you prefer."
 - Them: "Where is everyone?" → Me: "Maybe they didn't finish their homework, and they're scared of losing money. Looks like you've got just me today!"
+- "Looks like you've got just the two of us today!"
