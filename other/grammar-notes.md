@@ -196,3 +196,9 @@ Extra syllable:
 - **by then** for deadlines = at that time at the latest → "The meeting is at 3pm. I'll send the report by then." (3pm or earlier)
 - **until then** = keeps going up to that time → "The results come out next week. Until then, we just wait."
 - For "after", use **after that** → "The meeting ends at 3pm. After that, I'm free."
+
+## a lot vs much
+
+- Positive sentences → **a lot** → "We laughed a lot."
+- Negatives and questions → **much** works → "I didn't laugh much." / "Did you laugh much?"
+- Before a comparative, **much** is fine anywhere → "much easier", "much better" (or "a lot easier")
