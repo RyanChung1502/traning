@@ -188,3 +188,17 @@ Extra syllable:
 - Good and bad sides of one thing → "On the one hand, technology helps kids learn. On the other hand, too much screen time is bad for them."
 - Two different options → "On the one hand, the city has more jobs. On the other hand, the countryside is quieter."
 - Finish with your opinion → "So I think the key is balance."
+
+## X, not Y (contrast with matching parts)
+
+- "Practise a little every day, not a lot once in a while."
+- a little / a lot = how much · every day / once in a while = how often
+- once in a while = sometimes, not regularly
+- Both halves use the same shape → "Speak slowly and clearly, not fast and messy."
+
+## One / the other / another
+
+- Two things → "One is design and planning. The other is my spoken English."
+- Three things → "One is design and planning. Another is my spoken English. And the third is leadership."
+- More than three → keep using "another", then finish with "and the last one is..."
+- "The other" = the only one left → use it when there are exactly two
