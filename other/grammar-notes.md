@@ -6,13 +6,6 @@
 - **more productive** = a bit more professional, for meetings → "Focusing on the most important work makes me more productive overall."
 - **productive** = more useful work done · **efficient** = less time or effort for one task
 
-## it pointing forward (to + verb)
-
-- **it** can point forward to a "to + verb" part later in the sentence
-- "It's hard to wake up early." (= waking up early is hard)
-- "AI makes it easier to finish tasks."
-- "It helps us get to know each other better, and that makes it easier to work together." → **that** = the idea before · **it** = "to work together"
-
 ## Then vs now
 
 - **Your own past** → used to + base verb, then these days + present: "It used to be really hard to learn a new codebase. These days, it's much easier."
@@ -21,29 +14,6 @@
 - **No specific time** → "In the old days, people used to write letters to keep in touch."
 - **Now** → these days / nowadays + present: "These days, we just send a message in seconds."
 - **Comparing** → much / a lot + comparative: "much easier", "a lot faster"
-
-## talk to / talk with / talk about
-
-- **to** → the person you're talking to (the default) → "I'll talk to my lead."
-- **with** → a two-way conversation → "I talked with the client."
-- **about** → the topic → "Let's talk about the deadline."
-
-## a lot of + verb
-
-- The noun after "of" decides the verb:
-  - plural noun → are: "A lot of people are here."
-  - uncountable noun → is: "A lot of work is done."
-- "A lot" on its own → singular verb: "A lot has changed."
-- "Another" always takes a singular noun: "another task"
-- **a lot** is always two words → "Thanks a lot!" / "We laughed a lot."
-
-## problem vs solution vs design vs planning
-
-- **problem** = what's wrong → "The problem is the heat on the top floor."
-- **solution** = the answer to the problem → "The solution is to add a roof over the rooftop."
-- **design** = how it will be built → "The design is a two-metre-high roof, open on all sides, with insulated metal sheets."
-- **planning** = what to do and when → "The plan is to do it next month. We'll hire workers, and my family will buy the materials."
-- In software → "The report page is too slow." / "We need a solution for it." / "I design the database structure." / "I plan the tasks for the week."
 
 ## just so you know / FYI / for your reference / as far as I know
 
