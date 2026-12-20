@@ -141,3 +141,6 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | Them: "Tues or Thurs is ok for me." → Me: "Great! Let's go with Thursday. See you then!" | picking a day |
 | "How many people are coming to the party tonight?" | asking about party numbers |
 | "What do you like to do when you're not working?" | asking about hobbies |
+| "What do you usually do at lunchtime?" → Me: "In Vietnam, we usually get a one-hour lunch break, and some companies even give an hour and a half." → Follow-up: "So what time do people usually finish work in New Zealand?" | lunch break and finish time |
+| Them: "Please book your speaking test. If you don't book by 6pm today, the team will choose a time for you." → Me: "Oh no, you should have told me sooner! What happens if they book a time that conflicts with my client meeting, and I can't join?" → Follow-up: "Just joking, I already booked it an hour ago. If I pass, we'll celebrate together for sure!" | speaking test booking joke |
+| Them: "Even if you don't pass, we can still celebrate together." → Me: "It's a deal, pass or fail, we'll celebrate/cry together" | pass or fail celebration joke |
