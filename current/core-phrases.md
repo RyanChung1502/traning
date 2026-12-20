@@ -5,7 +5,6 @@
 - "How was your day?" → Me: "It was pretty busy, but good. I got a lot done today!"
 - "Honestly, I don't know much about that. What makes you think so?"
 - "No, I haven't heard about that. What happened?"
-- "Try not to stay up too late."
 
 ### 2. Running the daily
 
