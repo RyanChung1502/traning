@@ -35,6 +35,7 @@ Trang [kids-play.html](../listen/kids-play.html) chỉ đọc file này.
 
 ### Màu sắc
 - Ô tô màu đỏ | o-to-do
+- Ô tô màu vàng | o-to-vang
 - Áo màu vàng | ao-vang
 - Lá cây màu xanh lá | la-cay
 - Bầu trời màu xanh dương | bau-troi
