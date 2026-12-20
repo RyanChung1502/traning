@@ -42,3 +42,4 @@
 - Them: "Where is everyone?" → Me: "Maybe they didn't finish their homework, and they're scared of losing money. Looks like you've got just me today!"
 - "Looks like you've got just the two of us today!"
 - Them: "Oh, are you going on holiday tomorrow?" → Me: "I wish! Just some family stuff to take care of."
+- "So those are the main things I'm focusing on right now."
