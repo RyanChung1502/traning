@@ -142,3 +142,49 @@ No plural form → always singular verb (is / looks / has).
 - **drive** needs a preposition → drive **on / along** a road
 - No preposition before the vehicle → drive a car; **to** for the place → drive to work; **by** for the way → go by car
 - **choose** is correct but stresses the decision → less natural for a habit
+
+## 's and -ed: the sound before decides
+
+| Sound before | 's | -ed |
+|---|---|---|
+| Voiceless: p, k, f, th, s, sh, ch, x, t | /s/ → that's, it's, what's | /t/ → worked, asked, fixed |
+| Voiced: vowels, b, g, l, m, n, v, z, d | /z/ → how's, he's, there's | /d/ → played, called, planned |
+
+Easy to remember:
+- Voiceless: **P**é **K**hôi **F**ải **Th**ế, **S**ì **Sh**ì **Ch**út **X**ong **T**hôi (p, k, f, th, s, sh, ch, x, t)
+- Voiced: **B**à **G**ià **L**ái **M**áy **N**ổ **V**ề **Z**ồi **Đ**ây (b, g, l, m, n, v, z, d)
+
+Extra syllable:
+- -ed after t / d → /ɪd/ → wanted, needed
+
+## in / on / at (big → small)
+
+**Time**
+- year → in → in 2026
+- month → in → in November
+- date → on → on 20 November
+- weekday → on → on Friday
+- part of the day → in → in the morning (but **at night**)
+- moment → at → at lunchtime
+- clock time → at → at 1pm
+
+**Map**
+- country → in → in Vietnam
+- city → in → in Da Nang
+- place → at → at the office, at the airport
+
+**Position**
+- street → on → on Bach Dang Street
+- floor → on → on the 6th floor
+- room → in → in the meeting room
+
+**No in / on / at**
+- next / last / this / every / the next → next week, last Friday, this morning, the next day
+- home, here, there, abroad → "I'm going home." / "She works abroad." (staying → "I'm at home today.")
+
+## On the one hand / On the other hand
+
+- Shows two sides, then you give your opinion at the end
+- Good and bad sides of one thing → "On the one hand, technology helps kids learn. On the other hand, too much screen time is bad for them."
+- Two different options → "On the one hand, the city has more jobs. On the other hand, the countryside is quieter."
+- Finish with your opinion → "So I think the key is balance."
