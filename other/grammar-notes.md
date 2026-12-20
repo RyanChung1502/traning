@@ -6,12 +6,6 @@
 - **more productive** = a bit more professional, for meetings → "Focusing on the most important work makes me more productive overall."
 - **productive** = more useful work done · **efficient** = less time or effort for one task
 
-## it vs that (pointing back)
-
-- **it** = the same thing you're talking about, to continue the topic → "I bought a new laptop. It's really fast." / "I tried the new tool. It works well."
-- **that** = the whole idea someone just said, when you react to it → "I'm moving to Da Nang." "That's great!" / "Let's push the deadline back." "That makes sense." / "Thanks, that was really helpful!"
-- Quick test: reacting → that · describing the thing more → it
-
 ## it pointing forward (to + verb)
 
 - **it** can point forward to a "to + verb" part later in the sentence
