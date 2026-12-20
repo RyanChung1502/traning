@@ -202,3 +202,9 @@ Extra syllable:
 - Three things → "One is design and planning. Another is my spoken English. And the third is leadership."
 - More than three → keep using "another", then finish with "and the last one is..."
 - "The other" = the only one left → use it when there are exactly two
+
+## in the office vs at the office
+
+- **in the office** = working inside the office, the opposite of working from home → "I work three days in the office." / "Are you in the office today, or working from home?"
+- **at the office** = the office as a place → "I'm still at the office." / "Let's meet at the office." / "I left my laptop at the office."
+- Quick test: "not working from home" → in · "this place" → at

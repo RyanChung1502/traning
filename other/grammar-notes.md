@@ -6,12 +6,6 @@
 - **more productive** = a bit more professional, for meetings → "Focusing on the most important work makes me more productive overall."
 - **productive** = more useful work done · **efficient** = less time or effort for one task
 
-## in the office vs at the office
-
-- **in the office** = working inside the office, the opposite of working from home → "I work three days in the office." / "Are you in the office today, or working from home?"
-- **at the office** = the office as a place → "I'm still at the office." / "Let's meet at the office." / "I left my laptop at the office."
-- Quick test: "not working from home" → in · "this place" → at
-
 ## it vs that (pointing back)
 
 - **it** = the same thing you're talking about, to continue the topic → "I bought a new laptop. It's really fast." / "I tried the new tool. It works well."
