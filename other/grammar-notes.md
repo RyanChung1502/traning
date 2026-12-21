@@ -100,3 +100,9 @@
 - Positive sentences → **a lot** → "We laughed a lot."
 - Negatives and questions → **much** works → "I didn't laugh much." / "Did you laugh much?"
 - Before a comparative, **much** is fine anywhere → "much easier", "much better" (or "a lot easier")
+
+## What's ... like? vs How ...?
+
+- "What's your typical weekday like?" / "What's the weather like?" → asks for a description
+- "How was your day?" "Good, thanks!" → asks if it's good or bad
+- "What do you usually do on weekends?" → asks about your weekend habits

@@ -111,6 +111,9 @@ When adding to [grammar-notes.md](other/grammar-notes.md), show only the correct
 forms. Don't write wrong examples (❌ lines, "the both sides") — Ryan wants his
 eyes to get used to the right version only.
 
+Write each line example first, then the short explanation after it:
+`- "What's your typical weekday like?" → asks for a description`.
+
 Focus on common, high-value grammar Ryan can use right away. Leave out edge cases
 and advanced points for now; he wants to grab as much useful grammar as possible,
 not master every detail.
