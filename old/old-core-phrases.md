@@ -145,3 +145,6 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | Them: "Please book your speaking test. If you don't book by 6pm today, the team will choose a time for you." → Me: "Oh no, you should have told me sooner! What happens if they book a time that conflicts with my client meeting, and I can't join?" → Follow-up: "Just joking, I already booked it an hour ago. If I pass, we'll celebrate together for sure!" | speaking test booking joke |
 | Them: "Even if you don't pass, we can still celebrate together." → Me: "It's a deal, pass or fail, we'll celebrate/cry together" | pass or fail celebration joke |
 | "Try not to stay up too late." | caring goodnight |
+| "How was your day?" → Me: "It was pretty busy, but good. I got a lot done today!" | answering how my day was |
+| "Honestly, I don't know much about that. What makes you think so?" | when I know little about a topic |
+| "No, I haven't heard about that. What happened?" | when I haven't heard the news |
