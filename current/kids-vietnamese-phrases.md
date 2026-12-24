@@ -4,7 +4,8 @@ Những câu ngắn, dễ nhớ để dạy con nói hằng ngày. Tập mỗi l
 Mỗi câu tối đa 4–5 chữ; câu dài hơn thì thêm dấu phẩy để ngắt.
 
 ### 1. Chào hỏi khi về nhà
-- "Con chào bố." — khi vừa về đến nhà
+- "Con chào bố Chung." — khi vừa về đến nhà
+- "Con chào mẹ Hiền." — khi vừa về đến nhà
 - "Con chào ông bà." — khi gặp ông bà
 
 ### 2. Mời trong bữa cơm

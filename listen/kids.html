@@ -42,6 +42,8 @@ li .play{flex:none;width:40px;height:40px;padding:0;border-radius:50%;font-size:
 .group{font-family:var(--body);font-size:.95rem;margin:14px 0 8px;color:var(--muted);font-weight:600}
 .more{margin-top:12px}
 .addbtn{font:inherit;text-decoration:none;border-radius:8px;border:1px solid var(--accent);color:var(--accent);background:var(--card);padding:8px 14px}
+li .edit{flex:none;margin-left:auto;width:40px;height:40px;padding:0;border-radius:50%;font-size:16px;color:var(--muted)}
+.edited{font-size:.75rem;color:var(--muted);font-weight:400}
 li .del{flex:none;margin-left:auto;width:36px;height:36px;padding:0;border-radius:50%;color:var(--muted)}
 .own{display:grid;gap:6px;margin-top:28px;padding:14px;border:1px dashed var(--line);border-radius:10px}
 .own h2{margin:0 0 4px}
@@ -54,7 +56,7 @@ li .del{flex:none;margin-left:auto;width:36px;height:36px;padding:0;border-radiu
 <body>
 <div class="wrap">
 <h1>Câu nói cho con</h1>
-<p class="sub">Bấm ▶ để nghe từng câu, hoặc nghe tất cả theo thứ tự.</p>
+<p class="sub">Bấm ▶ để nghe từng câu, hoặc nghe tất cả theo thứ tự. Bấm ✏️ để sửa một câu (chỉ lưu trên máy này).</p>
 <div class="bar">
 <button class="primary" id="all">▶ Nghe tất cả</button>
 <button id="restart" hidden>⏮ Từ đầu</button>
@@ -118,7 +120,11 @@ function render(sections){
         if(parts.length>1){const w=document.createElement('span');w.className='who';w.textContent=p.who;t.appendChild(w)}
         const d=document.createElement('div');d.textContent=p.text;t.appendChild(d);
       });
-      li.append(b,t);ol.appendChild(li);
+      // ✏️ edit this line (kept on this phone); an edited line says so under its text
+      const e=document.createElement('button');e.className='edit';e.textContent='✏️';e.setAttribute('aria-label','Sửa câu');
+      e.onclick=ev=>{ev.stopPropagation();editLine(parts)};
+      if(parts.some(p=>p.orig!==undefined&&p.text!==p.orig)){const m=document.createElement('span');m.className='edited';m.textContent='đã sửa';t.appendChild(m)}
+      li.append(b,t,e);ol.appendChild(li);
       const idx=rows.length;rows.push({li,segs:parts.flatMap(p=>splitSentences(p.text))});
       li.onclick=()=>playFrom(idx,false);  // tap anywhere on the line to hear it
     });
@@ -129,9 +135,26 @@ function render(sections){
 const OWN_KEY='kids-own-qa';let baseSections=[];
 function loadOwn(){try{return JSON.parse(localStorage.getItem(OWN_KEY)||'[]')}catch(e){return[]}}
 function saveOwn(a){try{localStorage.setItem(OWN_KEY,JSON.stringify(a));return true}catch(e){return false}}
+// ---- Edits the parent makes with ✏️ (this phone only): original sentence -> new sentence ----
+const EDIT_KEY='kids-edits';
+function loadEdits(){try{return JSON.parse(localStorage.getItem(EDIT_KEY)||'{}')||{}}catch(e){return{}}}
+function saveEdits(o){try{localStorage.setItem(EDIT_KEY,JSON.stringify(o));return true}catch(e){return false}}
+// Ask for the new sentence; empty = go back to the sentence in the file
+function editLine(parts){
+  const edits=loadEdits(),own=loadOwn();let changed=false;
+  for(const p of parts){
+    const v=prompt(p.orig!==undefined?'Sửa câu (để trống = về câu gốc: "'+p.orig+'")':'Sửa câu',p.text);
+    if(v===null)return;  // Huỷ: change nothing
+    const t=v.trim();
+    if(p.own!==undefined){if(t&&own[p.own]){own[p.own][p.f]=t;changed=true}}
+    else{if(!t||t===p.orig)delete edits[p.orig];else edits[p.orig]=t;changed=true}
+  }
+  if(changed){saveEdits(edits);saveOwn(own);renderAll();setResume(Math.min(resumeAt,rows.length))}
+}
 function renderAll(){
-  const own=loadOwn();const secs=baseSections.slice();
-  if(own.length)secs.push({title:'Câu hỏi của nhà mình',items:own.flatMap((x,i)=>[[{text:x.q,own:i}],[{text:x.a,own:i}]])});
+  const own=loadOwn(),edits=loadEdits();
+  const secs=baseSections.map(s=>({title:s.title,items:s.items.map(parts=>parts.map(p=>({...p,orig:p.text,text:edits[p.text]||p.text})))}));
+  if(own.length)secs.push({title:'Câu hỏi của nhà mình',items:own.flatMap((x,i)=>[[{text:x.q,own:i,f:'q'}],[{text:x.a,own:i,f:'a'}]])});
   render(secs);
 }
 fetch('../current/kids-vietnamese-phrases.md',{cache:'no-store'})
