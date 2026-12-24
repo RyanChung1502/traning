@@ -42,7 +42,10 @@ li .play{flex:none;width:40px;height:40px;padding:0;border-radius:50%;font-size:
 .group{font-family:var(--body);font-size:.95rem;margin:14px 0 8px;color:var(--muted);font-weight:600}
 .more{margin-top:12px}
 .addbtn{font:inherit;text-decoration:none;border-radius:8px;border:1px solid var(--accent);color:var(--accent);background:var(--card);padding:8px 14px}
-li .edit{flex:none;margin-left:auto;width:40px;height:40px;padding:0;border-radius:50%;font-size:16px;color:var(--muted)}
+/* Press and hold a line: a "Chỉnh sửa" label shows; tap it to type, tap outside to save */
+li{position:relative;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+li .editlbl{position:absolute;top:-14px;right:10px;z-index:3;padding:6px 14px;border-radius:999px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600;font-size:.95rem;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+li .txt [contenteditable]{-webkit-user-select:text;user-select:text;outline:2px solid var(--accent);outline-offset:3px;border-radius:4px;padding:0 2px;cursor:text}
 .edited{font-size:.75rem;color:var(--muted);font-weight:400}
 li .del{flex:none;margin-left:auto;width:36px;height:36px;padding:0;border-radius:50%;color:var(--muted)}
 .own{display:grid;gap:6px;margin-top:28px;padding:14px;border:1px dashed var(--line);border-radius:10px}
@@ -56,7 +59,7 @@ li .del{flex:none;margin-left:auto;width:36px;height:36px;padding:0;border-radiu
 <body>
 <div class="wrap">
 <h1>Câu nói cho con</h1>
-<p class="sub">Bấm ▶ để nghe từng câu, hoặc nghe tất cả theo thứ tự. Bấm ✏️ để sửa một câu (chỉ lưu trên máy này).</p>
+<p class="sub">Bấm ▶ để nghe từng câu, hoặc nghe tất cả theo thứ tự. Ấn giữ một câu để sửa (chỉ lưu trên máy này).</p>
 <div class="bar">
 <button class="primary" id="all">▶ Nghe tất cả</button>
 <button id="restart" hidden>⏮ Từ đầu</button>
@@ -118,15 +121,14 @@ function render(sections){
       const t=document.createElement('div');t.className='txt';
       parts.forEach(p=>{
         if(parts.length>1){const w=document.createElement('span');w.className='who';w.textContent=p.who;t.appendChild(w)}
-        const d=document.createElement('div');d.textContent=p.text;t.appendChild(d);
+        const d=document.createElement('div');d.textContent=p.text;d.className='say';t.appendChild(d);
       });
-      // ✏️ edit this line (kept on this phone); an edited line says so under its text
-      const e=document.createElement('button');e.className='edit';e.textContent='✏️';e.setAttribute('aria-label','Sửa câu');
-      e.onclick=ev=>{ev.stopPropagation();editLine(parts)};
+      // an edited line says so under its text
       if(parts.some(p=>p.orig!==undefined&&p.text!==p.orig)){const m=document.createElement('span');m.className='edited';m.textContent='đã sửa';t.appendChild(m)}
-      li.append(b,t,e);ol.appendChild(li);
+      li.append(b,t);ol.appendChild(li);
       const idx=rows.length;rows.push({li,segs:parts.flatMap(p=>splitSentences(p.text))});
-      li.onclick=()=>playFrom(idx,false);  // tap anywhere on the line to hear it
+      li.onclick=()=>{if(!li.classList.contains('editing')&&!holdFired)playFrom(idx,false)};  // tap anywhere on the line to hear it
+      addHold(li,t,parts);
     });
     list.appendChild(ol);
   });
@@ -139,18 +141,55 @@ function saveOwn(a){try{localStorage.setItem(OWN_KEY,JSON.stringify(a));return t
 const EDIT_KEY='kids-edits';
 function loadEdits(){try{return JSON.parse(localStorage.getItem(EDIT_KEY)||'{}')||{}}catch(e){return{}}}
 function saveEdits(o){try{localStorage.setItem(EDIT_KEY,JSON.stringify(o));return true}catch(e){return false}}
-// Ask for the new sentence; empty = go back to the sentence in the file
-function editLine(parts){
-  const edits=loadEdits(),own=loadOwn();let changed=false;
-  for(const p of parts){
-    const v=prompt(p.orig!==undefined?'Sửa câu (để trống = về câu gốc: "'+p.orig+'")':'Sửa câu',p.text);
-    if(v===null)return;  // Huỷ: change nothing
-    const t=v.trim();
-    if(p.own!==undefined){if(t&&own[p.own]){own[p.own][p.f]=t;changed=true}}
-    else{if(!t||t===p.orig)delete edits[p.orig];else edits[p.orig]=t;changed=true}
-  }
-  if(changed){saveEdits(edits);saveOwn(own);renderAll();setResume(Math.min(resumeAt,rows.length))}
+// Save what was typed into a line; empty = go back to the sentence in the file
+function saveLine(parts,texts){
+  const edits=loadEdits(),own=loadOwn();
+  parts.forEach((p,i)=>{
+    const t=texts[i].replace(/\s+/g,' ').trim();
+    if(p.own!==undefined){if(t&&own[p.own])own[p.own][p.f]=t}
+    else if(!t||t===p.orig)delete edits[p.orig];else edits[p.orig]=t;
+  });
+  saveEdits(edits);saveOwn(own);renderAll();setResume(Math.min(resumeAt,rows.length));
 }
+// Press and hold (about half a second) shows a "Chỉnh sửa" label; tapping it makes the line typeable.
+// Tapping anywhere outside the line saves it. Enter also saves.
+let holdFired=false,openLabel=null;
+function closeLabel(){if(openLabel){openLabel.remove();openLabel=null}}
+function addHold(li,t,parts){
+  let timer=0,x0=0,y0=0;
+  const cancel=()=>clearTimeout(timer);
+  li.addEventListener('pointerdown',e=>{
+    if(li.classList.contains('editing')||e.target.closest('.editlbl'))return;
+    holdFired=false;x0=e.clientX;y0=e.clientY;cancel();
+    timer=setTimeout(()=>{
+      holdFired=true;closeLabel();
+      const lbl=document.createElement('button');lbl.className='editlbl';lbl.textContent='Chỉnh sửa';
+      lbl.onclick=ev=>{ev.stopPropagation();closeLabel();startEdit(li,t,parts)};
+      li.appendChild(lbl);openLabel=lbl;
+      if(navigator.vibrate)navigator.vibrate(20);
+    },550);
+  });
+  li.addEventListener('pointermove',e=>{if(Math.hypot(e.clientX-x0,e.clientY-y0)>10)cancel()});
+  ['pointerup','pointercancel','pointerleave'].forEach(n=>li.addEventListener(n,cancel));
+  li.addEventListener('contextmenu',e=>e.preventDefault());  // Android: long press shows no menu
+}
+function startEdit(li,t,parts){
+  token++;synth&&synth.cancel();mark(-1);
+  li.classList.add('editing');
+  const ds=[...t.querySelectorAll('.say')];
+  ds.forEach(d=>{d.contentEditable='true';d.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();finish()}}});
+  const d=ds[0];d.focus();
+  // cursor at the end of the sentence
+  try{const r=document.createRange();r.selectNodeContents(d);r.collapse(false);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}catch(e){}
+  let done=false;
+  function finish(){if(done)return;done=true;document.removeEventListener('pointerdown',outside,true);saveLine(parts,ds.map(x=>x.innerText))}
+  function outside(e){if(!li.contains(e.target)){e.preventDefault();e.stopPropagation();finish()}}
+  setTimeout(()=>document.addEventListener('pointerdown',outside,true),0);
+  // keyboard closed (iPhone "Done") or focus moved off the line: save too
+  t.addEventListener('focusout',e=>{if(!li.contains(e.relatedTarget))setTimeout(finish,0)});
+}
+// A tap anywhere else closes the label without editing
+document.addEventListener('pointerdown',e=>{if(openLabel&&!e.target.closest('.editlbl'))closeLabel()});
 function renderAll(){
   const own=loadOwn(),edits=loadEdits();
   const secs=baseSections.map(s=>({title:s.title,items:s.items.map(parts=>parts.map(p=>({...p,orig:p.text,text:edits[p.text]||p.text})))}));
