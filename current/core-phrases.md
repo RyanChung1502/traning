@@ -46,3 +46,4 @@
 - "Do you have the score table for each level? I want to see how far I am from B2.2. Just planning my next move!"
 - "You don't need to check the period at the end of my chat messages."
 - "Why isn't there a 'but' after 'I wish', before 'family stuff'?"
+- "Is 'Looks like' short for 'It looks like'?"
