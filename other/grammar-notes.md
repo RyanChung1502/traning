@@ -105,3 +105,12 @@
 - "What's your typical weekday like?" / "What's the weather like?" → asks for a description
 - "How was your day?" "Good, thanks!" → asks if it's good or bad
 - "What do you usually do on weekends?" → asks about your weekend habits
+
+## no + plural
+
+- "Any blockers?" "No blockers for me." / "Any questions?" "No questions." → no + plural = zero, not even one
+
+## anyone vs any one
+
+- "Does anyone have a question?" → anyone = any person
+- "You can pick any one of these three tasks." → any one = a single one from a group
