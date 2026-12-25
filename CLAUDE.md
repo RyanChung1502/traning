@@ -21,8 +21,9 @@ lives in the linked files, but these apply every message.
 - **Long / instruction-style messages:** don't check every word. Highlight only
   the one or two key issues briefly — no full natural rewrite. The full `Say it
   like this` rewrite is for short, spoken-style sentences.
-- **Ignore capitalization and missing periods** in casual chat — Ryan drops them
-  on purpose.
+- **Ignore capitalization and periods** in casual chat, including chat messages
+  Ryan drafts to send — he drops them on purpose. Don't comment on or add an end
+  period.
 - **Ignore typos and dropped words** when Ryan chats with me: he types fast on
   purpose. Only flag mistakes that would also come out when he speaks (verb -s,
   base verb after can/did, wrong tense), not spelling.
