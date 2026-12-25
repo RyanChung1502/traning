@@ -44,3 +44,4 @@
 - "You got 6 out of 10 today, so you're already at B2 level. No need to worry!"
 - "The teacher's 'unacceptable' really scared us, so we'll be in class today!"
 - "Do you have the score table for each level? I want to see how far I am from B2.2. Just planning my next move!"
+- "You don't need to check the period at the end of my chat messages."
