@@ -9,7 +9,8 @@ Trang [kids-big.html](../listen/kids-big.html) chỉ đọc file này.
 - Hình là emoji (🐓), mã màu (#e53935), con số (3), hoặc tên hình vẽ sẵn trong trang:
   kb-giua, kb-tren, kb-duoi, kb-trong, kb-ngoai (5 hình Ryan đưa, file trong listen/img);
   khoi-giua (Khôi đứng giữa bố và mẹ), sach-tren-ban, do-choi-duoi-giuong, vao-trong-nha, ra-ngoai-nha;
-  bảo bối (hình vẽ tạm): chong-chong-tre, cua-than-ky, den-thu-nho, banh-mi-tri-nho, co-may-thoi-gian, tui-than-ky;
+  bảo bối (hình Ryan đưa): bb-chong-chong-tre, bb-cua-than-ky, bb-den-thu-nho, bb-banh-mi-tri-nho, bb-co-may-thoi-gian, bb-tui-than-ky;
+  bảo bối (hình vẽ dự phòng): chong-chong-tre, cua-than-ky, den-thu-nho, banh-mi-tri-nho, co-may-thoi-gian, tui-than-ky;
   hình cũ: trai, giua, phai (3 quả bóng), tren, duoi (bóng trên / dưới bàn), trong, ngoai (bóng trong / ngoài hộp kính).
 - Trái, phải tính theo bé nhìn vào màn hình.
 - Bé thuộc rồi → chuyển dòng sang [old-kids-big.md](../old/old-kids-big.md).
@@ -36,9 +37,9 @@ Trang [kids-big.html](../listen/kids-big.html) chỉ đọc file này.
 - Mười | 10
 
 ### Bảo bối Đô Rê Mon
-- Chong chóng tre, giúp Nô Bi Ta bay lên trời | chong-chong-tre | Cái gì giúp Nô Bi Ta bay lên trời?
-- Cửa thần kỳ, đi đâu cũng nhanh | cua-than-ky | Cái gì giúp đi đâu cũng nhanh?
-- Đèn pin thu nhỏ, làm đồ vật nhỏ lại | den-thu-nho | Cái gì làm đồ vật nhỏ lại?
-- Bánh mì trí nhớ, giúp học thuộc bài | banh-mi-tri-nho | Cái gì giúp học thuộc bài?
-- Cỗ máy thời gian, đi về ngày xưa | co-may-thoi-gian | Cái gì giúp đi về ngày xưa?
-- Túi thần kỳ, đựng các bảo bối | tui-than-ky | Cái gì đựng các bảo bối?
+- Chong chóng tre, giúp Nô Bi Ta bay lên trời | bb-chong-chong-tre | Cái gì giúp Nô Bi Ta bay lên trời?
+- Cửa thần kỳ, đi đâu cũng nhanh | bb-cua-than-ky | Cái gì giúp đi đâu cũng nhanh?
+- Đèn pin thu nhỏ, làm đồ vật nhỏ lại | bb-den-thu-nho | Cái gì làm đồ vật nhỏ lại?
+- Bánh mì trí nhớ, giúp học thuộc bài | bb-banh-mi-tri-nho | Cái gì giúp học thuộc bài?
+- Cỗ máy thời gian, đi về ngày xưa | bb-co-may-thoi-gian | Cái gì giúp đi về ngày xưa?
+- Túi thần kỳ, đựng các bảo bối | bb-tui-than-ky | Cái gì đựng các bảo bối?
