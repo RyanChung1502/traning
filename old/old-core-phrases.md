@@ -149,3 +149,9 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "Honestly, I don't know much about that. What makes you think so?" | when I know little about a topic |
 | "No, I haven't heard about that. What happened?" | when I haven't heard the news |
 | "It was really helpful to see the big picture. It helps me understand why we work the way we do. Thanks for sharing!" | thanking someone for a big-picture talk |
+| "Turn left at the next intersection. Then keep going straight at the next one. After that, turn right at the following intersection." | giving directions |
+| "Have you ever thought about moving to Da Nang?" | asking a visitor about moving |
+| Them: "This task needs to be done by Friday." → Me: "That's a hard one, but we'll do our best." → Or: "That's a hard one. Good luck to whoever picks it up!" | reacting to a hard task |
+| "How late do you usually work?" | asking about work hours |
+| "How fast does the AI fix a bug?" | asking about AI speed |
+| "Thanks, work topics sound great! I just hope the next test won't be about astronomy again." | joke about the listening test |
