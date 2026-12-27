@@ -10,3 +10,5 @@ Vẫn giữ đủ tên và hình (cùng cách ghi `- Tên | hình`); muốn ôn 
 ### Số đếm
 
 ### Vị trí
+
+### Bảo bối Đô Rê Mon

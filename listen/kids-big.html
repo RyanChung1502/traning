@@ -291,6 +291,53 @@ const ARROW=(x1,x2,y)=>{const d=x2>x1?1:-1;
     `<path d="M${x1} ${y} H${x2-d*7}" stroke="#2e9d4f" stroke-width="5" stroke-linecap="round"/><path d="M${x2} ${y} l${-d*11} -8 v16 z" fill="#2e9d4f"/>`};
 const S_VAO=SCN(`<rect x="2" y="113" width="156" height="6" rx="3" fill="#7cb342"/>`+HOUSE+halo(45,92,16,22)+place(fam({...FAM.khoi,back:true}),45,113,.667)+ARROW(98,64,94));
 const S_RA=SCN(`<rect x="2" y="113" width="156" height="6" rx="3" fill="#7cb342"/>`+HOUSE+halo(128,88,22,28)+place(fam(FAM.khoi),128,114,.8)+ARROW(64,104,96));
+// Bảo bối Đô Rê Mon: simple drawings, no words, so the quiz gives nothing away (Ryan may swap in his own pictures later)
+const SKY=`<rect x="2" y="2" width="156" height="116" rx="14" fill="#bfe3f7" opacity=".55"/>`;
+// Chong chóng tre: two yellow blades on a short stick, spinning
+const G_CHONG=SCN(SKY+halo(80,58,40,30)+
+  `<path d="M40 30 Q30 38 42 42 M120 30 Q130 38 118 42" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`+
+  `<path d="M80 40 Q52 26 24 34 Q22 44 30 46 Q56 46 80 44 Z" fill="#ffd54f" stroke="#c99a1e" stroke-width="2" stroke-linejoin="round"/>`+
+  `<path d="M80 40 Q108 26 136 34 Q138 44 130 46 Q104 46 80 44 Z" fill="#ffd54f" stroke="#c99a1e" stroke-width="2" stroke-linejoin="round"/>`+
+  `<rect x="76" y="40" width="8" height="40" rx="3" fill="#e0a43a" stroke="#a8742a" stroke-width="1.5"/>`+
+  `<ellipse cx="80" cy="84" rx="15" ry="6" fill="#f2b84b" stroke="#a8742a" stroke-width="1.5"/>`+
+  `<path d="M60 98 Q80 104 100 98" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`);
+// Cửa thần kỳ: a pink door standing on its own
+const G_CUA=SCN(halo(80,64,46,52)+GROUND+
+  `<rect x="48" y="12" width="64" height="102" rx="4" fill="#f06292" stroke="#ad3361" stroke-width="2.5"/>`+
+  `<rect x="56" y="20" width="48" height="38" rx="3" fill="none" stroke="#ad3361" stroke-width="2" opacity=".6"/>`+
+  `<rect x="56" y="64" width="48" height="42" rx="3" fill="none" stroke="#ad3361" stroke-width="2" opacity=".6"/>`+
+  `<circle cx="99" cy="62" r="4.5" fill="#ffd54f" stroke="#c99a1e" stroke-width="1.5"/>`+
+  `<rect x="42" y="110" width="76" height="6" rx="2" fill="#ad3361"/>`);
+// Đèn pin thu nhỏ: a torch shines on a big box, a small box comes out
+const G_DEN=SCN(halo(80,62,58,40)+GROUND+
+  `<path d="M44 52 L118 30 L118 100 L44 70 Z" fill="#fff59d" opacity=".75"/>`+
+  `<rect x="8" y="52" width="30" height="18" rx="4" fill="#78909c" stroke="#455a64" stroke-width="2"/>`+
+  `<path d="M38 50 L48 46 L48 76 L38 72 Z" fill="#b0bec5" stroke="#455a64" stroke-width="2" stroke-linejoin="round"/>`+
+  `<rect x="16" y="55" width="8" height="4" rx="1.5" fill="#e53935"/>`+
+  `<rect x="96" y="78" width="34" height="34" rx="3" fill="#ff8a65" stroke="#c75b39" stroke-width="2"/><path d="M96 90 H130" stroke="#c75b39" stroke-width="2"/>`+
+  `<rect x="138" y="100" width="12" height="12" rx="1.5" fill="#ff8a65" stroke="#c75b39" stroke-width="1.5"/>`+
+  `<path d="M132 70 q6 -6 12 0" fill="none" stroke="#2e9d4f" stroke-width="3" stroke-linecap="round"/><path d="M146 66 l-1 8 l-6 -4 z" fill="#2e9d4f"/>`);
+// Bánh mì trí nhớ: a slice of bread with lines of writing on it
+const G_BANH=SCN(halo(80,62,50,48)+
+  `<path d="M38 112 V52 Q22 46 26 30 Q34 10 80 10 Q126 10 134 30 Q138 46 122 52 V112 Z" fill="#c98a3c" stroke="#8d5a1f" stroke-width="2.5" stroke-linejoin="round"/>`+
+  `<path d="M45 106 V49 Q32 44 34 33 Q40 18 80 18 Q120 18 126 33 Q128 44 115 49 V106 Z" fill="#fbe8b8"/>`+
+  `<path d="M52 44 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 M52 60 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 M52 76 q5 -4 10 0 t10 0 t10 0 t10 0 t10 0 M52 92 q5 -4 10 0 t10 0 t10 0" fill="none" stroke="#3f51b5" stroke-width="2.6" stroke-linecap="round"/>`);
+// Cỗ máy thời gian: a flat flying board with a control panel, a clock behind it
+const G_MAY=SCN(`<rect x="2" y="2" width="156" height="116" rx="14" fill="#7e57c2" opacity=".35"/>`+
+  `<circle cx="80" cy="40" r="28" fill="#fff" stroke="#5e35b1" stroke-width="3"/><path d="M80 22 V40 L94 48" stroke="#5e35b1" stroke-width="4" stroke-linecap="round" fill="none"/>`+
+  `<path d="M80 15 v4 M80 61 v4 M55 40 h4 M101 40 h4" stroke="#5e35b1" stroke-width="3" stroke-linecap="round"/>`+
+  `<path d="M14 92 L42 76 H146 L118 92 Z" fill="#cfd8dc" stroke="#607d8b" stroke-width="2.5" stroke-linejoin="round"/>`+
+  `<path d="M14 92 H118 V98 H14 Z" fill="#90a4ae" stroke="#607d8b" stroke-width="2" stroke-linejoin="round"/><path d="M118 92 L146 76 V82 L118 98 Z" fill="#78909c" stroke="#607d8b" stroke-width="2" stroke-linejoin="round"/>`+
+  `<rect x="72" y="62" width="30" height="20" rx="3" fill="#455a64" stroke="#263238" stroke-width="2"/>`+
+  `<circle cx="80" cy="70" r="3" fill="#e53935"/><circle cx="89" cy="70" r="3" fill="#ffd54f"/><circle cx="97" cy="70" r="2.5" fill="#43a047"/><rect x="77" y="76" width="20" height="3" rx="1.5" fill="#80deea"/>`+
+  `<path d="M24 106 h20 M60 108 h24 M100 106 h18" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".8"/>`);
+// Túi thần kỳ: the white half-moon pocket, with stars coming out
+const G_TUI=SCN(halo(80,64,56,46)+
+  `<path d="M24 44 H136 Q136 104 80 104 Q24 104 24 44 Z" fill="#fff" stroke="#5c6f80" stroke-width="3" stroke-linejoin="round"/>`+
+  `<path d="M24 44 H136" stroke="#5c6f80" stroke-width="4" stroke-linecap="round"/>`+
+  `<path d="M60 30 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z" fill="#ffd54f" stroke="#c99a1e" stroke-width="1.2" stroke-linejoin="round"/>`+
+  `<path d="M98 14 l3 7 7 1 -5 5 1 7 -6 -3 -6 3 1 -7 -5 -5 7 -1 z" fill="#ffd54f" stroke="#c99a1e" stroke-width="1.2" stroke-linejoin="round"/>`+
+  `<circle cx="80" cy="28" r="4" fill="#f06292"/><circle cx="118" cy="34" r="3.5" fill="#4fc3f7"/>`);
 // A paint blob for a colors topic; the outline follows the text color so white and black still show
 function blob(c){
   return `<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 10 C88 8 110 28 108 56 C106 84 92 110 62 108 C32 106 10 90 12 60 C14 32 32 12 60 10 Z" fill="${c}" stroke="currentColor" stroke-opacity=".35" stroke-width="3"/>`+
@@ -301,7 +348,8 @@ function blob(c){
 // Name = what the voice says (max 4-5 words). Picture = emoji, colour code, a number, or a drawing name below.
 // Lines moved to old/ or future/ keep their picture, because every drawing stays here.
 const PICS={trai:row(0),giua:row(1),phai:row(2),tren:updown(true),duoi:updown(false),trong:inout(true),ngoai:inout(false),
-  'khoi-giua':S_GIUA,'sach-tren-ban':S_TREN,'do-choi-duoi-giuong':S_DUOI,'vao-trong-nha':S_VAO,'ra-ngoai-nha':S_RA};
+  'khoi-giua':S_GIUA,'sach-tren-ban':S_TREN,'do-choi-duoi-giuong':S_DUOI,'vao-trong-nha':S_VAO,'ra-ngoai-nha':S_RA,
+  'chong-chong-tre':G_CHONG,'cua-than-ky':G_CUA,'den-thu-nho':G_DEN,'banh-mi-tri-nho':G_BANH,'co-may-thoi-gian':G_MAY,'tui-than-ky':G_TUI};
 // Scene pictures: fill the card
 // Wide pictures (a row of things): one card per line, full width
 const WIDE=new Set(['trai','giua','phai']);
@@ -309,10 +357,11 @@ const WIDE=new Set(['trai','giua','phai']);
 const PHOTOS={'kb-giua':'img/kb-giua.webp','kb-tren':'img/kb-tren.webp','kb-duoi':'img/kb-duoi.webp','kb-trong':'img/kb-trong.webp','kb-ngoai':'img/kb-ngoai.webp',
   // Faces for "Ai ...?" questions (same pictures as Bé kể chuyện)
   doremon:'img/doremon.webp',nobita:'img/nobita.webp',xuka:'img/xuka.webp',chaien:'img/chaien.webp',xeko:'img/xeko.webp'};
-const SCENE=new Set(['khoi-giua','sach-tren-ban','do-choi-duoi-giuong','vao-trong-nha','ra-ngoai-nha',...Object.keys(PHOTOS)]);
+const SCENE=new Set(['khoi-giua','sach-tren-ban','do-choi-duoi-giuong','vao-trong-nha','ra-ngoai-nha',
+  'chong-chong-tre','cua-than-ky','den-thu-nho','banh-mi-tri-nho','co-may-thoi-gian','tui-than-ky',...Object.keys(PHOTOS)]);
 // Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
 const STYLE={'Trái, phải, giữa':{icon:'giua',t:4},'Trên, dưới, trong, ngoài':{icon:'trong',t:5},'Số đếm':{icon:'🔢',t:3},
-  'Vị trí':{icon:'kb-giua',t:5}};
+  'Vị trí':{icon:'kb-giua',t:5},'Bảo bối Đô Rê Mon':{icon:'doremon',t:2}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 function picOf(spec){

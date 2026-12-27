@@ -23,3 +23,5 @@ Cách ghi giống file đang học: `- Tên | hình`.
 - Đồ chơi dưới gầm giường | do-choi-duoi-giuong | Ở dưới đâu?
 - Đi vào trong nhà | vao-trong-nha | Ở trong đâu?
 - Đi ra ngoài nhà | ra-ngoai-nha | Ở ngoài đâu?
+
+### Bảo bối Đô Rê Mon
