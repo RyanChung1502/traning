@@ -59,7 +59,7 @@ lives in the linked files, but these apply every message.
 - [speaking-test-info.md](other/speaking-test-info.md) — the speaking exam: criteria, 4-part structure, topics
 - [test-results.md](other/test-results.md) — Ryan's test results (start of year vs Q4 2026), examiner feedback, and what to focus on next. Check it when choosing what to study.
 - [pronunciation-watchlist.md](current/pronunciation-watchlist.md) — tracked sounds
-- [grammar-notes.md](other/grammar-notes.md) — recurring grammar rules (listening page: listen/grammar.html)
+- [grammar-notes.md](other/grammar-notes.md) — recurring grammar rules
 - [mouth-exercises.md](other/mouth-exercises.md) — articulation drills
 - [vocabulary.md](other/vocabulary.md) — vocab + warm-tone tips
 - [my-corrections.md](current/my-corrections.md) — log of his mistakes → natural version
@@ -123,8 +123,8 @@ not master every detail.
 
 ## Numbers on the listening pages
 
-The core, work and grammar listening pages number items by their current position
-(core and work: each line, counted across all sections; grammar: each section).
+The core and work listening pages number each line by its current position,
+counted across all sections.
 When Ryan says a number, like "move 3 to old", count the items the way the page
 shows them, confirm which line or section it is, then act.
 
