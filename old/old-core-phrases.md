@@ -148,3 +148,4 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "How was your day?" → Me: "It was pretty busy, but good. I got a lot done today!" | answering how my day was |
 | "Honestly, I don't know much about that. What makes you think so?" | when I know little about a topic |
 | "No, I haven't heard about that. What happened?" | when I haven't heard the news |
+| "It was really helpful to see the big picture. It helps me understand why we work the way we do. Thanks for sharing!" | thanking someone for a big-picture talk |
