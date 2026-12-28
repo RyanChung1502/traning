@@ -26,6 +26,29 @@ Passed the Q4 2026 test and finished the English course.
 
 Listening went down one level (C1 → B2). Reading wasn't tested the second time.
 
+## Company speaking scale
+
+Each of the 7 criteria is scored up to 6. The total is the sum of the 7 (up to 42).
+
+| CEFR | Sub-level | Score per criterion | Total |
+|---|---|---|---|
+| Pre-A1 | Pre-A1 | 0 | 0–5 |
+| A1 | A1 | 1 | 6–9 |
+| A2 | A2.1 | 2 | 12 |
+| A2 | A2.2 | 2.5 | 15 |
+| B1 | B1.1 | 3 | 19 |
+| B1 | B1.2 | 3.3 | 21 |
+| B1 | B1.3 | 3.7 | 24 |
+| B2 | B2.1 | 4 | 26 |
+| B2 | B2.2 | 4.3 | 28 |
+| B2 | B2.3 | 4.7 | 31 |
+| C1 | C1.1 | 5 | 33 |
+| C1 | C1.2 | 5.3 | 35 |
+| C1 | C1.3 | 5.7 | 38 |
+| C2 | C2 | 6 | 40–42 |
+
+**Next goal:** B2.2 needs a total of 28. Current total is 26.7, so about +1.3 points, for example +0.2 on most criteria, or lifting vocabulary from 3.3 back to 4.
+
 ## Examiner's comments (Q4 2026)
 
 - **Better:** at the start of the year, ideas were logical but not developed. Now ideas always come across clearly and are well organised. Still good at asking to confirm.
