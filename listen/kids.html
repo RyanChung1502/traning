@@ -115,6 +115,7 @@ function render(sections){
     let afterQ=false;
     s.items.forEach(parts=>{
       const li=document.createElement('li');
+      if(parts[0].single)afterQ=false;  // a sentence on its own is not an answer to the question above
       const isQ=parts.length===1&&parts[0].text.trim().endsWith('?');
       if(isQ){li.classList.add('q');afterQ=true}else if(afterQ)li.classList.add('a');
       const b=document.createElement('button');b.className='play';b.textContent='▶';b.setAttribute('aria-label','Play');
@@ -135,6 +136,8 @@ function render(sections){
 }
 // ---- Questions the parent adds on this phone (kept in this browser only, never uploaded) ----
 const OWN_KEY='kids-own-qa';let baseSections=[];
+// Ask the phone to keep the saved sentences and edits (not clear them to free space)
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 function loadOwn(){try{return JSON.parse(localStorage.getItem(OWN_KEY)||'[]')}catch(e){return[]}}
 function saveOwn(a){try{localStorage.setItem(OWN_KEY,JSON.stringify(a));return true}catch(e){return false}}
 // ---- Edits the parent makes with ✏️ (this phone only): original sentence -> new sentence ----
@@ -193,7 +196,8 @@ document.addEventListener('pointerdown',e=>{if(openLabel&&!e.target.closest('.ed
 function renderAll(){
   const own=loadOwn(),edits=loadEdits();
   const secs=baseSections.map(s=>({title:s.title,items:s.items.map(parts=>parts.map(p=>({...p,orig:p.text,text:edits[p.text]||p.text})))}));
-  if(own.length)secs.push({title:'Câu hỏi của nhà mình',items:own.flatMap((x,i)=>[[{text:x.q,own:i,f:'q'}],[{text:x.a,own:i,f:'a'}]])});
+  // a sentence added without an answer is one line on its own
+  if(own.length)secs.push({title:'Câu của nhà mình',items:own.flatMap((x,i)=>x.a?[[{text:x.q,own:i,f:'q'}],[{text:x.a,own:i,f:'a'}]]:[[{text:x.q,own:i,f:'q',single:true}]])});
   render(secs);
 }
 fetch('../current/kids-vietnamese-phrases.md',{cache:'no-store'})

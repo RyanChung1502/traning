@@ -38,13 +38,13 @@ li .del{flex:none;width:36px;height:36px;padding:0;border-radius:50%;color:var(-
 <p class="sub">Câu bạn thêm chỉ lưu trên máy này, không gửi đi đâu. Mỗi câu nên 4–5 chữ, câu dài thì thêm dấu phẩy.</p>
 
 <form id="ownForm" autocomplete="off">
-<label for="ownQ">Câu hỏi</label><input id="ownQ" placeholder="Ví dụ: Ăn xong, phải làm gì?">
-<label for="ownA">Câu trả lời</label><input id="ownA" placeholder="Ví dụ: Ăn xong, phải rửa tay.">
+<label for="ownQ">Câu (câu nói, hoặc câu hỏi)</label><input id="ownQ" placeholder="Ví dụ: Ăn xong, phải làm gì?">
+<label for="ownA">Câu trả lời (không bắt buộc)</label><input id="ownA" placeholder="Ví dụ: Ăn xong, phải rửa tay.">
 <button type="submit" class="primary">+ Thêm</button>
 <p class="note" id="ownNote"></p>
 </form>
 
-<h2>Câu hỏi của nhà mình</h2>
+<h2>Câu của nhà mình</h2>
 <ol id="saved"></ol>
 <p class="note" id="empty">Chưa có câu nào. Thêm câu đầu tiên ở trên.</p>
 </div>
@@ -59,7 +59,8 @@ function show(){
   own.forEach((x,i)=>{
     const li=document.createElement('li');const t=document.createElement('div');t.className='txt';
     const q=document.createElement('div');q.className='q';q.textContent=x.q;
-    const a=document.createElement('div');a.className='a';a.textContent=x.a;t.append(q,a);
+    t.append(q);
+    if(x.a){const a=document.createElement('div');a.className='a';a.textContent=x.a;t.append(a)}  // a sentence can have no answer
     const del=document.createElement('button');del.className='del';del.textContent='✕';del.setAttribute('aria-label','Xoá câu này');
     del.onclick=()=>{const l=loadOwn();l.splice(i,1);saveOwn(l);show()};
     li.append(t,del);saved.appendChild(li);
@@ -69,14 +70,17 @@ document.getElementById('ownForm').addEventListener('submit',e=>{
   e.preventDefault();
   const qi=document.getElementById('ownQ'),ai=document.getElementById('ownA');
   let q=qi.value.trim(),a=ai.value.trim();
-  if(!q||!a){note.textContent='Nhập cả câu hỏi và câu trả lời.';return}
-  if(!/[?]$/.test(q))q+='?';
-  if(!/[.!?]$/.test(a))a+='.';
+  if(!q){note.textContent='Nhập câu trước đã.';qi.focus();return}
+  // with an answer it's a question; on its own it's a sentence to say
+  if(!/[.!?]$/.test(q))q+=a?'?':'.';
+  if(a&&!/[.!?]$/.test(a))a+='.';
   const l=loadOwn();l.push({q,a});
   if(!saveOwn(l)){note.textContent='Trình duyệt không cho lưu. Thử tắt chế độ ẩn danh.';return}
   qi.value='';ai.value='';note.textContent='Đã thêm. Về trang nghe để nghe câu này.';qi.focus();show();
 });
 show();
+// Ask the phone to keep this page's saved sentences (not clear them to free space)
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
 </script>
 </body>
 </html>
