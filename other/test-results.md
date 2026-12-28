@@ -49,6 +49,18 @@ Each of the 7 criteria is scored up to 6. The total is the sum of the 7 (up to 4
 
 **Next goal:** B2.2 needs a total of 28. Current total is 26.7, so about +1.3 points, for example +0.2 on most criteria, or lifting vocabulary from 3.3 back to 4.
 
+## My plan for the next test: B2.2
+
+| Criterion | Now | Target | Change |
+|---|---|---|---|
+| Grammar | 3.7 | 4.3 | +0.6 |
+| Vocabulary | 3.3 | 4.3 | +1.0 |
+| Fluency | 3.7 | 4.0 | +0.3 |
+| Pronunciation | 3.7 | 4.0 | +0.3 |
+| **Total** | **26.7** | **28.9** | **+2.2** |
+
+Focus stays on speaking: learn grammar and vocabulary as spoken phrases ("That makes sense.", "Come on, you're making that up!"), and say them out loud about my own life. That turns memory into active vocabulary and also lifts fluency and pronunciation.
+
 ## Examiner's comments (Q4 2026)
 
 - **Better:** at the start of the year, ideas were logical but not developed. Now ideas always come across clearly and are well organised. Still good at asking to confirm.
