@@ -16,16 +16,11 @@
 ### 7. Hosting a visitor
 
 - "The countryside around Da Nang is really beautiful. Next time you're here, would you like to take a drive out there with me?"
-- "Glad to hear that, and thanks for your trust. We'll do our best to keep earning it, and take more ownership of the product."
 - Them: "Guess who's back?" → Me: "He must have heard about our all-night team-building drinks, and wants to join again!"
 - "Thanks, the new topics are much better! But today's audio was a bit harder to hear than before."
-- Them: "The integration tests are taking 40 minutes. Can you please park all ongoing work, and prioritize this?" → Me: "Will start on it now, and I'll do whatever's needed to reduce the CI runtime."
-- Them: "I've started using a smaller model for monitoring jobs to save tokens." → Me: "Thanks for the tip! I usually have about 10% of my weekly limit left, so feel free to share any independent tickets with us."
 - "Don't worry, guys, I'll use AI to add your faces to today's recording, so the manager won't know!"
-- "Today's session was easy. I could answer most of the questions before the audio even started."
 - "The topic was the history of Agile. It was really popular when I started my career, so I already knew most of it."
 - "Before next year's listening test, I'll read some books on astronomy and science, so I can answer the questions without even listening!"
-- Them: "No news yet. It seems we'll have to wait a long time." → Me: "Oh no, if it takes too long, my English will sound so native you won't recognize me!" → Or: "Take your time. By then, my English will sound so native you won't recognize me!"
 - "It's like street basketball vs the NBA, IELTS words for showing off, 'then' for the pros. I just pick based on my mood!"
 - "So I think it really depends on what you prefer."
 - Them: "Where is everyone?" → Me: "Maybe they didn't finish their homework, and they're scared of losing money. Looks like you've got just me today!"

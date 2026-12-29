@@ -156,3 +156,8 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "How fast does the AI fix a bug?" | asking about AI speed |
 | "Thanks, work topics sound great! I just hope the next test won't be about astronomy again." | joke about the listening test |
 | Them: "Can you get this PR merged in before lunch your time?" → Me: "Sure, I'll get it merged before lunch." → Or: "Sure, will do!" | agreeing to merge a PR before lunch |
+| "Glad to hear that, and thanks for your trust. We'll do our best to keep earning it, and take more ownership of the product." | thanking a client for their trust |
+| Them: "The integration tests are taking 40 minutes. Can you please park all ongoing work, and prioritize this?" → Me: "Will start on it now, and I'll do whatever's needed to reduce the CI runtime." | prioritizing slow CI |
+| Them: "I've started using a smaller model for monitoring jobs to save tokens." → Me: "Thanks for the tip! I usually have about 10% of my weekly limit left, so feel free to share any independent tickets with us." | offering spare token capacity |
+| "Today's session was easy. I could answer most of the questions before the audio even started." | English class was easy |
+| Them: "No news yet. It seems we'll have to wait a long time." → Me: "Oh no, if it takes too long, my English will sound so native you won't recognize me!" → Or: "Take your time. By then, my English will sound so native you won't recognize me!" | joke while waiting for test results |
