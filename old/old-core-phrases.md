@@ -155,3 +155,4 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "How late do you usually work?" | asking about work hours |
 | "How fast does the AI fix a bug?" | asking about AI speed |
 | "Thanks, work topics sound great! I just hope the next test won't be about astronomy again." | joke about the listening test |
+| Them: "Can you get this PR merged in before lunch your time?" → Me: "Sure, I'll get it merged before lunch." → Or: "Sure, will do!" | agreeing to merge a PR before lunch |

@@ -17,7 +17,6 @@
 
 - "The countryside around Da Nang is really beautiful. Next time you're here, would you like to take a drive out there with me?"
 - "Glad to hear that, and thanks for your trust. We'll do our best to keep earning it, and take more ownership of the product."
-- Them: "Can you get this PR merged in before lunch your time?" → Me: "Sure, I'll get it merged before lunch." → Or: "Sure, will do!"
 - Them: "Guess who's back?" → Me: "He must have heard about our all-night team-building drinks, and wants to join again!"
 - "Thanks, the new topics are much better! But today's audio was a bit harder to hear than before."
 - Them: "The integration tests are taking 40 minutes. Can you please park all ongoing work, and prioritize this?" → Me: "Will start on it now, and I'll do whatever's needed to reduce the CI runtime."
