@@ -41,3 +41,4 @@
 - "Why isn't there a 'but' after 'I wish', before 'family stuff'?"
 - "Is 'Looks like' short for 'It looks like'?"
 - "Come on, you're making that up!"
+- Them: "I'm back from the mountains, not the peak, just the trails at the foot of the mountain." → Me: "Welcome back! The peak is waiting for you next year. Did you get any nice photos?"
