@@ -30,3 +30,11 @@
 
 ### Leave Reminder
 - Just a reminder, I'm on leave tomorrow.
+
+### Welcome Back From Holiday
+- I'm back from the mountains, not the peak, just the trails at the foot of the mountain.
+- Welcome back! The peak is waiting for you next year. Did you get any nice photos?
+
+### Timebox Reply to My Lead
+- Please timebox not more than 3 hours today to finalise the outstanding tasks, and move the PHI to the 'Later' queue.
+- Sounds good, thanks! I'll finish the tickets that are already in progress today, within 3 hours, then park the rest and move the PHI to 'Later'.
