@@ -42,3 +42,4 @@
 - "Is 'Looks like' short for 'It looks like'?"
 - "Come on, you're making that up!"
 - Them: "I'm back from the mountains, not the peak, just the trails at the foot of the mountain." → Me: "Welcome back! The peak is waiting for you next year. Did you get any nice photos?"
+- Them: "Please timebox not more than 3 hours today to finalise the outstanding tasks, and move the PHI to the 'Later' queue." → Me: "Sounds good, thanks! I'll finish the tickets that are already in progress today, within 3 hours, then park the rest and move the PHI to 'Later'."
