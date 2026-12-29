@@ -34,3 +34,6 @@
 ### Timebox Reply to My Lead
 - Please timebox not more than 3 hours today to finalise the outstanding tasks, and move the PHI to the 'Later' queue.
 - Sounds good, thanks! I'll finish the tickets that are already in progress today, within 3 hours, then park the rest and move the PHI to 'Later'.
+
+### Explaining the CI Runtime PHI
+- It uses several ways to reduce the CI runtime, not just running the tests for what changed.
