@@ -35,3 +35,4 @@
 - "Why isn't there a 'but' after 'I wish', before 'family stuff'?"
 - "Is 'Looks like' short for 'It looks like'?"
 - "Come on, you're making that up!"
+- Them: "Sorry, I'll be a bit late. I have a make-up class." → Me: "OK, but you owe me a free 1-on-1 speaking session for this. B2.1 isn't enough anymore. I want B2.3!"
