@@ -23,6 +23,15 @@ Work scripts I can now say without thinking.
 - You look happy today. Is it a good day so far?
 - Did you enjoy the English club in Da Nang when you visited last time?
 - I hear the traffic in Saigon is really heavy. How do you get to the office on workdays?
+- Your schedule looks really busy, but you always sound so full of energy. What's your secret?
 
 ### Checking How to Say a Name
 - Ruel.
+
+### Daily: Any Blockers?
+- No blockers for me.
+- Yes, I'm blocked on the dependency check. I need repo admin access from Satish.
+
+### Replying to My Lead
+- Got it, thanks!
+- That makes sense.
