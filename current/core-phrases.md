@@ -17,11 +17,7 @@
 
 - "The countryside around Da Nang is really beautiful. Next time you're here, would you like to take a drive out there with me?"
 - Them: "Guess who's back?" → Me: "He must have heard about our all-night team-building drinks, and wants to join again!"
-- "Thanks, the new topics are much better! But today's audio was a bit harder to hear than before."
-- "Don't worry, guys, I'll use AI to add your faces to today's recording, so the manager won't know!"
-- "The topic was the history of Agile. It was really popular when I started my career, so I already knew most of it."
 - "Before next year's listening test, I'll read some books on astronomy and science, so I can answer the questions without even listening!"
-- "It's like street basketball vs the NBA, IELTS words for showing off, 'then' for the pros. I just pick based on my mood!"
 - "So I think it really depends on what you prefer."
 - Them: "Where is everyone?" → Me: "Maybe they didn't finish their homework, and they're scared of losing money. Looks like you've got just me today!"
 - "Looks like you've got just the two of us today!"
