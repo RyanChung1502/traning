@@ -56,7 +56,7 @@ function parse(md){
   md.split('\n').forEach(l=>{
     if(l.startsWith('### ')){cur={title:l.replace(/^### \d+\.\s*/,''),items:[]};sections.push(cur)}
     else if(l.startsWith('- ')&&cur){
-      const parts=[];const re=/(?:(Them|Guest|Me|Follow-up):\s*)?"([^"]+)"/g;let m;
+      const parts=[];const re=/(?:(Them|Guest|Me|Or|Follow-up):\s*)?"([^"]+)"/g;let m;
       while((m=re.exec(l))){parts.push({who:m[1]||(parts.length?'Follow-up':'Me'),text:m[2]})}
       if(parts.length)cur.items.push(parts);
     }
