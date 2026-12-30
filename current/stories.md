@@ -1,0 +1,72 @@
+# Stories
+
+Stories I heard from other people, to practise telling.
+
+### The Young Woman at the Party
+- So I was at a drinking party, with some people from work.
+- There was a manager, almost 40, and most of the others were around the same age.
+- But there was also this young woman.
+- She's only 25, and everyone says she's really hardworking.
+- She comes from an ordinary family, not a rich one.
+- Her dad's a builder, and her mom teaches at a preschool.
+- She's got a younger sister and a younger brother, and the age gaps are huge.
+- Her sister's about 8 years younger, and her brother's about 15 years younger.
+- She's from Hà Tĩnh.
+- She told us that girls there usually have two choices: go abroad to work, or go to university.
+- Working abroad brings in money faster, but it can make life harder for a girl later on.
+- So she convinced her dad to let her go to university.
+- She was always a good student.
+- In the first semester of grade 10, she was second in her class.
+- So she worked even harder, and from then until graduation, she was number one.
+- Then she made a deal with herself.
+- She told her friends, "I'll take the exam for the University of Social Sciences and Humanities."
+- "If I pass, I'll go. If I don't, I'm done studying."
+- And she passed.
+- Hanoi was closer to home, but she picked Ho Chi Minh City.
+- She figured it was cheaper to live there, and easier to earn money as a student.
+- She started tutoring in her first year, and she's been teaching ever since.
+- Now she's doing a master's in teaching English.
+- She also teaches English part-time at our company, and she has private classes on top of that.
+- Her day is hard to believe.
+- She teaches from about 7 in the morning until 9 or 10 at night, with just short breaks to eat, get to the next class, or see people.
+- And after that, she studies!
+- She doesn't play sports, but she goes to the gym, and loves trekking.
+- But it hasn't all been easy.
+- She told us about a road accident.
+- Another student crashed into her, and she was seriously hurt.
+- She spent 10 days in a hospital in Da Nang, without getting much better.
+- The hospital didn't want to let her go, but her family moved her to Hanoi for surgery.
+- It cost a lot of money.
+- With good treatment, and a lot of hard work on her muscles and her walking, she got better.
+
+### English Class
+- Then the four of us got talking about English class.
+- Right now, only people below B2 have to go.
+- But we're hearing that next year, even people at B2 will have to join.
+- It's not official yet.
+- Our manager told us why it matters.
+- He said all our customers want us to get better at English, so conversations go more smoothly.
+- He manages a few teams.
+- Ours has improved a lot in the last six months, but one team hasn't improved much.
+- So he's going to check in with the teacher every month, to see how everyone's doing.
+- He also said the company will require leaders and managers to reach C level.
+- And later, it'll be the same for everyone else.
+- We all agreed on one thing: if you want to get better, you have to practice more and study harder.
+- Class time just isn't enough.
+- You've got to put in the work at home too.
+- And some of my classmates really do.
+- A few went from A2 to B1.3 in just six months.
+- Me? I only went from B1.3 to B2.1.
+- Some of them hardly ever miss a class.
+- Some study a lot on their own, and the way they speak has totally changed.
+- They use all these everyday phrases, and they sound really natural now.
+- Some bring a notebook and pen and take notes, when most of us don't.
+- And some even show up to class on their day off!
+- Then there's me.
+- When I work from home, I always miss class, because it's mostly in person.
+- I could switch to an online backup class, but I don't want to, so I just skip it.
+- Compared to me, they work so much harder.
+- And then there was one of my colleagues at the party.
+- He knows a lot about learning English, and he talked about all these great ways to do it.
+- Like, study hard, or take a simple sentence and add some detail to it.
+- The funny thing is, he doesn't actually do any of it!

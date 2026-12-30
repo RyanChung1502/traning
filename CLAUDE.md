@@ -56,6 +56,7 @@ lives in the linked files, but these apply every message.
 - [core-phrases.md](current/core-phrases.md) — go-to phrases
 - [exam-cheatsheet.md](current/exam-cheatsheet.md) — English class exam cheatsheet (Ryan adds to it over time)
 - [work-scripts.md](current/work-scripts.md) — scripts for real work meetings and conversations (listening page: listen/work.html)
+- [stories.md](current/stories.md) — stories Ryan heard from other people, to practise telling: `### Title`, then one sentence per line (listening page: listen/stories.html). Keep his natural wording; he is aiming for B2.3, then C1.
 - [speaking-test-info.md](other/speaking-test-info.md) — the speaking exam: criteria, 4-part structure, topics
 - [test-results.md](other/test-results.md) — Ryan's test results (start of year vs Q4 2026), examiner feedback, and what to focus on next. Check it when choosing what to study.
 - [pronunciation-watchlist.md](current/pronunciation-watchlist.md) — tracked sounds
