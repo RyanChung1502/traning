@@ -38,3 +38,6 @@
 ### Explaining the CI Runtime PHI
 - It uses several ways to reduce the CI runtime, not just running the tests for what changed.
 - There's a limitation in the CI, but we'll leave it as is / accept it for now.
+
+### Daily: Ticket Status Update
+- This one's in the same status, and we need to finish testing today.
