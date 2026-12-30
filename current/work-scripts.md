@@ -42,3 +42,5 @@
 ### Daily: Ticket Status Update
 - This one's in the same status, and we need to finish testing today.
 - We didn't have test accounts for each persona, and my lead just set them up, so I can start testing today.
+- I just finished planning, and now the AI agent is working on it.
+- I just picked it up today, and I'm still planning it before I let the AI agent run it.
