@@ -69,6 +69,8 @@ function parse(md){
 }
 // Split one phrase into sentences so each can be spoken with a pause after it
 function splitSentences(t){
+  // a dot between two digits (B2.1) is part of a number, not a sentence end: read it as "point"
+  t=t.replace(/(\d)\.(?=\d)/g,"$1 point ");
   // emojis are shown, not read aloud; they still count as a sentence break
   t=t.replace(/\s*[\p{Extended_Pictographic}\uFE0F\u200D]+\s*/gu,". ").replace(/([.?!,])\.\s/g,"$1 ").trim();
   // also split at commas, so the reader can hold a short pause there
