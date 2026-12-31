@@ -41,3 +41,20 @@
 - "Her sister's about 8 years younger." → keep "years" when comparing ages
 - "I'm in my thirties." → 30 to 39
 - "He's in his late thirties." → early = 30–33, mid = 34–36, late = 37–39
+
+## work hard = make an effort
+
+- "So she worked even harder, and from then until graduation, she was number one." → work hard = make an effort, for studying too
+- "She works hard at school." → work hard at + the place or the thing
+- "I need to study harder for the exam." → study hard = only about learning
+
+## do a degree / a course
+
+- "Now she's doing a master's in teaching English." → do + a degree or a course; in + the subject
+- "I'm doing an English course at work." → do a course
+- "She studies English." → study + a subject
+- "She's studying for a master's." → study for + a degree
+- "She's doing a master's." → a master's = a master's degree; the 's is possessive
+- "I have a bachelor's in computer science." → a bachelor's = the first university degree
+- "He's doing a PhD." → the degree after a master's; say the letters P-H-D
+- "She has a master's, and he has a PhD." → have + the degree, to say what someone holds
