@@ -141,3 +141,10 @@
 - "When they are compared to me, they work so much harder." → the full form; "when they are" is dropped
 - "Compared to last year, my English is much better." → compared stays the same in every tense
 - "Compared to Hanoi, Ho Chi Minh City was cheaper." → the same form with a past sentence
+
+## 21. bring in + money
+
+- "Working abroad brings in money faster." → bring in = earn; a job or an activity + bring in + money
+- "Her private classes bring in extra money." → the same with a plural subject
+- "That project brought in a lot of money last year." → past = brought in
+- "The work is hard, but it brings in good money." → good money = a lot of money
