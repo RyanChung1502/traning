@@ -35,3 +35,4 @@
 - "Great pic! Let's take another one in 6 months, with a B2.3 smile on my face!"
 - "The 1-on-1 can wait. I'm saving it for something special!"
 - "That's your job now, the price of the meal!"
+- Them: "If you study hard, it can be true." → Me: "Studying hard isn't my job. Getting me to B2.3 is yours, the price of the meal!" → Them: "Nice try!"
