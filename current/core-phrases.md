@@ -34,3 +34,4 @@
 - Them: "Sorry, I'll be a bit late. I have a make-up class." → Me: "OK, but now you owe me a free 1-on-1 speaking session. B2.1 isn't enough anymore. I want B2.3!" → Or: "OK, but you owe me a free 1-on-1 for this."
 - "Great pic! Let's take another one in 6 months, with a B2.3 smile on my face!"
 - "The 1-on-1 can wait. I'm saving it for something special!"
+- "That's your job now, the price of the meal!"
