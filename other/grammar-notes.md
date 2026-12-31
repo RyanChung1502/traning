@@ -123,6 +123,9 @@
 - "Him? He never studies." → the same with him / her / them
 - "Then there's me. When I work from home, I always miss class." → Then there's me = opens a longer part about myself
 - "Most of us study a bit. Then there's Alex. He does two hours every night." → the same with a name, or him / her
+- "Then there's me. When I work from home, I always miss class." → there's = the part after it is still true now
+- "And then there was one of my colleagues at the party. He talked about all these great ways to learn." → there was = the part after it is a past event
+- "Then there was the accident. She spent 10 days in a hospital." → the same for a thing, in a past story
 
 ## in person
 
