@@ -33,3 +33,6 @@
 - We didn't have test accounts for each persona, and my lead just set them up, so I can start testing today.
 - I just finished planning, and now the AI agent is working on it.
 - I just picked it up today, and I'm still planning it before I let the AI agent run it.
+
+### New Year's Eve Reply to My Lead
+- Happy New Year's Eve! New Year isn't a big holiday in Vietnam, so I'm working as usual today. I'll post my report by EOD.
