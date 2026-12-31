@@ -88,3 +88,18 @@
 - "I'll check in with you after lunch." → a quick follow-up later
 - "Let me check in with my lead first." → ask someone before you decide
 - "I'll check with the teacher." → check with = ask one question, to confirm something
+
+## put in the work
+
+- "If you want to speak well, you have to put in the work." → put in the work = do the hard practice that's needed
+- "She got to B2 because she put in the work every day." → the same idea as work hard
+- "He knows all the methods, but he doesn't put in the work." → knows it, but doesn't do it
+- "I put in a lot of time on this ticket." → put in + time / effort
+
+## have got to = have to
+
+- "You've got to put in the work at home too." → 've got to = have to, in spoken English
+- "I've got to finish this ticket today." → I've got to = I have to
+- "She's got to study after work." → she's got to = she has to
+- "I had to leave early yesterday." → in the past, only had to
+- "Do you have to go to class tomorrow?" → in questions, use have to
