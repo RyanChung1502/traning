@@ -123,3 +123,11 @@
 - "Him? He never studies." → the same with him / her / them
 - "Then there's me. When I work from home, I always miss class." → Then there's me = opens a longer part about myself
 - "Most of us study a bit. Then there's Alex. He does two hours every night." → the same with a name, or him / her
+
+## in person
+
+- "I always miss class, because it's mostly in person." → in person = face to face, in the same room
+- "Is the meeting in person, or online?" → the opposite of online
+- "It's an in-person class." → in-person + noun, with a hyphen
+- "It was nice to meet you in person." → after only talking online before
+- "The server is offline." → offline = not connected to the internet
