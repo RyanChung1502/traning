@@ -103,3 +103,16 @@
 - "She's got to study after work." → she's got to = she has to
 - "I had to leave early yesterday." → in the past, only had to
 - "Do you have to go to class tomorrow?" → in questions, use have to
+
+## in class / to class: no the
+
+- "I'm in class right now, I'll call you later." → in class = taking the lesson; no the
+- "I go to class twice a week." → to class = to the lesson; the same as at work, at school, at home
+- "The class starts at 6." → the class = that lesson or that group, as a thing
+- "The class was really fun today." → the class = today's lesson
+
+## show up to class / be in class
+
+- "Some even show up to class on their day off!" → show up = come, with the feeling that they made the effort
+- "The teacher's 'unacceptable' really scared us, so we'll be in class today!" → be in class = be there, neutral
+- "Only four people showed up yesterday." → show up = come, when it wasn't sure they would
