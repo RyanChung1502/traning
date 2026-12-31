@@ -116,3 +116,10 @@
 - "Some even show up to class on their day off!" → show up = come, with the feeling that they made the effort
 - "The teacher's 'unacceptable' really scared us, so we'll be in class today!" → be in class = be there, neutral
 - "Only four people showed up yesterday." → show up = come, when it wasn't sure they would
+
+## Me? / Then there's me
+
+- "A few went from A2 to B1.3 in just six months. Me? I only went from B1.3 to B2.1." → Me? = a quick switch to myself, for one short comparison
+- "Him? He never studies." → the same with him / her / them
+- "Then there's me. When I work from home, I always miss class." → Then there's me = opens a longer part about myself
+- "Most of us study a bit. Then there's Alex. He does two hours every night." → the same with a name, or him / her
