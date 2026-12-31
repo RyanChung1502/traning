@@ -81,3 +81,10 @@
 - "We got chatting after the meeting." → get chatting = start a friendly talk
 - "Let's get going." → get going = start to leave, or start the work
 - "I need to get moving on this ticket." → get moving on = start working on
+
+## check in with + person
+
+- "He's going to check in with the teacher every month." → check in with = talk for a short time, to get an update
+- "I'll check in with you after lunch." → a quick follow-up later
+- "Let me check in with my lead first." → ask someone before you decide
+- "I'll check with the teacher." → check with = ask one question, to confirm something
