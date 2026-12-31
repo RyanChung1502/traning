@@ -131,3 +131,10 @@
 - "It's an in-person class." → in-person + noun, with a hyphen
 - "It was nice to meet you in person." → after only talking online before
 - "The server is offline." → offline = not connected to the internet
+
+## Compared to ...
+
+- "Compared to me, they work so much harder." → Compared to + person / thing, then the main sentence
+- "When they are compared to me, they work so much harder." → the full form; "when they are" is dropped
+- "Compared to last year, my English is much better." → compared stays the same in every tense
+- "Compared to Hanoi, Ho Chi Minh City was cheaper." → the same form with a past sentence
