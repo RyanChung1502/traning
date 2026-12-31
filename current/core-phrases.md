@@ -15,8 +15,6 @@
 
 ### 7. Hosting a visitor
 
-- "The countryside around Da Nang is really beautiful. Next time you're here, would you like to take a drive out there with me?"
-- Them: "Guess who's back?" → Me: "He must have heard about our all-night team-building drinks, and wants to join again!"
 - "Before next year's listening test, I'll read some books on astronomy and science, so I can answer the questions without even listening!"
 - "So I think it really depends on what you prefer."
 - Them: "Where is everyone?" → Me: "Maybe they didn't finish their homework, and they're scared of losing money. Looks like you've got just me today!"

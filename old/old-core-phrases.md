@@ -165,3 +165,5 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "The topic was the history of Agile. It was really popular when I started my career, so I already knew most of it." | saying a class topic was easy for me |
 | "It's like street basketball vs the NBA, IELTS words for showing off, 'then' for the pros. I just pick based on my mood!" | joke about choosing fancy or simple words |
 | "Thanks, the new topics are much better! But today's audio was a bit harder to hear than before." | feedback to the teacher on topics and audio |
+| "The countryside around Da Nang is really beautiful. Next time you're here, would you like to take a drive out there with me?" | inviting a visitor for a countryside drive |
+| Them: "Guess who's back?" → Me: "He must have heard about our all-night team-building drinks, and wants to join again!" | joke when a colleague comes back |
