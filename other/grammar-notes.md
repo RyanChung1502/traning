@@ -58,3 +58,19 @@
 - "I have a bachelor's in computer science." → a bachelor's = the first university degree
 - "He's doing a PhD." → the degree after a master's; say the letters P-H-D
 - "She has a master's, and he has a PhD." → have + the degree, to say what someone holds
+
+## spend + time
+
+- "She spent 10 days in a hospital in Da Nang." → spend + time + in a place = be there for that time, even just lying in bed
+- "She was in a hospital for 10 days." → the same meaning with be + for
+- "I spent the weekend at home." → spend + time + at home
+- "I spent two hours fixing the bug." → spend + time + verb-ing
+
+## treatment: no a / the
+
+- "With good treatment, she got better." → treatment in general = no a / the
+- "With a lot of hard work, she got better." → hard work = the same, no a / the
+- "The treatment in Hanoi was very expensive." → the = the one we already know about
+- "There's a new treatment for back pain." → a treatment = one method
+- "She had three treatments last month." → treatments = separate times
+- "With good lessons, anyone can improve." → plural nouns in general = no a / the
