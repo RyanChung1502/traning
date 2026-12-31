@@ -25,3 +25,19 @@
 - "It was cold over the weekend, so I spent most of it at home." → most of it = points back to the time just mentioned
 - "I spent most of the time at home." → most of the time = the time we're talking about
 - "Most of the time, I work from home." → at the start of a sentence = usually
+
+## this / these in a story
+
+- "But there was also this young woman." → this = a, to bring a new person into a story
+- "There were also these young women at the party." → these = some, for a few new people
+- "She's only 25, and everyone says she's really hardworking." → after the first time, switch to she / he / they
+- "So I met this guy at the gym, and he told me a funny story." → only in spoken stories; in formal writing, use a
+
+## Age in spoken English
+
+- "She's only 25." → no "years old" needed when it's clearly about age
+- "I'm 35." → the short answer to "How old are you?"
+- "There was a manager, almost 40." → almost / about / around + the number
+- "Her sister's about 8 years younger." → keep "years" when comparing ages
+- "I'm in my thirties." → 30 to 39
+- "He's in his late thirties." → early = 30–33, mid = 34–36, late = 37–39
