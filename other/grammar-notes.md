@@ -74,3 +74,10 @@
 - "There's a new treatment for back pain." → a treatment = one method
 - "She had three treatments last month." → treatments = separate times
 - "With good lessons, anyone can improve." → plural nouns in general = no a / the
+
+## get + verb-ing = start
+
+- "Then the four of us got talking about English class." → got talking = started talking, without planning it
+- "We got chatting after the meeting." → get chatting = start a friendly talk
+- "Let's get going." → get going = start to leave, or start the work
+- "I need to get moving on this ticket." → get moving on = start working on
