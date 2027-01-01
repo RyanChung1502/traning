@@ -13,6 +13,7 @@
 - Give me **one** go-to phrase per situation, never a list of options. Hesitation kills reflex.
 - Don't read long lists aloud in voice mode. I'll read them in chat.
 - In voice mode, never say "Say it like this" or give a rewrite of what I said, unless I ask for one.
+- In voice mode, answer in 1 to 3 short sentences.
 - When I do ask for Vietnamese, use tôi/bạn.
 
 ## The three-tier register test
