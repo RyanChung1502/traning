@@ -167,3 +167,9 @@ Nothing here yet — tell me "this one's familiar now" and I'll move it here.
 | "Thanks, the new topics are much better! But today's audio was a bit harder to hear than before." | feedback to the teacher on topics and audio |
 | "The countryside around Da Nang is really beautiful. Next time you're here, would you like to take a drive out there with me?" | inviting a visitor for a countryside drive |
 | Them: "Guess who's back?" → Me: "He must have heard about our all-night team-building drinks, and wants to join again!" | joke when a colleague comes back |
+| "Before next year's listening test, I'll read some books on astronomy and science, so I can answer the questions without even listening!" | moved from core |
+| "So I think it really depends on what you prefer." | moved from core |
+| Them: "Where is everyone?" → Me: "Maybe they didn't finish their homework, and they're scared of losing money. Looks like you've got just me today!" | moved from core |
+| "Looks like you've got just the two of us today!" | moved from core |
+| Them: "Oh, are you going on holiday tomorrow?" → Me: "I wish! Just some family stuff to take care of." | moved from core |
+| "So those are the main things I'm focusing on right now." | moved from core |

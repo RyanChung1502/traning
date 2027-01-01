@@ -15,12 +15,6 @@
 
 ### 7. Hosting a visitor
 
-- "Before next year's listening test, I'll read some books on astronomy and science, so I can answer the questions without even listening!"
-- "So I think it really depends on what you prefer."
-- Them: "Where is everyone?" → Me: "Maybe they didn't finish their homework, and they're scared of losing money. Looks like you've got just me today!"
-- "Looks like you've got just the two of us today!"
-- Them: "Oh, are you going on holiday tomorrow?" → Me: "I wish! Just some family stuff to take care of."
-- "So those are the main things I'm focusing on right now."
 - "We didn't reach the 80% attendance target, so the teacher was really upset."
 - "You got 6 out of 10 today, so you're already at B2 level. No need to worry!"
 - "The teacher's 'unacceptable' really scared us, so we'll be in class today!"
