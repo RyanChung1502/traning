@@ -156,3 +156,10 @@
 - "Is this laptop yours?" "Yes, it's mine." → yours = your laptop; mine = my laptop
 - "My ticket is done, but hers is still in progress." → hers = her ticket
 - "Ours has improved a lot." → one team = has; "Ours are all done." → many tickets = are
+
+## 23. last year / the last six months
+
+- "I joined the class last year." → last + year / month / week, no the = the one before this one; past simple
+- "Ours has improved a lot in the last six months." → the last + number = the time from then until now; present perfect
+- "I've been really busy in the last few weeks." → the last few + weeks / days
+- "I was on leave last week." → one finished week = no the
