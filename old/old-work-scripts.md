@@ -35,3 +35,19 @@ Work scripts I can now say without thinking.
 ### Replying to My Lead
 - Got it, thanks!
 - That makes sense.
+
+### Checking How to Say a Name
+- Sorry, how do you pronounce your name?
+- Ruel. Did I say it right?
+
+### Asking About Christmas Time Off
+- Are you taking time off between Christmas and New Year?
+- Does the office close for that time, or do you use your own annual leave?
+
+### Meetings: Didn't Catch It
+- Sorry, I didn't catch that. Could you say it again?
+- Sorry, which part are you talking about?
+- Could you give me a bit more context on this?
+
+### Leave Reminder
+- Just a reminder, I'm on leave tomorrow.
