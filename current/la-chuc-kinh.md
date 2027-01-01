@@ -64,3 +64,16 @@
 - Đưa người đến chỗ chết, không gì bằng gán cho họ tội mưu phản.
 - Trừng phạt người khác là đánh vào chỗ họ không cam lòng.
 - Không lo tội không có danh nghĩa, chỉ lo người trên không nghi ngờ.
+
+### Đoạn 15
+- Bị coi rẻ thì như cá thịt trên thớt.
+- Cao quý thì nắm quyền sinh tử.
+
+### Đoạn 16
+- Việc không đủ lớn thì không đủ gây kinh động.
+- Vụ án không liên luỵ đến nhiều người thì công lao không hiển lộ.
+- Vì vậy quyền lực không thể bỏ, bỏ thì mất gốc.
+- Tình cảm không thể buông thả, buông thả thì người khác nghi kỵ.
+- Con người không thể quá thân mật, thân mật quá thì sinh nghi ngờ.
+- Lòng dạ không thể gửi gắm, gửi gắm thì tai hoạ tiềm ẩn.
+- Người trí không tự chuốc hại cho mình, kẻ có tài tìm kẽ hở để lập công.
