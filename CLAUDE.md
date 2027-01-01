@@ -127,7 +127,7 @@ not master every detail.
 The core and work listening pages number each line by its current position,
 counted across all sections.
 When Ryan says a number, like "move 3 to old", count the items the way the page
-shows them, confirm which line or section it is, then act.
+shows them, list which lines they are, and wait for his OK before moving anything.
 
 ## Logging corrections
 
