@@ -12,6 +12,7 @@
 - Clarity beats sounding native. Half my meetings are with non-native speakers, but use contractions in spoken sentences (it's, don't) — they are normal speech; full forms only for emphasis or formal writing.
 - Give me **one** go-to phrase per situation, never a list of options. Hesitation kills reflex.
 - Don't read long lists aloud in voice mode. I'll read them in chat.
+- In voice mode, never say "Say it like this" or give a rewrite of what I said, unless I ask for one.
 - When I do ask for Vietnamese, use tôi/bạn.
 
 ## The three-tier register test
