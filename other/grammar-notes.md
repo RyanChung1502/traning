@@ -163,3 +163,10 @@
 - "Ours has improved a lot in the last six months." → the last + number = the time from then until now; present perfect
 - "I've been really busy in the last few weeks." → the last few + weeks / days
 - "I was on leave last week." → one finished week = no the
+
+## 24. it'll be the same for ...
+
+- "And later, it'll be the same for everyone else." → it'll = it will; it = the rule we just talked about
+- "It's the same for me." → the same for + person = it applies to that person too
+- "It was the same last year." → same always has the
+- "I'll have the same." → the same = the same thing as you, when ordering food
