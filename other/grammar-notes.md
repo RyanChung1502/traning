@@ -148,3 +148,11 @@
 - "Her private classes bring in extra money." → the same with a plural subject
 - "That project brought in a lot of money last year." → past = brought in
 - "The work is hard, but it brings in good money." → good money = a lot of money
+
+## 22. ours / mine / yours / theirs
+
+- "He manages a few teams. Ours has improved a lot." → ours = our team; it stands alone, with no noun after it
+- "Their team is big, ours is small." → theirs / ours, to compare two things
+- "Is this laptop yours?" "Yes, it's mine." → yours = your laptop; mine = my laptop
+- "My ticket is done, but hers is still in progress." → hers = her ticket
+- "Ours has improved a lot." → one team = has; "Ours are all done." → many tickets = are
