@@ -99,6 +99,12 @@ h1{font-size:2rem;margin:4px 0 2px;letter-spacing:-.01em}
 .grid.quiz.who{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .quiz.who .tile{min-height:0;padding:6px 4px;border-radius:18px}
 .quiz.who .pic.full img{max-height:min(20vh,130px);border-radius:10px}
+/* Hỏi đáp: answers with a name under the picture, 3 per row */
+.grid.quiz.who.named{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quiz.who.named .pic.full img{max-height:min(13vh,90px)}
+.ask .q.long{font-size:1.25rem;line-height:1.3}  /* long Hỏi đáp questions: fewer lines */
+.stage.one.named .pic.full img{max-height:min(22vh,150px)}
+.quiz.who .aname{font-size:1rem;font-weight:800;line-height:1.2}
 /* Numbers quiz: 4 numbers in one row; a counting question shows its things above them */
 .grid.quiz.cnt{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .quiz.cnt .tile{min-height:100px;border-radius:20px;padding:6px 2px}
@@ -364,12 +370,16 @@ const SCENE=new Set(['khoi-giua','sach-tren-ban','do-choi-duoi-giuong','vao-tron
   'chong-chong-tre','cua-than-ky','den-thu-nho','banh-mi-tri-nho','co-may-thoi-gian','tui-than-ky',...Object.keys(PHOTOS)]);
 // Look of each topic tile (icon = a picture, t = colour); a new topic in the file still works with a default look
 const STYLE={'Trái, phải, giữa':{icon:'giua',t:4},'Trên, dưới, trong, ngoài':{icon:'trong',t:5},'Số đếm':{icon:'🔢',t:3},
-  'Vị trí':{icon:'kb-giua',t:5},'Bảo bối Đô Rê Mon':{icon:'doremon',t:2}};
+  'Vị trí':{icon:'kb-giua',t:5},'Hỏi đáp':{t:6},'Bảo bối Đô Rê Mon':{icon:'doremon',t:2}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+// A picture file in listen/img, e.g. img/hd-mua.webp
+const isFile=spec=>/\.(webp|png|jpe?g|gif|svg)$/i.test(spec);
+const isFull=spec=>SCENE.has(spec)||isFile(spec);
 function picOf(spec){
   if(/^#[0-9a-f]{3,8}$/i.test(spec))return blob(spec);
   if(PHOTOS[spec])return `<img src="${PHOTOS[spec]}" alt="">`;
+  if(isFile(spec))return `<img src="${esc(spec)}" alt="">`;
   if(PICS[spec])return PICS[spec];
   return esc(spec);  // emoji
 }
@@ -383,9 +393,13 @@ function parseTopics(md){
     // (the quiz then shows the line's picture on top and these pictures to pick from)
     const m=line.match(/^[-*]\s+(.+?)\s*\|\s*(\S+)\s*(?:\|\s*([^|]+?)\s*)?(?:\|\s*([^|]+?)\s*)?$/);
     if(!m||!cur)return;
-    const label=m[1],spec=m[2],q=m[3],choices=m[4]?m[4].split(/\s+/):null;
+    // Answers with names (Hỏi đáp): "img/hd-ao-mua.webp Áo mưa, img/hd-do-ngu.webp Đồ ngủ, ..." (comma between answers)
+    const label=m[1],spec=m[2],q=m[3];
+    const choices=!m[4]?null:m[4].includes(',')
+      ?m[4].split(',').map(c=>c.trim()).filter(Boolean).map(c=>{const [sp,...nm]=c.split(/\s+/);return {spec:sp,name:nm.join(' ')||null}})
+      :m[4].split(/\s+/).map(sp=>({spec:sp,name:null}));
     if(/^\d+$/.test(spec))cur.items.push({digit:spec,label:label.toLowerCase(),say:label,ask:q||'Số '+label.toLowerCase()+' đâu?'});
-    else cur.items.push({spec,pic:picOf(spec),wide:WIDE.has(spec),full:SCENE.has(spec),label,say:label,ask:q||label+' đâu?',
+    else cur.items.push({spec,pic:picOf(spec),wide:WIDE.has(spec),full:isFull(spec),label,say:label,ask:q||label+' đâu?',
       choices:choices&&choices.length>1?choices:null});
   });
   return topics.filter(t=>t.items.length).map(t=>{
@@ -408,6 +422,7 @@ async function loadData(){
 // Quiz feedback: short and always the same, so kids learn it quickly
 const RIGHT='Đúng rồi.';
 const WRONG='Chưa đúng.';
+const WRONG_NAMED='Sai rồi.';  // Hỏi đáp says the picked answer first, then this
 const NEW_QUESTION_DELAY=1000;  // new pictures show first, then the question, so kids notice it's a new one
 // Things to count. ask = the counting question in the quiz (the emoji itself is never read)
 const COUNT_OBJS=[{e:'🐟',ask:'Mấy con cá đây?'},{e:'🍎',ask:'Mấy quả táo đây?'},{e:'⭐',ask:'Mấy ngôi sao đây?'},
@@ -500,14 +515,14 @@ function bindBack(){view.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>
 
 function showHome(){
   view.innerHTML=`<div class="head"><h1>Bé học giỏi</h1><button class="reload" id="reload" aria-label="Tải lại trang">↻ Tải lại</button></div><p class="sub">Chạm vào hình để nghe.</p><div class="grid">`+
-    TOPICS.map(t=>`<button class="tile t${t.t}" data-id="${t.id}" aria-label="${esc(t.name)}"><span class="pic${WIDE.has(t.icon)?' wide':''}${SCENE.has(t.icon)?' full':''}">${picOf(t.icon)}</span><span class="name">${esc(t.name)}</span></button>`).join('')+`</div>`;
+    TOPICS.map(t=>`<button class="tile t${t.t}" data-id="${t.id}" aria-label="${esc(t.name)}"><span class="pic${WIDE.has(t.icon)?' wide':''}${isFull(t.icon)?' full':''}">${picOf(t.icon)}</span><span class="name">${esc(t.name)}</span></button>`).join('')+`</div>`;
   view.querySelectorAll('.tile').forEach(b=>b.onclick=()=>{const t=BY_ID[b.dataset.id];popEl(b);speak(t.name);setTimeout(()=>go('hoc/'+t.id),250)});
   // Load the newest version: a fresh address makes the phone skip its cached copy
   document.getElementById('reload').onclick=()=>location.replace(location.pathname+'?v='+Date.now());
 }
 
 function showTopic(t){
-  const quiz=t.items.length>1?`<button class="quizbtn" data-go="do/${t.id}">🎯 Đố con</button>`:'';
+  const quiz=t.items.length>1||t.items.some(i=>i.choices)?`<button class="quizbtn" data-go="do/${t.id}">🎯 Đố con</button>`:'';
   if(t.numbers){
     view.innerHTML=topBar(t.name,'')+quiz+
       `<div class="stage" aria-live="polite"><div class="big" id="big"></div><div class="objs" id="objs"><span class="hint">Chạm vào một số nhé</span></div></div>`+
@@ -573,15 +588,17 @@ function showQuiz(t){
     let opts,right;
     if(target.choices){
       one.innerHTML=picHtml(target);popEl(one);
-      opts=shuffle(target.choices.slice(0,4).map(sp=>({spec:sp,pic:picOf(sp),full:true,label:sp})));
-      right=opts.find(o=>o.spec===target.choices[0]);
+      opts=shuffle(target.choices.slice(0,6).map(c=>({spec:c.spec,pic:picOf(c.spec),full:true,label:c.name||c.spec,name:c.name})));
+      right=opts.find(o=>o.spec===target.choices[0].spec);
     }else{
       opts=shuffle([target,...shuffle(t.items.filter(x=>x!==target)).slice(0,3)]);right=target;
     }
+    const named=!!(target.choices&&target.choices.some(c=>c.name));
     document.getElementById('opts').classList.toggle('who',!!target.choices);
-    const q=document.getElementById('q');q.textContent=ask;popEl(q);
+    document.getElementById('opts').classList.toggle('named',named);one.classList.toggle('named',named);
+    const q=document.getElementById('q');q.textContent=ask;q.classList.toggle('long',ask.length>26);popEl(q);
     const box=document.getElementById('opts');popEl(box);box.classList.toggle('wait',toCount>0);
-    box.innerHTML=opts.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.label)}">${picHtml(it)}</button>`).join('');
+    box.innerHTML=opts.map((it,i)=>`<button class="tile t${t.t}" data-i="${i}" aria-label="${esc(it.label)}">${picHtml(it)}${it.name?`<span class="aname">${esc(it.name)}</span>`:''}</button>`).join('');
     box.querySelectorAll('.tile').forEach(b=>b.onclick=async()=>{
       if(locked||b.disabled)return;
       if(box.classList.contains('wait')){  // not counted yet: wiggle the things still to count
@@ -594,12 +611,16 @@ function showQuiz(t){
         locked=true;b.classList.add('right');popEl(b);burst(b);
         stars++;save('kb-stars',String(stars));const s=document.getElementById('stars');s.textContent='⭐ '+stars;popEl(s);
         // with its own pictures, say the whole sentence: "Đúng rồi, Đô Rê Mon ở giữa."
-        if(target.choices){q.textContent=target.label;popEl(q)}
+        if(target.choices){q.textContent=target.label;q.classList.toggle('long',target.label.length>26);popEl(q)}
+        // Hỏi đáp: first say the answer the child picked ("Áo mưa"), then "Đúng rồi, ..." with the full answer
+        if(it.name){await speak(it.name);if(run!==quizRun)return}
         await Promise.all([speak(target.choices?RIGHT.replace(/\.$/,'')+', '+target.say:RIGHT),wait(target.choices?1600:1200)]);
         await wait(400);next(false);
       }else{
         b.classList.add('wrong');b.disabled=true;
-        if(await speak(WRONG)&&run===quizRun&&qn===myQ&&!locked)speak(ask);  // then ask the same question again
+        // Hỏi đáp: say the answer the child picked ("Đồ ngủ"), then "Sai rồi"; that answer can't be picked again
+        if(it.name){await speak(it.name);if(run!==quizRun||qn!==myQ||locked)return}
+        if(await speak(it.name?WRONG_NAMED:WRONG)&&run===quizRun&&qn===myQ&&!locked)speak(ask);  // then ask the same question again
       }
     });
     // First question speaks inside the tap that opened the quiz (iPhone needs that); later ones wait a moment

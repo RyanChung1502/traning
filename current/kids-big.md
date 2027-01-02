@@ -6,6 +6,9 @@ Trang [kids-big.html](../listen/kids-big.html) chỉ đọc file này.
 - Có thể thêm phần thứ ba là câu đố: `- Tên | hình | câu đố` (không có thì đố "Tên đâu?").
 - Có thể thêm phần thứ tư là các hình để chọn, hình đúng đứng đầu: `- Tên | hình | câu đố | doremon xuka nobita chaien`.
   Khi đố, hình của dòng hiện ở trên, bé chọn một trong các hình này (hình mặt: doremon, nobita, xuka, chaien, xeko).
+- Hỏi đáp: các câu trả lời có tên thì viết "hình tên", cách nhau bằng dấu phẩy, câu đúng đứng đầu:
+  `- Câu trả lời đầy đủ | hình | Câu hỏi? | img/hd-ao-mua.webp Áo mưa, img/hd-do-ngu.webp Đồ ngủ`.
+  Bé chọn đúng: đọc tên câu trả lời, rồi "Đúng rồi," + câu trả lời đầy đủ. Chọn sai: đọc tên, "Sai rồi", rồi hỏi lại.
 - Hình là emoji (🐓), mã màu (#e53935), con số (3), hoặc tên hình vẽ sẵn trong trang:
   kb-giua, kb-tren, kb-duoi, kb-trong, kb-ngoai (5 hình Ryan đưa, file trong listen/img);
   khoi-giua (Khôi đứng giữa bố và mẹ), sach-tren-ban, do-choi-duoi-giuong, vao-trong-nha, ra-ngoai-nha;
@@ -43,3 +46,6 @@ Trang [kids-big.html](../listen/kids-big.html) chỉ đọc file này.
 - Bánh mì trí nhớ, giúp học thuộc bài | bb-banh-mi-tri-nho | Cái gì giúp học thuộc bài?
 - Cỗ máy thời gian, đi về ngày xưa | bb-co-may-thoi-gian | Cái gì giúp đi về ngày xưa?
 - Túi thần kỳ, đựng các bảo bối | bb-tui-than-ky | Cái gì đựng các bảo bối?
+
+### Hỏi đáp
+- Khi đi ra ngoài trời mưa, con cần mặc áo mưa | img/hd-mua.webp | Khi đi ra ngoài trời mưa, con cần mặc gì? | img/hd-ao-mua.webp Áo mưa, img/hd-do-ngu.webp Đồ ngủ, img/hd-do-boi.webp Đồ bơi, img/hd-vay-tiec.webp Váy tiệc, img/hd-tap-de.webp Tạp dề

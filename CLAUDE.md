@@ -94,7 +94,10 @@ follows the same rules as the kids play page, with
 [future/future-kids-big.md](future/future-kids-big.md). Left/right are from the
 child's point of view, looking at the screen. A line can have a third part, the
 quiz question (`- Name | picture | question`), and a fourth, the answer
-pictures with the right one first (`- Name | picture | question | doremon xuka nobita chaien`). It reuses the speed and voice saved
+pictures with the right one first (`- Name | picture | question | doremon xuka nobita chaien`).
+For answers with names (the Hỏi đáp topic), write "picture name" pairs separated by
+commas, right one first (`| img/hd-ao-mua.webp Áo mưa, img/hd-do-ngu.webp Đồ ngủ`);
+the first part of the line is then the full answer said after "Đúng rồi,". It reuses the speed and voice saved
 by kids-play-setup.html. Never delete a line or a drawing. Then commit and push.
 
 ## Kids story page (Bé kể chuyện)
